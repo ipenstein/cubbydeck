@@ -277,6 +277,15 @@ export default {
       const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const focused = body.contains(document.activeElement) ? document.activeElement.dataset.key : null;
 
+      const asking = !data.consent && !data.meds.length;
+      setActions(...(asking ? [] : actions));
+      if (asking) {
+        body.replaceChildren(h('div', { class: 'consent' },
+          h('p', {}, h('strong', {}, t('medConsentTitle'))),
+          h('ul', {}, ['medConsentWhat', 'medConsentWhere', 'medConsentBackup', 'medConsentDelete'].map((key) => h('li', {}, t(key)))),
+          h('button', { type: 'button', class: 'button primary', onclick: () => guard(() => change((d) => { d.consent = Date.now(); })) }, t('medConsentAgree'))));
+        return;
+      }
       if (!data.meds.length) {
         body.replaceChildren(h('div', { class: 'empty' }, h('p', {}, t('medsEmpty')),
           h('button', { type: 'button', class: 'button', onclick: () => guard(() => editMed()) }, icon('plus'), t('addMed'))));
@@ -345,9 +354,9 @@ export default {
       if (focused) body.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
     }
 
-    setActions(
+    const actions = [
       iconButton('plus', t('addMed'), () => guard(() => editMed())),
-      iconButton('clock', t('intakeTimes'), () => guard(editTimes)));
+      iconButton('clock', t('intakeTimes'), () => guard(editTimes))];
     paint();
 
     // Day and "due" depend on the time.

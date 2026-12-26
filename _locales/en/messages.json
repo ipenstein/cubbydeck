@@ -1366,5 +1366,26 @@
   },
   "feedLoading": {
     "message": "Loading…"
+  },
+  "dataLocked": {
+    "message": "This content can't be decrypted because its key is missing. It stays stored as it is. Import a backup or remove the widget."
+  },
+  "medConsentTitle": {
+    "message": "May CubbyTab store your medication data?"
+  },
+  "medConsentWhat": {
+    "message": "It stores medications, intake times, stock and the intakes you ticked off in the last 90 days. This is health data."
+  },
+  "medConsentWhere": {
+    "message": "It stays encrypted in this browser profile and is not sent to anyone."
+  },
+  "medConsentBackup": {
+    "message": "Only if you export the board, the file contains it in readable form."
+  },
+  "medConsentDelete": {
+    "message": "Removing the widget deletes it."
+  },
+  "medConsentAgree": {
+    "message": "I agree"
   }
 }

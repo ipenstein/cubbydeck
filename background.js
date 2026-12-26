@@ -1,3 +1,4 @@
+import { storeAllLate } from './lib/vault.js';
 import { audibleSound, change, finish, onChange, read, reset, timeLeft } from './lib/pomodoro.js';
 
 /*
@@ -5,6 +6,11 @@ import { audibleSound, change, finish, onChange, read, reset, timeLeft } from '.
  * remaining minutes on the icon and has audio.html play the ambient sound. The state is in lib/pomodoro.js,
  * this file only reacts to its changes.
  */
+chrome.storage.onChanged.addListener((changes, area) => {
+  // A page has closed before it could encrypt its last change.
+  if (area === 'session' && Object.values(changes).some((c) => c.newValue !== undefined)) storeAllLate();
+});
+
 const END = 'pomodoro-end';
 const MINUTE = 'pomodoro-minute';
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String));

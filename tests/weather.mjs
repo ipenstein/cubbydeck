@@ -107,9 +107,10 @@ await step('cache', async () => {
 });
 const age = (ms) =>
   p.evaluate(async (ms) => {
-    const { weather: w } = await chrome.storage.local.get('weather');
+    const { readCache, writeCache } = await import(chrome.runtime.getURL('/lib/vault.js'));
+    const w = await readCache('weather');
     for (const e of Object.values(w)) e.time -= ms;
-    await chrome.storage.local.set({ weather: w });
+    await writeCache('weather', w);
   }, ms);
 await step('offline', async () => {
   mode = 'down';

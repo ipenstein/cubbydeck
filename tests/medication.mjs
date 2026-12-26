@@ -1,4 +1,4 @@
-import { start, ok, step, overlaps } from './helpers.mjs';
+import { start, ok, step, overlaps, contents } from './helpers.mjs';
 import { readFileSync } from 'fs';
 const { ctx, p, errors } = await start('h');
 const d = p.locator('dialog');
@@ -13,20 +13,20 @@ const save = async (n = 'Hinzufügen') => {
   await btn(d, n).click();
   await p.waitForTimeout(250);
 };
-const store = () =>
-  p.evaluate(
-    async () =>
-      Object.entries(await chrome.storage.local.get(null)).filter(
-        ([k, v]) => k.startsWith('data:') && v.value?.meds,
-      )[0]?.[1].value,
-  );
+const store = async () => Object.values(await contents(p)).find((x) => x?.meds);
 const stock = async (n) => (await store()).meds.find((m) => m.name === n).stock;
 await at('2026-12-26T08:05:00');
 await step('add widget', async () => {
   await btn(p, 'Widget hinzufügen').click();
   await p.locator('#add-menu').getByText('Medikamente').click();
   await p.waitForTimeout(400);
+  ok(await w.getByText('Darf CubbyTab').isVisible() && (await btn(w, 'Medikament hinzufügen').count()) === 0, 'asks for consent first');
+  await btn(w, 'Einverstanden').click();
+  await p.waitForTimeout(250);
   ok(await w.getByText('Noch keine Medikamente').isVisible(), 'empty state');
+  await p.reload();
+  await p.waitForTimeout(400);
+  ok(await w.getByText('Noch keine Medikamente').isVisible(), 'asks only once');
 });
 await step('times', async () => {
   await btn(w, 'Einnahmezeiten').click();
@@ -156,12 +156,10 @@ await step('edit while taking', async () => {
   const li = w.locator('.intakes li', { hasText: 'Präparat A' });
   await li.hover();
   await li.locator('.edit').click();
-  await p.evaluate(async () => {
-    const e = Object.entries(await chrome.storage.local.get(null)).find(([k, v]) => v.value?.meds);
-    e[1].value.meds[0].stock = 50;
-    e[1].by = 'other';
-    await chrome.storage.local.set({ [e[0]]: e[1] });
-  });
+  const [id, value] = Object.entries(await contents(p)).find(([, x]) => x?.meds);
+  value.meds[0].stock = 50;
+  // As an earlier version would have written it, so this also covers reading such records.
+  await p.evaluate(([k, v]) => chrome.storage.local.set({ [`data:${k}`]: { value: v, by: 'other' } }), [id, value]);
   await d.getByLabel('Name').fill('Präparat A2');
   await save('Speichern');
   ok((await stock('Präparat A2')) === 50, 'untouched stock not overwritten');

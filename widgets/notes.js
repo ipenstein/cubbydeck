@@ -25,6 +25,7 @@ export default {
       timer = null;
       guard(() => data.set(text.value));
     };
+    const leave = () => { if (timer !== null) guard(() => data.setLate(text.value)); };
     const changed = () => {
       clearTimeout(timer);
       timer = setTimeout(flush, 300);
@@ -98,7 +99,7 @@ export default {
         }
       }
     });
-    window.addEventListener('pagehide', flush);
+    window.addEventListener('pagehide', leave);
 
     show(await data.get());
     // Same note edited in another tab. What is being typed here wins.
@@ -107,7 +108,7 @@ export default {
     return () => {
       flush();
       stop();
-      window.removeEventListener('pagehide', flush);
+      window.removeEventListener('pagehide', leave);
     };
   },
 };
