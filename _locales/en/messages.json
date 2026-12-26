@@ -297,6 +297,21 @@
   "notesPlaceholder": {
     "message": "Write a note…"
   },
+  "markdown": {
+    "message": "Format Markdown"
+  },
+  "notesPlaceholderMarkdown": {
+    "message": "Write a note, Markdown works too…"
+  },
+  "noteView": {
+    "message": "Note, press Enter to edit"
+  },
+  "copyCode": {
+    "message": "Copy code"
+  },
+  "copied": {
+    "message": "Copied"
+  },
   "failed": {
     "message": "That didn't work: $name$",
     "placeholders": {

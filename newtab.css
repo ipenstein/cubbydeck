@@ -61,8 +61,8 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .sized > .widget-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 0 0 var(--inner-radius) var(--inner-radius); scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
 .sized .crumb { position: sticky; z-index: 1; top: calc(-1 * var(--body-top, 16px)); } /* offsets the padding of the body */
 .sized .crumb:not(:hover) { background: var(--panel); }
-.sized .notes { max-height: none; }
-.sized:not(.window-height) .notes { min-height: 100%; }
+.sized :is(.notes, .note-view) { max-height: none; }
+.sized:not(.window-height) :is(.notes, .note-view) { min-height: 100%; }
 
 /* Handle in the gap below, changes the height. The short bar marks a widget with a set height. */
 .height-resizer { position: absolute; inset: auto 0 -16px; height: 14px; cursor: ns-resize; touch-action: none; outline: none; }
@@ -181,6 +181,32 @@ li:hover > .edit, .edit:focus-visible { opacity: 1; }
 
 /* Notes */
 .notes { display: block; width: 100%; min-height: 96px; max-height: 60vh; padding: 6px 8px; border: 0; border-radius: 5px; background: none; resize: none; field-sizing: content; }
+
+.note-view { min-height: 96px; max-height: 60vh; overflow-y: auto; padding: 6px 8px; border-radius: 5px; cursor: text; overflow-wrap: anywhere; }
+.sized .note-view { overflow-y: visible; }
+.note-view > :first-child { margin-top: 0; }
+.note-view > :last-child { margin-bottom: 0; }
+.note-view p, .note-view ul, .note-view ol, .note-view blockquote, .note-view .code { margin: 0 0 10px; }
+.note-view :is(h3, h4, h5) { margin: 16px 0 6px; font-size: 14px; font-weight: 600; }
+.note-view h3 { font-size: 18px; }
+.note-view h4 { font-size: 16px; }
+.note-view :is(ul, ol) { padding-left: 22px; }
+.note-view li > :is(ul, ol) { margin: 0; }
+.note-view li { margin: 2px 0; }
+.note-view .task { margin-left: -22px; list-style: none; }
+.note-view .task label { display: flex; align-items: baseline; gap: 8px; cursor: pointer; }
+.note-view .task input { flex: none; width: 14px; height: 14px; margin: 0; translate: 0 2px; accent-color: var(--accent); }
+.note-view .task > :is(ul, ol) { padding-left: 44px; }
+.note-view .done > label > span { color: var(--muted); text-decoration: line-through; }
+.note-view a { color: var(--accent); }
+.note-view hr { margin: 14px 0; border: 0; border-top: 1px solid var(--line); }
+.note-view blockquote { padding-left: 12px; border-left: 2px solid var(--line); color: var(--muted); }
+.note-view code { padding: 1px 5px; border-radius: 4px; background: var(--raised); font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.note-view .code { position: relative; }
+.note-view pre { margin: 0; padding: 10px 40px 10px 12px; overflow-x: auto; border-radius: 6px; background: var(--raised); }
+.note-view pre code { padding: 0; background: none; overflow-wrap: normal; }
+.note-view .code .icon-button { position: absolute; top: 5px; right: 5px; opacity: .6; }
+.note-view .code .icon-button:is(:hover, :focus-visible) { opacity: 1; }
 
 /* Search */
 .search { position: relative; display: flex; align-items: center; }

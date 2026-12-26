@@ -297,6 +297,21 @@
   "notesPlaceholder": {
     "message": "Notiz schreiben …"
   },
+  "markdown": {
+    "message": "Markdown formatieren"
+  },
+  "notesPlaceholderMarkdown": {
+    "message": "Notiz schreiben, auch mit Markdown …"
+  },
+  "noteView": {
+    "message": "Notiz, Eingabetaste zum Bearbeiten"
+  },
+  "copyCode": {
+    "message": "Code kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
   "failed": {
     "message": "Das hat nicht geklappt: $name$",
     "placeholders": {
