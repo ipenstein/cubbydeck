@@ -1,4 +1,4 @@
-import { h, t, field, select } from './lib/dom.js';
+import { h, t, checkbox, field, select } from './lib/dom.js';
 import { formDialog, FormError, toast } from './lib/ui.js';
 import * as store from './lib/store.js';
 
@@ -53,17 +53,27 @@ export async function openBoardSettings() {
   const widthField = field(t('columnWidth'), width);
   const theme = select([['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]], settings.theme);
   const look = select([['quiet', t('lookQuiet')], ['muted', t('lookMuted')], ['strong', t('lookStrong')]], settings.look);
+  const surface = select([['solid', t('surfaceSolid')], ['acrylic', t('surfaceAcrylic')],  ['mica', t('surfaceMica')]], settings.surface);
+  const opacity = h('input', { type: 'range', min: store.OPACITY.min, max: store.OPACITY.max, step: 5, value: settings.opacity });
+  const percent = h('output', {});
+  const showPercent = () => { percent.textContent = `${opacity.value} %`; };
+  opacity.addEventListener('input', showPercent);
+  showPercent();
+  const opacityField = field(t('opacity'), h('span', { class: 'range' }, opacity, percent));
   const background = select([['default', t('bgDefault')], ['color', t('bgColor')], ['image', t('bgImage')]], settings.background);
   const color = h('input', { type: 'color', value: settings.backgroundColor });
   const image = h('input', { type: 'file', accept: 'image/*' });
-  const colorField = field(t('bgColor'), color);
+  const gradient = checkbox(t('gradient'), settings.gradient);
+  const colorField = h('div', { class: 'stack' }, field(t('bgColor'), color), gradient.el);
   const imageField = field(t('bgChoose'), image);
   const showFields = () => {
     widthField.hidden = columns.value !== 'auto';
+    opacityField.hidden = surface.value !== 'acrylic';
     colorField.hidden = background.value !== 'color';
     imageField.hidden = background.value !== 'image';
   };
   columns.addEventListener('change', showFields);
+  surface.addEventListener('change', showFields);
   background.addEventListener('change', showFields);
   showFields();
 
@@ -81,6 +91,8 @@ export async function openBoardSettings() {
       widthField,
       field(t('theme'), theme),
       field(t('look'), look),
+      field(t('surface'), surface),
+      opacityField,
       field(t('background'), background),
       colorField,
       imageField,
@@ -105,8 +117,11 @@ export async function openBoardSettings() {
           columnWidth,
           theme: theme.value,
           look: look.value,
+          surface: surface.value,
+          opacity: opacity.valueAsNumber,
           background: background.value,
           backgroundColor: color.value,
+          gradient: gradient.input.checked,
         });
       });
     },

@@ -61,14 +61,32 @@
   "lookStrong": {
     "message": "Kräftig (farbige Kopfzeilen, alle Symbole)"
   },
+  "surface": {
+    "message": "Hintergrund der Widgets"
+  },
+  "surfaceSolid": {
+    "message": "Deckend"
+  },
+  "surfaceAcrylic": {
+    "message": "Acryl (halbtransparent mit Weichzeichner)"
+  },
+  "surfaceMica": {
+    "message": "Mica (fast deckend, leicht getönt)"
+  },
+  "opacity": {
+    "message": "Deckkraft"
+  },
   "background": {
-    "message": "Hintergrund"
+    "message": "Hintergrund der Seite"
   },
   "bgDefault": {
     "message": "Standard"
   },
   "bgColor": {
     "message": "Farbe"
+  },
+  "gradient": {
+    "message": "Sanfter Farbverlauf"
   },
   "bgImage": {
     "message": "Bild"

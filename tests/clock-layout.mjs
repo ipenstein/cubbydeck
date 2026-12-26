@@ -70,7 +70,7 @@ for (const [name, sec] of [
       J(r),
     );
     ok(r[800].side && r[500].side && r[400].side, 'next to clock from 400px', J(r));
-    ok(r[800].right === 20, 'at the right edge');
+    ok(r[800].right === 24, 'at the right edge');
     ok(!r[200].side, 'below when narrow');
   });
 ok((await overlaps(p)) === 0, 'no overlaps');

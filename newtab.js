@@ -187,6 +187,8 @@ function sync() {
   document.documentElement.dataset.theme = settings.theme;
   localStorage.setItem('theme', settings.theme);
   board.dataset.look = settings.look;
+  document.body.dataset.surface = settings.surface;
+  document.body.style.setProperty('--opacity', `${settings.opacity}%`);
 
   for (const [id, entry] of mounted) {
     if (entry.json === contentKey(widgets[id])) continue;
@@ -210,10 +212,12 @@ function sync() {
 }
 
 async function applyBackground() {
-  const { background, backgroundColor } = store.getState().settings;
+  const { background, backgroundColor, gradient } = store.getState().settings;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
   const { style } = document.body;
   style.backgroundColor = background === 'color' ? backgroundColor : '';
+  style.setProperty('--page-color', backgroundColor);
+  document.body.classList.toggle('mesh', background === 'color' && gradient);
   const value = image ? `url("${image}")` : '';
   if (applyBackground.last !== value) style.backgroundImage = applyBackground.last = value;
 }
