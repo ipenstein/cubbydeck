@@ -901,5 +901,132 @@
   },
   "volume": {
     "message": "Volume"
+  },
+  "widgetParking": {
+    "message": "Tab parking"
+  },
+  "parkingRemove": {
+    "message": "This deletes all parked tabs in this widget."
+  },
+  "parkingPermission": {
+    "message": "To park tabs, CubbyTab needs the titles and addresses of your open tabs. Chrome calls this “Read your browsing history”. Only what you park is stored, and only on this computer."
+  },
+  "parkingAllow": {
+    "message": "Allow access"
+  },
+  "parkingDenied": {
+    "message": "Tabs can't be parked without access."
+  },
+  "parkingPark": {
+    "message": "Park"
+  },
+  "parkingParkCount": {
+    "message": "Park $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingNoTabs": {
+    "message": "No tabs to park"
+  },
+  "parkingNothing": {
+    "message": "There are no tabs to park in this window."
+  },
+  "parkingNotSaved": {
+    "message": "The tabs couldn't be saved and stay open."
+  },
+  "parkingDone": {
+    "message": "$P1$ parked",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingChooseButton": {
+    "message": "Choose…"
+  },
+  "parkingChoose": {
+    "message": "Choose tabs"
+  },
+  "parkingChooseOne": {
+    "message": "Choose at least one tab."
+  },
+  "parkingName": {
+    "message": "Name (optional)"
+  },
+  "parkingOpenAll": {
+    "message": "Open all again"
+  },
+  "parkingOpened": {
+    "message": "“$P1$” opened",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingFailed": {
+    "message": "$P1$ couldn't be opened",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingKeep": {
+    "message": "Keep entry"
+  },
+  "parkingRename": {
+    "message": "Rename session"
+  },
+  "parkingDelete": {
+    "message": "Delete session"
+  },
+  "parkingDeleted": {
+    "message": "“$P1$” deleted",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingRemoveTab": {
+    "message": "Remove from parking"
+  },
+  "parkingRemoved": {
+    "message": "“$P1$” removed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectAll": {
+    "message": "All"
+  },
+  "selectNone": {
+    "message": "None"
+  },
+  "tabs_one": {
+    "message": "$P1$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabs_many": {
+    "message": "$P1$ tabs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingNoGroup": {
+    "message": "No group"
   }
 }

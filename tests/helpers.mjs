@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -14,6 +14,18 @@ process.on('exit', () => {
   process.chdir(tmpdir());
   rmSync(workDir, { recursive: true, force: true, maxRetries: 5 });
 });
+
+/** Copy of the extension that has its optional permissions from the start. */
+function grantedCopy() {
+  const copy = path.join(workDir, 'extension');
+  cpSync(EXTENSION, copy, { recursive: true, filter: (file) => !/(^|[\\/])(tests|\.git)$/.test(path.relative(EXTENSION, file)) });
+  const file = path.join(copy, 'manifest.json');
+  const manifest = JSON.parse(readFileSync(file, 'utf8'));
+  manifest.permissions.push(...manifest.optional_permissions);
+  delete manifest.optional_permissions;
+  writeFileSync(file, JSON.stringify(manifest));
+  return copy;
+}
 
 /** Runs in the page: example bookmarks. */
 async function createBookmarks() {
@@ -66,15 +78,17 @@ async function arrangeBoard() {
 /**
  * Starts a browser with the extension and opens the board.
  * seed: create example bookmarks. options.welcome: keep the arrangement of a new board.
+ * options.grantOptional: the user has allowed the optional permissions, their dialog can't be clicked here.
  * options.extra: more browser arguments, all others go to Playwright.
  */
-export async function start(name, seed = true, { welcome, extra = [], ...options } = {}) {
+export async function start(name, seed = true, { welcome, grantOptional, extra = [], ...options } = {}) {
+  const extension = grantOptional ? grantedCopy() : EXTENSION;
   const ctx = await chromium.launchPersistentContext(path.join(workDir, 'profile'), {
     channel: 'chromium',
     headless: true,
     locale: 'de-DE',
     viewport: { width: 1500, height: 900 },
-    args: [`--disable-extensions-except=${EXTENSION}`, `--load-extension=${EXTENSION}`, '--lang=de', ...extra],
+    args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`, '--lang=de', ...extra],
     env: { ...process.env, LANGUAGE: 'de' },
     ...options,
   });

@@ -342,3 +342,21 @@ legend { margin-bottom: 6px; padding: 0; }
 .pomodoro-sounds [aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
 .pomodoro-sounds .waiting { color: var(--accent); }
 .pomodoro-sounds input { flex: 1; min-width: 80px; max-width: 200px; height: 24px; margin-left: 8px; accent-color: var(--accent); }
+
+/* Tab parking */
+.parking-top { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 6px; }
+.parking-top p { width: 100%; margin: 0 0 4px; }
+.session { position: relative; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.session summary { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; padding: 6px 104px 6px 8px; border-radius: 5px; list-style: none; cursor: pointer; }
+.session summary::before { content: ""; grid-row: 1 / 3; align-self: center; width: 7px; height: 7px; margin: 0 3px; border: solid var(--muted); border-width: 0 1.8px 1.8px 0; rotate: -45deg; transition: rotate .15s; }
+.session [open] > summary::before { rotate: 45deg; }
+.session summary:hover { background: var(--raised); }
+.session summary strong { font-weight: 600; }
+.session summary span { grid-column: 2; color: var(--muted); font-size: 13px; }
+.session-actions { position: absolute; top: 14px; right: 6px; display: flex; gap: 2px; color: var(--muted); }
+.group-name { display: flex; align-items: center; gap: 8px; margin: 10px 8px 2px; color: var(--muted); font-size: 13px; }
+.group-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.group-dot.none { border: 1.5px solid var(--muted); }
+.tab-list { display: grid; gap: 8px; max-height: 42vh; overflow-y: auto; }
+.tab-list .check { min-width: 0; }
+.tab-list input { flex: none; }

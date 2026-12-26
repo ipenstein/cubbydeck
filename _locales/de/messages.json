@@ -901,5 +901,132 @@
   },
   "volume": {
     "message": "Lautstärke"
+  },
+  "widgetParking": {
+    "message": "Tab-Parkplatz"
+  },
+  "parkingRemove": {
+    "message": "Alle geparkten Tabs in diesem Widget werden gelöscht."
+  },
+  "parkingPermission": {
+    "message": "Um Tabs zu parken, braucht CubbyTab Zugriff auf Titel und Adressen deiner offenen Tabs. Chrome nennt das „Browserverlauf lesen“. Gespeichert wird nur, was du parkst, und nur auf diesem Rechner."
+  },
+  "parkingAllow": {
+    "message": "Zugriff erlauben"
+  },
+  "parkingDenied": {
+    "message": "Ohne Zugriff lassen sich keine Tabs parken."
+  },
+  "parkingPark": {
+    "message": "Parken"
+  },
+  "parkingParkCount": {
+    "message": "$P1$ parken",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingNoTabs": {
+    "message": "Keine Tabs zum Parken"
+  },
+  "parkingNothing": {
+    "message": "In diesem Fenster gibt es keine Tabs zum Parken."
+  },
+  "parkingNotSaved": {
+    "message": "Die Tabs konnten nicht gespeichert werden und bleiben offen."
+  },
+  "parkingDone": {
+    "message": "$P1$ geparkt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingChooseButton": {
+    "message": "Auswählen …"
+  },
+  "parkingChoose": {
+    "message": "Tabs auswählen"
+  },
+  "parkingChooseOne": {
+    "message": "Wähle mindestens einen Tab aus."
+  },
+  "parkingName": {
+    "message": "Name (optional)"
+  },
+  "parkingOpenAll": {
+    "message": "Alle wieder öffnen"
+  },
+  "parkingOpened": {
+    "message": "„$P1$“ geöffnet",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingFailed": {
+    "message": "$P1$ ließen sich nicht öffnen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingKeep": {
+    "message": "Eintrag behalten"
+  },
+  "parkingRename": {
+    "message": "Sitzung umbenennen"
+  },
+  "parkingDelete": {
+    "message": "Sitzung löschen"
+  },
+  "parkingDeleted": {
+    "message": "„$P1$“ gelöscht",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingRemoveTab": {
+    "message": "Vom Parkplatz entfernen"
+  },
+  "parkingRemoved": {
+    "message": "„$P1$“ entfernt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectAll": {
+    "message": "Alle"
+  },
+  "selectNone": {
+    "message": "Keine"
+  },
+  "tabs_one": {
+    "message": "$P1$ Tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabs_many": {
+    "message": "$P1$ Tabs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingNoGroup": {
+    "message": "Ohne Gruppe"
   }
 }
