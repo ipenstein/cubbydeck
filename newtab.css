@@ -22,9 +22,13 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 #toolbar > .button, #toolbar > .icon-button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 #toolbar > .icon-button { width: 34px; height: 34px; }
 #toolbar > :hover { border-color: var(--control-line); }
-#add-menu { position: fixed; inset: 54px 20px auto auto; min-width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
-#add-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; text-align: left; cursor: pointer; }
-#add-menu button:hover { background: var(--raised); }
+.menu { position: fixed; min-width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
+.menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; text-align: left; cursor: pointer; }
+.menu button:is(:hover, :focus-visible) { background: var(--raised); }
+.menu p { margin: 0; padding: 6px 10px 4px; color: var(--muted); font-size: 13px; }
+.menu hr { margin: 6px 4px; border: 0; border-top: 1px solid var(--line); }
+#add-menu { inset: 54px 20px auto auto; }
+#context-menu { inset: auto; margin: 0; }
 
 /* Board */
 #board { position: relative; flex: 1 0 auto; }

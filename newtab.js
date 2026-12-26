@@ -465,7 +465,8 @@ async function openWidgetSettings(id) {
   });
 }
 
-async function addWidget(type) {
+/** Adds a widget where there is most room, or near a point { x, y } of the window. */
+async function addWidget(type, point = null) {
   let widget = store.createWidget(type);
   if (WIDGETS[type].fields.some((f) => f.type === 'folder')) {
     const form = await widgetForm(widget);
@@ -478,11 +479,21 @@ async function addWidget(type) {
     if (!confirmed) return;
   }
   const count = visibleCount();
-  const { bottoms } = pack(currentLayout(), count, heightOf, GAP);
-  const col = bottoms.indexOf(Math.min(...bottoms));
+  const items = store.getLayout(count);
+  const item = { id: widget.id, col: 0, span: 1 };
+  let next;
+  if (point) {
+    const box = board.getBoundingClientRect();
+    item.col = clamp(Math.floor((point.x - box.left) / columnStep(count)), 0, count - 1);
+    next = place(items, item, count, point.y - box.top);
+  } else {
+    const { bottoms } = pack(items, count, heightOf, GAP);
+    item.col = bottoms.indexOf(Math.min(...bottoms));
+    next = [...items, item];
+  }
   await store.update((s) => {
     s.widgets[widget.id] = widget;
-    store.setLayout(s, count, [...store.getLayout(count), { id: widget.id, col, span: 1 }]);
+    store.setLayout(s, count, next);
   });
   const { el } = mounted.get(widget.id);
   el.scrollIntoView({ block: 'nearest' });
@@ -491,10 +502,58 @@ async function addWidget(type) {
 
 /* ---------- Start ---------- */
 
+const widgetButtons = (onPick) => Object.values(WIDGETS).map((def) =>
+  h('button', { type: 'button', onclick: () => onPick(def.type) }, icon(def.icon), t(def.label)));
+
+/** Arrow keys walk through the buttons of a menu. */
+function moveInMenu(event) {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const buttons = [...event.currentTarget.querySelectorAll('button')];
+  const from = buttons.indexOf(document.activeElement);
+  buttons.at((from < 0 && step < 0 ? -1 : from + step) % buttons.length).focus();
+}
+
+/** Right-clicking the background offers new widgets, which land where the click was. */
+function buildContextMenu() {
+  let point;
+  const pick = (action) => {
+    menu.hidePopover();
+    guard(action);
+  };
+  const menu = h('div', { id: 'context-menu', class: 'menu', popover: 'auto', onkeydown: moveInMenu, 'aria-label': t('addWidget') },
+    h('p', {}, t('newWidget')),
+    widgetButtons((type) => pick(() => addWidget(type, point))),
+    h('hr'),
+    h('button', { type: 'button', onclick: () => pick(openBoardSettings) }, icon('settings'), t('boardSettings')));
+  document.body.append(menu);
+
+  const show = () => {
+    menu.showPopover();
+    menu.style.left = `${Math.max(8, Math.min(point.x, document.documentElement.clientWidth - menu.offsetWidth - 8))}px`;
+    menu.style.top = `${Math.max(8, Math.min(point.y, window.innerHeight - menu.offsetHeight - 8))}px`;
+    menu.querySelector('button').focus({ focusVisible: false });
+  };
+  document.addEventListener('contextmenu', (event) => {
+    const { target } = event;
+    // The handles for the size lie in the gaps, which belong to the background for the user.
+    const isGap = target.matches('.resizer, .height-resizer');
+    const background = [document.documentElement, document.body, board, document.querySelector('#toolbar')];
+    if (!isGap && !background.includes(target)) return;
+    event.preventDefault();
+    point = { x: event.clientX, y: event.clientY };
+    // Linux and macOS open context menus while the button is still down. Its release would close the menu again.
+    if (event.buttons) document.addEventListener('pointerup', () => setTimeout(show), { once: true });
+    else show();
+  });
+}
+
 function buildToolbar() {
-  const menu = h('div', { id: 'add-menu', popover: 'auto' }, Object.values(WIDGETS).map((def) =>
-    h('button', { type: 'button', onclick: () => { menu.hidePopover(); guard(() => addWidget(def.type)); } },
-      icon(def.icon), t(def.label))));
+  const menu = h('div', { id: 'add-menu', class: 'menu', popover: 'auto', onkeydown: moveInMenu }, widgetButtons((type) => {
+    menu.hidePopover();
+    guard(() => addWidget(type));
+  }));
   document.querySelector('#toolbar').append(
     h('button', { type: 'button', class: 'button', popovertarget: 'add-menu' }, icon('plus'), t('addWidget')),
     iconButton('settings', t('boardSettings'), () => guard(openBoardSettings)),
@@ -509,6 +568,7 @@ window.addEventListener('resize', measureScrollbar);
 translatePage();
 document.title = t('newTab');
 buildToolbar();
+buildContextMenu();
 initTooltips();
 guard(async () => {
   await store.load();

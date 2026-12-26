@@ -14,6 +14,9 @@
   "addWidget": {
     "message": "Widget hinzufügen"
   },
+  "newWidget": {
+    "message": "Neues Widget"
+  },
   "boardSettings": {
     "message": "Einstellungen"
   },
@@ -187,7 +190,7 @@
     }
   },
   "emptyBoard": {
-    "message": "Dein Board ist leer. Füge oben rechts ein Widget hinzu."
+    "message": "Dein Board ist leer. Füge oben rechts oder per Rechtsklick ein Widget hinzu."
   },
   "widgetBookmarks": {
     "message": "Lesezeichen"
@@ -761,7 +764,7 @@
     "message": "Board anpassen"
   },
   "welcome_arrange_text": {
-    "message": "Ziehe Widgets an ihrer Kopfzeile an einen anderen Platz. Am rechten Rand änderst du die Breite, am unteren die Höhe. Neue Widgets fügst du oben rechts hinzu."
+    "message": "Ziehe Widgets an ihrer Kopfzeile an einen anderen Platz. Am rechten Rand änderst du die Breite, am unteren die Höhe. Neue Widgets fügst du oben rechts oder per Rechtsklick auf den Hintergrund hinzu."
   },
   "welcome_footer": {
     "message": "Leiste am unteren Rand ausblenden"

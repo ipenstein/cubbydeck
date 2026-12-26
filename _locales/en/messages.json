@@ -14,6 +14,9 @@
   "addWidget": {
     "message": "Add widget"
   },
+  "newWidget": {
+    "message": "New widget"
+  },
   "boardSettings": {
     "message": "Settings"
   },
@@ -187,7 +190,7 @@
     }
   },
   "emptyBoard": {
-    "message": "Your board is empty. Add a widget at the top right."
+    "message": "Your board is empty. Add a widget at the top right or with a right-click."
   },
   "widgetBookmarks": {
     "message": "Bookmarks"
@@ -761,7 +764,7 @@
     "message": "Arrange your board"
   },
   "welcome_arrange_text": {
-    "message": "Drag widgets by their header to another place. Pull the right edge to change the width and the lower edge to change the height. Add new widgets at the top right."
+    "message": "Drag widgets by their header to another place. Pull the right edge to change the width and the lower edge to change the height. Add new widgets at the top right or by right-clicking the background."
   },
   "welcome_footer": {
     "message": "Hide the bar at the bottom"
