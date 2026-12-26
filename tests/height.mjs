@@ -114,6 +114,24 @@ await step('reset', async () => {
   await p.waitForTimeout(200);
   ok(!(await W('Stream').locator('.height-resizer button').isVisible()), 'no X while automatic');
 });
+await step('strip disappears after the reset', async () => {
+  const bar = () => W('Stream').evaluate((el) => getComputedStyle(el.querySelector('.height-resizer'), '::after').opacity);
+  await pull('Stream', 150);
+  await reset('Stream');
+  await p.mouse.move(1495, 5);
+  await p.waitForTimeout(150);
+  ok((await bar()) === '0', 'gone after a click', await bar());
+  await pull('Stream', 150);
+  await W('Stream').locator('.height-resizer').focus();
+  await p.keyboard.press('Tab');
+  await p.mouse.move(1495, 5);
+  await p.keyboard.press('Enter');
+  await p.waitForTimeout(300);
+  ok((await bar()) === '1', 'stays for the keyboard, as it has the focus', await bar());
+  await p.keyboard.press('Tab');
+  ok((await bar()) === '0', 'gone when the focus moves on', await bar());
+});
+
 await step('taller than content', async () => {
   const h = await H('Stream');
   await pull('Stream', 150);

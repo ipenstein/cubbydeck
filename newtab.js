@@ -377,7 +377,11 @@ function heightHandle(id) {
       e.preventDefault();
       setHeight(id, heightOf(id) + step).then(() => strip.scrollIntoView({ block: 'nearest' }));
     },
-  }, iconButton('close', t('autoHeight'), () => { strip.focus({ focusVisible: false }); setHeight(id, null); }));
+  }, iconButton('close', t('autoHeight'), (event) => {
+    // The strip only stays visible if the button was pressed with the keyboard (detail is 0).
+    strip.focus({ focusVisible: event.detail === 0 });
+    setHeight(id, null);
+  }));
   return strip;
 }
 

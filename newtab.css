@@ -72,12 +72,12 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .height-resizer { position: absolute; inset: auto 0 -16px; height: 14px; cursor: ns-resize; touch-action: none; outline: none; }
 .height-resizer::after { content: ""; position: absolute; inset: 5px 0; border-radius: 2px; background: var(--accent); opacity: 0; }
 .sized .height-resizer::after { inset-inline: calc(50% - 28px); opacity: 1; box-shadow: 0 0 0 1px var(--panel); }
-.height-resizer:is(:hover, .active, :focus-visible, :focus-within)::after { inset-inline: 0; opacity: 1; }
-.sized .height-resizer:is(:hover, .active, :focus-visible, :focus-within)::after { inset-inline: 0 26px; }
+.height-resizer:is(:hover, .active, :focus-visible, :has(:focus-visible))::after { inset-inline: 0; opacity: 1; }
+.sized .height-resizer:is(:hover, .active, :focus-visible, :has(:focus-visible))::after { inset-inline: 0 26px; }
 .height-resizer .icon-button { position: absolute; top: -3px; right: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); opacity: 0; }
 .height-resizer .icon { width: 13px; height: 13px; stroke-width: 2.6; }
 .widget:not(.sized) .height-resizer .icon-button, .collapsed .height-resizer { display: none; }
-.height-resizer:is(:hover, :focus-visible, :focus-within) .icon-button { opacity: 1; }
+.height-resizer:is(:hover, :focus-visible, :has(:focus-visible)) .icon-button { opacity: 1; }
 
 /* Handle in the gap to the right, changes the width */
 .resizer { position: absolute; inset: 0 -16px 0 auto; width: 14px; cursor: ew-resize; touch-action: none; }
@@ -94,7 +94,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 #board:is([data-look="quiet"], [data-look="muted"]) {
   & .widget > header { color: var(--text); }
   & .view-tiles .entry:not(:hover) { background: none; }
-  & .sized .height-resizer:not(:hover, .active, :focus-visible, :focus-within)::after { background: var(--panel); box-shadow: none; opacity: .75; }
+  & .sized .height-resizer:not(:hover, .active, :focus-visible, :has(:focus-visible))::after { background: var(--panel); box-shadow: none; opacity: .75; }
   @media (hover: hover) {
     & .widget:not(:hover, .bare) > header:not(:has(:focus-visible)) .icon-button:not(.grip, .collapsed .collapse) { opacity: 0; }
   }
