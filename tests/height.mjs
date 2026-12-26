@@ -133,7 +133,7 @@ await step('collapse', async () => {
   const h = await H('Stream');
   await W('Stream').getByRole('button', { name: 'Einklappen' }).click();
   await p.waitForTimeout(250);
-  ok((await H('Stream')) < 45 && !(await W('Stream').locator('.height-resizer').isVisible()), 'collapsed small');
+  ok((await H('Stream')) < 50 && !(await W('Stream').locator('.height-resizer').isVisible()), 'collapsed small');
   await W('Stream').getByRole('button', { name: 'Ausklappen' }).click();
   await p.waitForTimeout(250);
   ok((await H('Stream')) === h, 'height back');

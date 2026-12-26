@@ -8,9 +8,19 @@ html { overflow-x: clip; }
    scrollbar-gutter would do the same, but leaves a blank strip next to a background image. */
 body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: flex; flex-direction: column; padding: 14px 20px var(--board-bottom); background: var(--page) center / cover fixed no-repeat; }
 
+/* Mesh gradient: soft patches of neighbouring hues, derived from the chosen color */
+.mesh {
+  background-image:
+    radial-gradient(at 12% 12% in oklab, oklch(from var(--page-color) calc(l + .1) c calc(h + 22)), transparent 55%),
+    radial-gradient(at 90% 8% in oklab, oklch(from var(--page-color) calc(l + .03) c calc(h - 30)), transparent 55%),
+    radial-gradient(at 82% 88% in oklab, oklch(from var(--page-color) calc(l - .08) c calc(h + 36)), transparent 60%),
+    radial-gradient(at 12% 92% in oklab, oklch(from var(--page-color) calc(l - .05) c calc(h - 18)), transparent 55%),
+    radial-gradient(at 50% 45% in oklab, oklch(from var(--page-color) calc(l + .05) c calc(h + 6)), transparent 45%);
+}
+
 #toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
-#toolbar > .button, #toolbar > .icon-button { background: var(--panel); border: 1px solid var(--line); }
-#toolbar > .icon-button { width: 34px; height: 34px; border-radius: 6px; }
+#toolbar > .button, #toolbar > .icon-button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+#toolbar > .icon-button { width: 34px; height: 34px; }
 #toolbar > :hover { border-color: var(--control-line); }
 #add-menu { position: fixed; inset: 54px 20px auto auto; min-width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
 #add-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; text-align: left; cursor: pointer; }
@@ -23,18 +33,18 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .is-empty #board::before { content: attr(data-empty); position: absolute; inset: 40vh 0 auto; text-align: center; color: var(--muted); pointer-events: none; }
 
 /* Widget */
-.widget { position: absolute; border-radius: 8px; background: var(--panel); box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 3px 10px rgb(0 0 0 / .07); }
+.widget { --inner-radius: 12px; position: absolute; border-radius: 12px; background: var(--panel); box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 3px 10px rgb(0 0 0 / .07); }
 .widget:focus-within { z-index: 1; }
 .widget.dragging { opacity: .45; }
 .widget.added { animation: added 1.4s ease-out; }
 @keyframes added { from { box-shadow: 0 0 0 4px var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .widget.added { animation: none; } .collapse .icon { transition: none; } }
 
-.widget > header { display: flex; align-items: center; gap: 2px; min-height: 38px; padding: 0 6px 0 4px; border-radius: 8px 8px 0 0; background: var(--tint); color: #fff; cursor: grab; }
+.widget > header { display: flex; align-items: center; gap: 2px; min-height: 46px; padding: 0 10px 0 8px; border-radius: var(--inner-radius) var(--inner-radius) 0 0; background: var(--tint); color: #fff; cursor: grab; }
 .widget > header:active { cursor: grabbing; }
-.widget.collapsed:not(.folding) > header { border-radius: 8px; }
+.widget.collapsed:not(.folding) > header { border-radius: var(--inner-radius); }
 .folding > .widget-body { overflow: hidden; }
-.widget > header :focus-visible { outline-color: #fff; outline-offset: -2px; }
+.widget > header :focus-visible { outline-color: currentColor; outline-offset: -2px; }
 .widget h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .actions { display: inline-flex; }
 .grip { cursor: grab; }
@@ -42,14 +52,14 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .collapsed .collapse .icon { transform: none; }
 .widget > header .icon-button:not(.grip) { opacity: .82; }
 .widget > header .icon-button:hover, .widget > header .icon-button:focus-visible { opacity: 1; }
-.widget-body { padding: 10px; }
+.widget-body { padding: var(--body-top, 16px) 16px 16px; }
 
 /* Height set by the user, the content scrolls */
 .sized { display: flex; flex-direction: column; }
 .window-height { max-height: var(--max-height); }
 .sized > header { flex: none; }
-.sized > .widget-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 0 0 8px 8px; scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
-.sized .crumb { position: sticky; z-index: 1; top: -10px; } /* offsets the padding of the body */
+.sized > .widget-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 0 0 var(--inner-radius) var(--inner-radius); scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
+.sized .crumb { position: sticky; z-index: 1; top: calc(-1 * var(--body-top, 16px)); } /* offsets the padding of the body */
 .sized .crumb:not(:hover) { background: var(--panel); }
 .sized .notes { max-height: none; }
 .sized:not(.window-height) .notes { min-height: 100%; }
@@ -76,6 +86,61 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .widget.bare:hover > header, .widget.bare > header:focus-within { opacity: 1; pointer-events: auto; }
 .widget.bare h2 { display: none; }
 
+/* Looks. "strong" is what the rules above describe, the other two put the content first. */
+#board:is([data-look="quiet"], [data-look="muted"]) {
+  & .widget > header { color: var(--text); }
+  & .view-tiles .entry:not(:hover) { background: none; }
+  & .sized .height-resizer:not(:hover, .active, :focus-visible, :focus-within)::after { background: var(--panel); box-shadow: none; opacity: .75; }
+  @media (hover: hover) {
+    & .widget:not(:hover, .bare) > header:not(:has(:focus-visible)) .icon-button:not(.grip, .collapsed .collapse) { opacity: 0; }
+  }
+}
+#board[data-look="muted"] .widget > header {
+  background: light-dark(color-mix(in srgb, var(--tint) 22%, var(--panel)), color-mix(in srgb, var(--tint) 42%, var(--panel)));
+}
+#board[data-look="quiet"] {
+  & .widget:not(.bare) { --body-top: 0px; }
+  & .widget:not(.bare) > header { background: none; }
+  & .widget.bare > header { background: var(--panel); box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+  & .grip { color: light-dark(var(--tint), color-mix(in srgb, var(--tint) 60%, white)); }
+}
+
+/* Acrylic: lets the blurred background shine through. Less contrast and another brightness move it towards
+   the color of the panels, so that text stays readable on any image (checked in tests/acrylic.mjs). */
+:root { --backdrop: blur(26px) saturate(1.8) contrast(.5) brightness(1.6); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --backdrop: blur(26px) saturate(1.8) contrast(.65) brightness(.55); } }
+:root[data-theme="dark"] { --backdrop: blur(26px) saturate(1.8) contrast(.65) brightness(.55); }
+
+[data-surface="acrylic"], [data-surface="mica"] {
+  & .widget, & #toolbar > .button, & #toolbar > .icon-button {
+    --glass: color-mix(in srgb, var(--panel) var(--opacity), transparent);
+    background: var(--glass);
+    backdrop-filter: var(--backdrop);
+  }
+  & .widget {
+    --raised: color-mix(in srgb, var(--text) 10%, transparent);
+    --line: color-mix(in srgb, var(--text) 20%, transparent);
+    --muted: light-dark(#3c4744, #bcc8c4);
+  }
+  & #board[data-look="muted"] .widget:not(.bare) > header { background: color-mix(in srgb, var(--tint) 45%, transparent); }
+  & .sized .crumb:not(:hover) { background: color-mix(in srgb, var(--panel) 80%, transparent); backdrop-filter: blur(10px); }
+}
+
+/* Mica: nearly opaque and only tinted by the background, with a light edge and
+   more depth */
+[data-surface="mica"] {
+  --backdrop: blur(40px) saturate(150%);
+  --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
+  & .widget, & #toolbar > .button, & #toolbar > .icon-button {
+    --glass: light-dark(rgb(243 243 243 / .88), rgb(32 32 32 / .88));
+    border: 1px solid var(--edge);
+  }
+  & .widget {
+    --inner-radius: 11px; /* inside the edge */
+    box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28));
+  }
+}
+
 /* Bookmarks */
 .bookmarks { display: grid; margin: 0; padding: 0; list-style: none; }
 .bookmarks li { position: relative; min-width: 0; }
@@ -90,6 +155,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 li:hover > .edit, .edit:focus-visible { opacity: 1; }
 .view-list li:hover .entry { padding-right: 36px; }
 
+.view-list { gap: 2px; }
 .view-tiles { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
 .view-tiles .entry { flex-direction: column; justify-content: center; gap: 8px; height: 84px; padding: 8px 6px; background: var(--raised); }
 .view-tiles .entry:hover { background: var(--line); }
@@ -109,7 +175,7 @@ li:hover > .edit, .edit:focus-visible { opacity: 1; }
 .empty p { margin: 0 0 10px; }
 
 /* Clock */
-.type-clock .widget-body { padding: 18px 20px; }
+.type-clock .widget-body { padding: 22px 24px; }
 .clock-time { display: block; font-size: 52px; font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .clock-date { margin: 6px 0 0; color: var(--muted); }
 
@@ -139,6 +205,9 @@ legend { margin-bottom: 6px; padding: 0; }
 .colors input { appearance: none; display: block; width: 28px; height: 28px; margin: 0; border: 3px solid var(--panel); border-radius: 50%; background: var(--tint); cursor: pointer; }
 .colors input:checked { box-shadow: 0 0 0 2px var(--text); }
 .backup .button { margin-right: 8px; }
+.range { display: flex; align-items: center; gap: 12px; }
+.range input { flex: 1; height: 24px; accent-color: var(--accent); }
+.range output { min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
 
 .toasts { position: fixed; z-index: 10; inset: auto 0 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
 .toast { position: relative; display: flex; align-items: center; gap: 14px; overflow: hidden; max-width: calc(100vw - 40px); padding: 10px 16px; border-radius: 8px; background: var(--text); color: var(--panel); box-shadow: 0 6px 20px rgb(0 0 0 / .3); pointer-events: auto; }

@@ -150,7 +150,10 @@ function fold(entry, collapsed) {
   button.dataset.tip = label;
   entry.collapsed = collapsed;
 
-  const frame = (height) => ({ height: `${height}px`, paddingBlock: height ? getComputedStyle(body).paddingTop : '0px' });
+  const frame = (height) => {
+    const { paddingTop, paddingBottom } = height ? getComputedStyle(body) : { paddingTop: '0px', paddingBottom: '0px' };
+    return { height: `${height}px`, paddingTop, paddingBottom };
+  };
   // Starts from what is visible, also in the middle of a running animation.
   const from = frame(body.hidden ? 0 : body.offsetHeight);
   body.getAnimations().forEach((a) => a.cancel());
@@ -183,6 +186,9 @@ function sync() {
   const items = currentLayout();
   document.documentElement.dataset.theme = settings.theme;
   localStorage.setItem('theme', settings.theme);
+  board.dataset.look = settings.look;
+  document.body.dataset.surface = settings.surface;
+  document.body.style.setProperty('--opacity', `${settings.opacity}%`);
 
   for (const [id, entry] of mounted) {
     if (entry.json === contentKey(widgets[id])) continue;
@@ -206,10 +212,12 @@ function sync() {
 }
 
 async function applyBackground() {
-  const { background, backgroundColor } = store.getState().settings;
+  const { background, backgroundColor, gradient } = store.getState().settings;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
   const { style } = document.body;
   style.backgroundColor = background === 'color' ? backgroundColor : '';
+  style.setProperty('--page-color', backgroundColor);
+  document.body.classList.toggle('mesh', background === 'color' && gradient);
   const value = image ? `url("${image}")` : '';
   if (applyBackground.last !== value) style.backgroundImage = applyBackground.last = value;
 }

@@ -48,7 +48,7 @@ function run(args) {
   });
 }
 
-const workers = Math.max(1, Math.min(7, Math.floor(availableParallelism() / 2)));
+const workers = Math.max(1, Math.min(10, Math.floor(availableParallelism() / 2)));
 await Promise.all(
   Array.from({ length: workers }, async () => {
     while (queue.length) await run(queue.shift());

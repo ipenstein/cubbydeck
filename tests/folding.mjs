@@ -56,7 +56,7 @@ await step('auto height', async () => {
     'only shrinks',
     J(hs),
   );
-  ok((await H(L)) === 38 && !(await W(L).locator('.widget-body').isVisible()), 'collapsed', await H(L));
+  ok((await H(L)) === 46 && !(await W(L).locator('.widget-body').isVisible()), 'collapsed', await H(L));
   hs = check(await run(L, 'Games'), 'expand');
   ok(
     hs.every((v, i) => !i || v >= hs[i - 1]),
@@ -95,7 +95,7 @@ await step('notes keep text', async () => {
   await p.waitForTimeout(300);
   await p.reload();
   await p.waitForTimeout(500);
-  ok((await H('Notizen')) < 40, 'collapsed after reload');
+  ok((await H('Notizen')) === 46, 'collapsed after reload');
   await W('Notizen').getByRole('button', { name: 'Ausklappen' }).click();
   await p.waitForTimeout(300);
   ok((await p.locator('.notes').inputValue()) === 'bleibt', 'text there');

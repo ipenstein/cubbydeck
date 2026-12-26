@@ -49,14 +49,44 @@
   "themeDark": {
     "message": "Dark"
   },
+  "look": {
+    "message": "Widget style"
+  },
+  "lookQuiet": {
+    "message": "Quiet (color as an accent only)"
+  },
+  "lookMuted": {
+    "message": "Muted (softly colored headers)"
+  },
+  "lookStrong": {
+    "message": "Strong (colored headers, all icons)"
+  },
+  "surface": {
+    "message": "Widget background"
+  },
+  "surfaceSolid": {
+    "message": "Solid"
+  },
+  "surfaceAcrylic": {
+    "message": "Acrylic (translucent and blurred)"
+  },
+  "surfaceMica": {
+    "message": "Mica (nearly opaque, slightly tinted)"
+  },
+  "opacity": {
+    "message": "Opacity"
+  },
   "background": {
-    "message": "Background"
+    "message": "Page background"
   },
   "bgDefault": {
     "message": "Default"
   },
   "bgColor": {
     "message": "Color"
+  },
+  "gradient": {
+    "message": "Soft gradient"
   },
   "bgImage": {
     "message": "Image"
