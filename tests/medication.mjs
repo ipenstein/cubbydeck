@@ -1,4 +1,4 @@
-import { start, ok, step, overlaps, contents } from './helpers.mjs';
+import { start, ok, step, overlaps, contents, settingsTab } from './helpers.mjs';
 import { readFileSync } from 'fs';
 const { ctx, p, errors } = await start('h');
 const d = p.locator('dialog');
@@ -207,6 +207,7 @@ await step('delete+undo', async () => {
 });
 await step('export', async () => {
   await p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
+  await settingsTab(p, 'Sicherung');
   const [dl] = await Promise.all([p.waitForEvent('download'), btn(d, 'Exportieren').click()]);
   await dl.saveAs('med.json');
   ok(readFileSync('med.json', 'utf8').includes('Nasenspray'), 'in backup');

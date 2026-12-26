@@ -1426,5 +1426,23 @@
   },
   "pageMist": {
     "message": "Nebel"
+  },
+  "tabGeneral": {
+    "message": "Allgemein"
+  },
+  "tabWidgets": {
+    "message": "Widgets"
+  },
+  "tabPage": {
+    "message": "Hintergrund"
+  },
+  "backupOpen": {
+    "message": "Sicherung öffnen"
+  },
+  "exportText": {
+    "message": "Speichert Layout, Einstellungen, Hintergrundbild und die Inhalte aller Widgets in einer Datei. Lesezeichen gehören nicht dazu. Die Datei ist nicht verschlüsselt, auch Notizen und Medikamente sind darin lesbar."
+  },
+  "importHint": {
+    "message": "Ein Import ersetzt das ganze Board durch den Stand aus der Datei."
   }
 }

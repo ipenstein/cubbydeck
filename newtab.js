@@ -193,7 +193,7 @@ function sync() {
   const { settings, widgets } = store.getState();
   const items = currentLayout();
   document.documentElement.dataset.theme = settings.theme;
-  localStorage.setItem('theme', settings.theme);
+  if (!store.isTrial()) localStorage.setItem('theme', settings.theme);
   board.dataset.look = settings.look;
   document.body.dataset.surface = settings.surface;
   document.body.classList.toggle('outlined', settings.outline);
@@ -223,7 +223,9 @@ function sync() {
 
 async function applyBackground() {
   const { background, backgroundColor, gradient } = store.getState().settings;
+  const turn = applyBackground.turn = (applyBackground.turn ?? 0) + 1;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
+  if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
   const { style } = document.body;
   style.backgroundColor = background === 'color' ? backgroundColor : '';
   style.setProperty('--page-color', backgroundColor);
@@ -548,7 +550,7 @@ function buildContextMenu() {
     h('p', {}, t('newWidget')),
     widgetButtons((type) => pick(() => addWidget(type, point))),
     h('hr'),
-    h('button', { type: 'button', onclick: () => pick(openBoardSettings) }, icon('settings'), t('boardSettings')));
+    h('button', { type: 'button', onclick: () => pick(() => openBoardSettings()) }, icon('settings'), t('boardSettings')));
   document.body.append(menu);
 
   const show = () => {
@@ -578,7 +580,7 @@ function buildToolbar() {
   }));
   document.querySelector('#toolbar').append(
     h('button', { type: 'button', class: 'button', popovertarget: 'add-menu' }, icon('plus'), t('addWidget')),
-    iconButton('settings', t('boardSettings'), () => guard(openBoardSettings)),
+    iconButton('settings', t('boardSettings'), () => guard(() => openBoardSettings())),
     menu);
 }
 

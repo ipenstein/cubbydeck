@@ -1426,5 +1426,23 @@
   },
   "pageMist": {
     "message": "Mist"
+  },
+  "tabGeneral": {
+    "message": "General"
+  },
+  "tabWidgets": {
+    "message": "Widgets"
+  },
+  "tabPage": {
+    "message": "Background"
+  },
+  "backupOpen": {
+    "message": "Open backup"
+  },
+  "exportText": {
+    "message": "Saves the layout, settings, background image and the contents of all widgets to a file. Bookmarks aren't included. The file isn't encrypted, so notes and medication can be read in it."
+  },
+  "importHint": {
+    "message": "An import replaces the whole board with the one from the file."
   }
 }

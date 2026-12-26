@@ -1,4 +1,4 @@
-import { start, ok, step, server, colsOf, ICON } from './helpers.mjs';
+import { start, ok, step, server, colsOf, ICON, settingsTab } from './helpers.mjs';
 import { readFileSync, writeFileSync } from 'fs';
 const srv = await server();
 const { ctx, p, id, errors } = await start('b');
@@ -43,6 +43,7 @@ await step('export', async () => {
   await p.locator('.notes').fill('wichtig');
   await p.waitForTimeout(500);
   await gear();
+  await settingsTab(p, 'Sicherung');
   const [dl] = await Promise.all([p.waitForEvent('download'), d.getByRole('button', { name: 'Exportieren' }).click()]);
   await dl.saveAs('backup.json');
   file = JSON.parse(readFileSync('backup.json'));
@@ -56,6 +57,7 @@ await step('settings', async () => {
   await gear();
   await d.getByLabel('Spalten').selectOption('2');
   await d.getByLabel('Farbschema').selectOption('dark');
+  await settingsTab(p, 'Hintergrund');
   await d.getByLabel('Hintergrund der Seite').selectOption('image');
   await d.getByRole('button', { name: 'Speichern' }).click();
   ok(await d.getByText('Wähle eine Bilddatei aus').isVisible(), 'image required');

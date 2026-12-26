@@ -124,6 +124,9 @@ export const contents = (page) => page.evaluate(async () => {
   return Object.fromEntries(await Promise.all(all.map(async ([k, record]) => [k.slice(5), await open(k.slice(5), record)])));
 });
 
+/** Switches the tab in the settings of the board. */
+export const settingsTab = (page, name) => page.locator('dialog').getByRole('tab', { name, exact: true }).click();
+
 export function ok(condition, message, details = '') {
   console.log((condition ? 'ok   ' : 'FAIL ') + message, condition ? '' : details);
   if (!condition) process.exitCode = 1;

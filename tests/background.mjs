@@ -1,8 +1,8 @@
-import { start, ok, step } from './helpers.mjs';
+import { start, ok, step, settingsTab } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('background');
 const dialog = p.locator('dialog');
-const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
+const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click().then(() => settingsTab(p, 'Hintergrund'));
 const save = async () => {
   await dialog.getByRole('button', { name: 'Speichern' }).click();
   await p.waitForTimeout(300);

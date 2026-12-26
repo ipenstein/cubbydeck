@@ -1,5 +1,5 @@
 import { h, t, checkbox, field, select } from './lib/dom.js';
-import { formDialog, FormError, toast } from './lib/ui.js';
+import { formDialog, FormError, guard, tabbed, toast } from './lib/ui.js';
 import * as store from './lib/store.js';
 
 const MAX_IMAGE_EDGE = 2560;
@@ -69,7 +69,8 @@ function pageColorPicker(selected, gradient) {
   return { input, el: h('fieldset', {}, h('legend', {}, t('bgColor')), list, h('label', { class: 'own-color' }, input, t('colorOwn'))) };
 }
 
-export async function openBoardSettings() {
+/** tab: 'general' (default), 'widgets', 'page' or 'backup'. The board shows changes at once, saving keeps them. */
+export async function openBoardSettings(tab) {
   const { settings } = store.getState();
   const hasImage = Boolean(await store.getBackgroundImage());
 
@@ -113,50 +114,75 @@ export async function openBoardSettings() {
     if (backupFile) upload.closest('dialog').close();
   });
 
-  await formDialog({
+  const tabs = tabbed([
+    ['general', t('tabGeneral'), [field(t('theme'), theme), field(t('columns'), columns), widthField]],
+    ['widgets', t('tabWidgets'), [
+      field(t('look'), look), field(t('surface'), surface), opacityField, h('div', { class: 'checks' }, outline.el, shadow.el)]],
+    ['page', t('tabPage'), [field(t('background'), background), colorField, imageField]],
+    ['backup', t('backup'), [
+      h('p', {}, t('exportText')),
+      h('button', { type: 'button', class: 'button', onclick: () => guard(exportFile) }, t('exportFile')),
+      h('p', {}, t('importHint')),
+      h('button', { type: 'button', class: 'button', onclick: () => upload.click() }, t('importFile')),
+      upload]],
+  ], tab);
+
+  const validWidth = () => width.valueAsNumber >= min && width.valueAsNumber <= max;
+  let newImage = null; // data URL
+  const values = () => ({
+    columns: columns.value === 'auto' ? 'auto' : Number(columns.value),
+    columnWidth: validWidth() ? width.valueAsNumber : settings.columnWidth,
+    theme: theme.value,
+    look: look.value,
+    surface: surface.value,
+    opacity: opacity.valueAsNumber,
+    outline: outline.input.checked,
+    shadow: shadow.input.checked,
+    background: background.value,
+    backgroundColor: color.input.value,
+    gradient: gradient.input.checked,
+  });
+  let open = true;
+  const tryOut = () => { if (open) store.tryOut({ ...values(), image: newImage }); };
+  let reading = null;
+  image.addEventListener('change', () => {
+    const file = image.files[0];
+    newImage = null;
+    reading = file ? readImage(file).then((data) => { if (image.files[0] === file) newImage = data; }) : null;
+    reading?.then(tryOut, () => {}); // saving reports a file that can't be read
+  });
+  tabs.el.addEventListener('input', tryOut);
+  tabs.el.addEventListener('change', tryOut);
+
+  const closed = formDialog({
     title: t('boardSettings'),
-    content: [
-      field(t('columns'), columns),
-      widthField,
-      field(t('theme'), theme),
-      field(t('look'), look),
-      field(t('surface'), surface),
-      opacityField,
-      h('div', { class: 'checks' }, outline.el, shadow.el),
-      field(t('background'), background),
-      colorField,
-      imageField,
-      h('fieldset', { class: 'backup' }, h('legend', {}, t('backup')),
-        h('button', { type: 'button', class: 'button', onclick: exportFile }, t('exportFile')),
-        h('button', { type: 'button', class: 'button', onclick: () => upload.click() }, t('importFile')),
-        upload),
-    ],
+    className: 'board-settings',
+    content: tabs.el,
     submit: t('save'),
     onSubmit: async () => {
-      const columnWidth = width.valueAsNumber;
-      if (columns.value === 'auto' && !(columnWidth >= min && columnWidth <= max)) {
+      if (columns.value === 'auto' && !validWidth()) {
+        tabs.show('general');
         throw new FormError(t('columnWidthInvalid', min, max));
       }
       if (background.value === 'image') {
-        if (image.files[0]) await store.setBackgroundImage(await readImage(image.files[0]));
-        else if (!hasImage) throw new FormError(t('bgMissing'));
+        try {
+          await reading;
+          if (!newImage && !hasImage) throw new FormError(t('bgMissing'));
+        } catch (error) {
+          tabs.show('page');
+          throw error;
+        }
+        if (newImage) await store.setBackgroundImage(newImage);
       }
-      await store.update((s) => {
-        Object.assign(s.settings, {
-          columns: columns.value === 'auto' ? 'auto' : Number(columns.value),
-          columnWidth,
-          theme: theme.value,
-          look: look.value,
-          surface: surface.value,
-          opacity: opacity.valueAsNumber,
-          outline: outline.input.checked,
-          shadow: shadow.input.checked,
-          background: background.value,
-          backgroundColor: color.input.value,
-          gradient: gradient.input.checked,
-        });
-      });
+      await store.update((s) => { Object.assign(s.settings, values()); });
     },
   });
+  if (tab) tabs.focus();
+  try {
+    await closed;
+  } finally {
+    open = false;
+    store.tryOut(null);
+  }
   if (backupFile) await importFile(backupFile);
 }

@@ -37,9 +37,9 @@ await step('check off', async () => {
 await step('buttons', async () => {
   for (const n of ['Lesezeichen hinzufügen', 'Beim Browserstart anzeigen', 'Sicherung anlegen'])
     await W.getByRole('checkbox', { name: n }).uncheck();
-  await W.getByRole('button', { name: 'Einstellungen', exact: true }).click();
+  await W.getByRole('button', { name: 'Sicherung öffnen', exact: true }).click();
   await d.waitFor();
-  ok(await d.getByText('Exportieren').isVisible(), 'opens settings');
+  ok(await d.getByText('Exportieren').isVisible(), 'opens the right tab');
   await p.keyboard.press('Escape');
   for (const [n, u] of [
     ['Chrome-Einstellung öffnen', 'chrome://settings/onStartup'],
