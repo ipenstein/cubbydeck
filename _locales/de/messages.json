@@ -49,6 +49,18 @@
   "themeDark": {
     "message": "Dunkel"
   },
+  "look": {
+    "message": "Darstellung der Widgets"
+  },
+  "lookQuiet": {
+    "message": "Ruhig (Farbe nur als Akzent)"
+  },
+  "lookMuted": {
+    "message": "Gedämpft (dezent farbige Kopfzeilen)"
+  },
+  "lookStrong": {
+    "message": "Kräftig (farbige Kopfzeilen, alle Symbole)"
+  },
   "background": {
     "message": "Hintergrund"
   },

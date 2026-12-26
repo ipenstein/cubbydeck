@@ -150,7 +150,10 @@ function fold(entry, collapsed) {
   button.dataset.tip = label;
   entry.collapsed = collapsed;
 
-  const frame = (height) => ({ height: `${height}px`, paddingBlock: height ? getComputedStyle(body).paddingTop : '0px' });
+  const frame = (height) => {
+    const { paddingTop, paddingBottom } = height ? getComputedStyle(body) : { paddingTop: '0px', paddingBottom: '0px' };
+    return { height: `${height}px`, paddingTop, paddingBottom };
+  };
   // Starts from what is visible, also in the middle of a running animation.
   const from = frame(body.hidden ? 0 : body.offsetHeight);
   body.getAnimations().forEach((a) => a.cancel());
@@ -183,6 +186,7 @@ function sync() {
   const items = currentLayout();
   document.documentElement.dataset.theme = settings.theme;
   localStorage.setItem('theme', settings.theme);
+  board.dataset.look = settings.look;
 
   for (const [id, entry] of mounted) {
     if (entry.json === contentKey(widgets[id])) continue;

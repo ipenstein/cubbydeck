@@ -34,7 +34,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .widget > header:active { cursor: grabbing; }
 .widget.collapsed:not(.folding) > header { border-radius: 8px; }
 .folding > .widget-body { overflow: hidden; }
-.widget > header :focus-visible { outline-color: #fff; outline-offset: -2px; }
+.widget > header :focus-visible { outline-color: currentColor; outline-offset: -2px; }
 .widget h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .actions { display: inline-flex; }
 .grip { cursor: grab; }
@@ -42,14 +42,14 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .collapsed .collapse .icon { transform: none; }
 .widget > header .icon-button:not(.grip) { opacity: .82; }
 .widget > header .icon-button:hover, .widget > header .icon-button:focus-visible { opacity: 1; }
-.widget-body { padding: 10px; }
+.widget-body { padding: var(--body-top, 10px) 10px 10px; }
 
 /* Height set by the user, the content scrolls */
 .sized { display: flex; flex-direction: column; }
 .window-height { max-height: var(--max-height); }
 .sized > header { flex: none; }
 .sized > .widget-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 0 0 8px 8px; scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
-.sized .crumb { position: sticky; z-index: 1; top: -10px; } /* offsets the padding of the body */
+.sized .crumb { position: sticky; z-index: 1; top: calc(-1 * var(--body-top, 10px)); } /* offsets the padding of the body */
 .sized .crumb:not(:hover) { background: var(--panel); }
 .sized .notes { max-height: none; }
 .sized:not(.window-height) .notes { min-height: 100%; }
@@ -75,6 +75,25 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .widget.bare > header { position: absolute; z-index: 2; top: -12px; right: 8px; min-height: 30px; padding: 0 2px; border-radius: 6px; opacity: 0; pointer-events: none; }
 .widget.bare:hover > header, .widget.bare > header:focus-within { opacity: 1; pointer-events: auto; }
 .widget.bare h2 { display: none; }
+
+/* Looks. "strong" is what the rules above describe, the other two put the content first. */
+#board:is([data-look="quiet"], [data-look="muted"]) {
+  & .widget > header { color: var(--text); }
+  & .view-tiles .entry:not(:hover) { background: none; }
+  & .sized .height-resizer:not(:hover, .active, :focus-visible, :focus-within)::after { background: var(--panel); box-shadow: none; opacity: .75; }
+  @media (hover: hover) {
+    & .widget:not(:hover, .bare) > header:not(:has(:focus-visible)) .icon-button:not(.grip, .collapsed .collapse) { opacity: 0; }
+  }
+}
+#board[data-look="muted"] .widget > header {
+  background: light-dark(color-mix(in srgb, var(--tint) 22%, var(--panel)), color-mix(in srgb, var(--tint) 42%, var(--panel)));
+}
+#board[data-look="quiet"] {
+  & .widget:not(.bare) { --body-top: 0px; }
+  & .widget:not(.bare) > header { background: none; }
+  & .widget.bare > header { background: var(--raised); box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+  & .grip { color: light-dark(var(--tint), color-mix(in srgb, var(--tint) 60%, white)); }
+}
 
 /* Bookmarks */
 .bookmarks { display: grid; margin: 0; padding: 0; list-style: none; }

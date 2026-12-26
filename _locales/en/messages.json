@@ -49,6 +49,18 @@
   "themeDark": {
     "message": "Dark"
   },
+  "look": {
+    "message": "Widget style"
+  },
+  "lookQuiet": {
+    "message": "Quiet (color as an accent only)"
+  },
+  "lookMuted": {
+    "message": "Muted (softly colored headers)"
+  },
+  "lookStrong": {
+    "message": "Strong (colored headers, all icons)"
+  },
   "background": {
     "message": "Background"
   },

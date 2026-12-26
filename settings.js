@@ -52,6 +52,7 @@ export async function openBoardSettings() {
   const width = h('input', { type: 'number', min, max, step: 10, value: settings.columnWidth });
   const widthField = field(t('columnWidth'), width);
   const theme = select([['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]], settings.theme);
+  const look = select([['quiet', t('lookQuiet')], ['muted', t('lookMuted')], ['strong', t('lookStrong')]], settings.look);
   const background = select([['default', t('bgDefault')], ['color', t('bgColor')], ['image', t('bgImage')]], settings.background);
   const color = h('input', { type: 'color', value: settings.backgroundColor });
   const image = h('input', { type: 'file', accept: 'image/*' });
@@ -79,6 +80,7 @@ export async function openBoardSettings() {
       field(t('columns'), columns),
       widthField,
       field(t('theme'), theme),
+      field(t('look'), look),
       field(t('background'), background),
       colorField,
       imageField,
@@ -102,6 +104,7 @@ export async function openBoardSettings() {
           columns: columns.value === 'auto' ? 'auto' : Number(columns.value),
           columnWidth,
           theme: theme.value,
+          look: look.value,
           background: background.value,
           backgroundColor: color.value,
         });
