@@ -20,7 +20,24 @@ Nach Änderungen am Code auf `chrome://extensions` bei der Erweiterung auf „Ne
 - Neue Widget-Typen: Modul in `widgets/` anlegen und in `widgets/index.js` eintragen, dort ist die Schnittstelle beschrieben.
 - Texte stehen in `_locales/de` und `_locales/en`.
 - Das Wetter der Uhr kommt von [Open-Meteo](https://open-meteo.com/) (kostenlos nur für nicht-kommerzielle Nutzung). Übertragen werden nur der Suchtext und die auf etwa 1 km gerundeten Koordinaten, und nur, wenn ein Ort eingestellt wird.
-- Kein Build-Schritt, keine Abhängigkeiten.
+- Kein Build-Schritt, keine Abhängigkeiten (nur die Tests brauchen Playwright).
+
+## Tests
+
+Die Tests starten ein eigenes Chromium mit der Erweiterung und bedienen das Board wie ein Mensch. Einmalig einrichten:
+
+```bash
+cd tests && npm install && npm run setup
+```
+
+Alle ausführen, oder nur die mit passendem Namen:
+
+```bash
+npm test
+npm test -- toast
+```
+
+Wetterdienst und Suchmaschine werden dabei nachgestellt. `node weather.mjs real` fragt den echten Wetterdienst.
 
 ## Berechtigungen
 

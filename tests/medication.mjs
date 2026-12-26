@@ -1,0 +1,241 @@
+import { start, ok, step, overlaps } from './helpers.mjs';
+import { readFileSync } from 'fs';
+const { ctx, p, errors } = await start('h');
+const d = p.locator('dialog');
+const w = p.locator('.type-medication');
+const at = async (t) => {
+  await p.clock.setFixedTime(new Date(t));
+  await p.reload();
+  await p.waitForTimeout(500);
+};
+const btn = (l, n, exact = true) => l.getByRole('button', { name: n, exact });
+const save = async (n = 'Hinzufügen') => {
+  await btn(d, n).click();
+  await p.waitForTimeout(250);
+};
+const store = () =>
+  p.evaluate(
+    async () =>
+      Object.entries(await chrome.storage.local.get(null)).filter(
+        ([k, v]) => k.startsWith('data:') && v.value?.meds,
+      )[0]?.[1].value,
+  );
+const stock = async (n) => (await store()).meds.find((m) => m.name === n).stock;
+await at('2026-12-26T08:05:00');
+await step('add widget', async () => {
+  await btn(p, 'Widget hinzufügen').click();
+  await p.locator('#add-menu').getByText('Medikamente').click();
+  await p.waitForTimeout(400);
+  ok(await w.getByText('Noch keine Medikamente').isVisible(), 'empty state');
+});
+await step('times', async () => {
+  await btn(w, 'Einnahmezeiten').click();
+  await btn(d, 'Zeit hinzufügen').click();
+  await save('Speichern');
+  ok(await d.getByText('für jede Einnahmezeit').isVisible(), 'time required');
+  const r = d.locator('.times > div').last();
+  await r.locator('[type=time]').fill('07:30');
+  await r.locator('[type=text]').fill('Nüchtern');
+  await save('Speichern');
+  ok((await store()).times[0].label === 'Nüchtern', 'sorted by time');
+});
+const dose = (t, v) => d.locator('.doses label', { hasText: t }).locator('input').fill(v);
+await step('add daily', async () => {
+  await btn(w.locator('header'), 'Medikament hinzufügen').click();
+  await save();
+  ok(await d.getByText('Gib einen Namen ein').isVisible(), 'name required');
+  await d.getByLabel('Name').fill('Präparat A');
+  await save();
+  ok(await d.getByText('mindestens eine Einnahmezeit').isVisible(), 'dose required');
+  await dose('Nüchtern', '1');
+  await d.getByLabel('Aktueller Bestand').fill('abc');
+  await save();
+  ok(await d.getByText('Ungültiger Wert').isVisible(), 'bad number');
+  await d.getByLabel('Aktueller Bestand').fill('10');
+  await d.getByLabel('Packungsgröße').fill('100');
+  await save();
+  ok(
+    await w.locator('.notice.low').getByText('reicht bis 4.1.2027').isVisible(),
+    'warning with date',
+    await w.textContent(),
+  );
+});
+await step('others', async () => {
+  await btn(w.locator('header'), 'Medikament hinzufügen').click();
+  await d.getByLabel('Name').fill('Präparat B mit einem wirklich ziemlich langen Namen forte retard 1000');
+  await dose('Morgens', '½');
+  await dose('Abends', '1');
+  await d.getByLabel('Aktueller Bestand').fill('200');
+  await save();
+  await btn(w.locator('header'), 'Medikament hinzufügen').click();
+  await d.getByLabel('Name').fill('Wochenspritze');
+  await d.getByRole('combobox', { name: /^Einheit/ }).selectOption('injection');
+  await d.getByRole('combobox', { name: /^Rhythmus/ }).selectOption('weekdays');
+  await dose('Morgens', '1');
+  await d.getByLabel('Aktueller Bestand').fill('4');
+  await save();
+  ok(await d.getByText('mindestens einen Wochentag').isVisible(), 'weekday required');
+  await d.getByLabel('Mo', { exact: true }).check();
+  await save();
+  await btn(w.locator('header'), 'Medikament hinzufügen').click();
+  await d.getByLabel('Name').fill('Nasenspray');
+  await d.getByRole('combobox', { name: /^Einheit/ }).selectOption('spray');
+  await dose('Morgens', '1');
+  await d.getByLabel('Vorrat zählen').uncheck();
+  ok(!(await d.getByLabel('Aktueller Bestand').isVisible()), 'stock fields hidden');
+  await save();
+  await btn(w.locator('header'), 'Medikament hinzufügen').click();
+  await d.getByLabel('Name').fill('Schmerzmittel');
+  await d.getByRole('combobox', { name: /^Rhythmus/ }).selectOption('needed');
+  await d.getByLabel('Aktueller Bestand').fill('20');
+  await save();
+  ok((await w.locator('.intakes').count()) === 4, '3 times + as needed', await w.locator('.intakes').count());
+  ok((await w.locator('.intakes').getByText('Wochenspritze').count()) === 0, 'weekly not today');
+  ok((await w.locator('.intakes.due').count()) === 2, 'both morning times due at 8:05');
+  await w.locator('summary').click();
+  ok(
+    await w.getByText('nächste Einnahme: Mo., 28.12.').isVisible(),
+    'next weekly',
+    await w.locator('details').textContent(),
+  );
+  await p.mouse.move(750, 890);
+});
+await step('take', async () => {
+  await w.getByRole('checkbox', { name: /Präparat A/ }).check();
+  await p.waitForTimeout(250);
+  ok((await stock('Präparat A')) === 9, 'deducted');
+  ok((await p.evaluate(() => document.activeElement.type)) === 'checkbox', 'focus kept');
+  await w.getByRole('checkbox', { name: /Präparat A/ }).uncheck();
+  await p.waitForTimeout(250);
+  ok((await stock('Präparat A')) === 10, 'untick restores');
+  await btn(w, 'Alle genommen').click();
+  await p.waitForTimeout(250);
+  const B = (await store()).meds[1];
+  ok(B.stock === 199.5, 'all: half tablet deducted', B.stock);
+  await btn(p, 'Rückgängig').last().click();
+  await p.waitForTimeout(250);
+  ok((await store()).meds[1].stock === 200, 'undo all');
+  const n = w.locator('.needed');
+  await n.getByRole('button', { name: /Einnahme eintragen/ }).click();
+  await p.waitForTimeout(200);
+  await p.clock.setFixedTime(new Date('2026-12-26T08:06:00'));
+  await n.getByRole('button', { name: /Einnahme eintragen/ }).click();
+  await p.waitForTimeout(200);
+  ok((await stock('Schmerzmittel')) === 18 && (await n.getByText('2 ×').isVisible()), 'as needed twice');
+  await n.getByText('2 ×').click();
+  await p.waitForTimeout(200);
+  ok((await stock('Schmerzmittel')) === 19, 'undo last');
+});
+await step('rapid clicks', async () => {
+  await w.locator('.intakes [type=checkbox]').evaluateAll((x) => x.forEach((c) => c.click()));
+  await p.waitForTimeout(500);
+  const s = await store();
+  ok(Object.keys(s.log['2026-12-26']).length === 5 && s.meds[0].stock === 9, 'no intake lost', JSON.stringify(s.log));
+});
+await step('two tabs', async () => {
+  const q = await ctx.newPage();
+  await q.clock.setFixedTime(new Date('2026-12-26T08:05:00'));
+  await q.goto('chrome://newtab/');
+  await q.waitForTimeout(500);
+  await q.getByRole('checkbox', { name: /Präparat A/ }).uncheck();
+  await p.waitForTimeout(300);
+  ok(!(await w.getByRole('checkbox', { name: /Präparat A/ }).isChecked()), 'other tab follows');
+  await q.close();
+  await w.getByRole('checkbox', { name: /Präparat A/ }).check();
+  await p.waitForTimeout(200);
+});
+await step('pack', async () => {
+  await w
+    .locator('.notice.low')
+    .getByRole('button', { name: /Neue Packung/ })
+    .click();
+  await p.waitForTimeout(250);
+  ok((await stock('Präparat A')) === 109 && (await w.locator('.notice.low').count()) === 0, 'pack added, warning gone');
+});
+await step('edit while taking', async () => {
+  const li = w.locator('.intakes li', { hasText: 'Präparat A' });
+  await li.hover();
+  await li.locator('.edit').click();
+  await p.evaluate(async () => {
+    const e = Object.entries(await chrome.storage.local.get(null)).find(([k, v]) => v.value?.meds);
+    e[1].value.meds[0].stock = 50;
+    e[1].by = 'other';
+    await chrome.storage.local.set({ [e[0]]: e[1] });
+  });
+  await d.getByLabel('Name').fill('Präparat A2');
+  await save('Speichern');
+  ok((await stock('Präparat A2')) === 50, 'untouched stock not overwritten');
+});
+await step('time in use', async () => {
+  await btn(w, 'Einnahmezeiten').click();
+  await d.locator('.times > div').first().getByRole('button').click();
+  await save('Speichern');
+  ok(await d.getByText('wird noch von Präparat A2 verwendet').isVisible(), 'time in use');
+  await btn(d, 'Abbrechen').click();
+});
+await step('next days', async () => {
+  await at('2026-12-28T06:00:00');
+  ok(
+    (await w.getByText('5 Einnahmen offen').count()) === 0 &&
+      (await w.getByText('So., 27.12.: 4 Einnahmen offen').isVisible()),
+    'yesterday open',
+    await w.textContent(),
+  );
+  ok((await w.locator('.intakes').getByText('Wochenspritze').count()) === 1, 'weekly today');
+  ok((await w.locator('.due').count()) === 0, 'nothing due at 6');
+  await btn(w, 'Nachtragen').click();
+  await w.getByRole('checkbox', { name: /Präparat A2/ }).check();
+  await p.waitForTimeout(200);
+  await btn(w, 'Rest als ausgelassen markieren').click();
+  await p.waitForTimeout(300);
+  ok((await w.getByText('ausgelassen', { exact: true }).count()) === 3, 'rest skipped');
+  ok((await stock('Präparat A2')) === 49, 'past intake deducted, skipped not');
+  await btn(w, 'Nächster Tag').click();
+  ok(
+    (await w.getByText('Heute, Mo., 28.12.').isVisible()) && (await btn(w, 'Nachtragen').count()) === 0,
+    'back, no notice',
+  );
+});
+await step('delete+undo', async () => {
+  const li = w.locator('.intakes li', { hasText: 'Nasenspray' });
+  await li.hover();
+  await li.locator('.edit').click();
+  await btn(d, 'Löschen').click();
+  await p.waitForTimeout(250);
+  ok((await store()).meds.length === 4, 'deleted');
+  await btn(p, 'Rückgängig').last().click();
+  await p.waitForTimeout(250);
+  ok((await store()).meds[3].name === 'Nasenspray', 'undo');
+});
+await step('export', async () => {
+  await p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
+  const [dl] = await Promise.all([p.waitForEvent('download'), btn(d, 'Exportieren').click()]);
+  await dl.saveAs('med.json');
+  ok(readFileSync('med.json', 'utf8').includes('Nasenspray'), 'in backup');
+  await p.keyboard.press('Escape');
+});
+await step('narrow dark', async () => {
+  await p.emulateMedia({ colorScheme: 'dark' });
+  await p.setViewportSize({ width: 420, height: 900 });
+  await p.waitForTimeout(300);
+  await w.scrollIntoViewIfNeeded();
+  ok(
+    (await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)) && (await overlaps(p)) === 0,
+    'no overflow',
+  );
+});
+await step('remove asks', async () => {
+  await btn(w, 'Widget entfernen').click();
+  ok(await d.getByText('werden gelöscht').isVisible(), 'asks first');
+  await btn(d, 'Abbrechen').click();
+  ok((await w.count()) === 1, 'kept');
+  await btn(w, 'Widget entfernen').click();
+  await btn(d, 'Löschen').click();
+  await p.waitForTimeout(300);
+  ok((await w.count()) === 0, 'removed');
+  await btn(p, 'Rückgängig').last().click();
+  await p.waitForTimeout(400);
+  ok((await store()).meds.length === 5, 'undo restores all');
+});
+ok(!errors.length, 'no errors', JSON.stringify(errors));
+await ctx.close();

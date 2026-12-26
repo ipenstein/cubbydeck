@@ -1,0 +1,12 @@
+{
+  "name": "cubbytab-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "playwright install chromium",
+    "test": "node run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

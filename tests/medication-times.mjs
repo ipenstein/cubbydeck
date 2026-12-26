@@ -1,0 +1,22 @@
+import { start, ok, step } from './helpers.mjs';
+const { ctx, p, errors } = await start('i');
+const d = p.locator('dialog');
+await step('time', async () => {
+  await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
+  await p.locator('#add-menu').getByText('Medikamente').click();
+  await p.waitForTimeout(300);
+  const open = () => p.locator('.type-medication').getByRole('button', { name: 'Einnahmezeiten' }).click();
+  await open();
+  const i = d.locator('[type=time]').first();
+  await i.click({ position: { x: 14, y: 17 } });
+  await p.keyboard.press('Tab');
+  await p.keyboard.press('ArrowUp');
+  ok((await i.inputValue()) === '08:05', 'arrow steps 5 minutes', await i.inputValue());
+  await i.fill('07:32');
+  await d.getByRole('button', { name: 'Speichern' }).click();
+  await p.waitForTimeout(300);
+  await open();
+  ok((await d.locator('[type=time]').first().inputValue()) === '07:32', 'typed odd minute is kept');
+});
+ok(!errors.length, 'no errors', JSON.stringify(errors));
+await ctx.close();
