@@ -44,7 +44,7 @@ await step('collapsed', async () => {
 
 await step('muted', async () => {
   await choose('Gedämpft (dezent farbige Kopfzeilen)');
-  ok((await style(home.locator('header'), 'backgroundColor')) !== TRANSPARENT, 'colored header');
+  ok((await style(home.locator('header'), 'backgroundImage')).includes('gradient'), 'header color fades out');
   ok((await style(close, 'opacity')) === '0', 'icons hidden');
 });
 

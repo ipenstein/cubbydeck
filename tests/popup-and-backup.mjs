@@ -88,6 +88,7 @@ await step('import', async () => {
   f2.app = 'startboard'; // backups made before the extension was renamed
   writeFileSync('b2.json', JSON.stringify(f2));
   writeFileSync('bad.json', '{"a":1}');
+  await p.locator('.note-view').click();
   await p.locator('.notes').fill('anders');
   await p.waitForTimeout(400);
   await gear();
