@@ -1028,5 +1028,254 @@
   },
   "parkingNoGroup": {
     "message": "Ohne Gruppe"
+  },
+  "widgetTools": {
+    "message": "Werkzeuge"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "copyNamed": {
+    "message": "$P1$ kopieren",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jsonFormat": {
+    "message": "Formatieren"
+  },
+  "jsonMinify": {
+    "message": "Verkleinern"
+  },
+  "jsonValid": {
+    "message": "Gültiges JSON"
+  },
+  "jsonInvalid": {
+    "message": "Fehler in Zeile $P1$, Spalte $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "plainText": {
+    "message": "Klartext"
+  },
+  "base64Invalid": {
+    "message": "Das ist kein gültiges Base64."
+  },
+  "base64Binary": {
+    "message": "Der Inhalt ist kein Text, sondern enthält Binärdaten."
+  },
+  "regexPattern": {
+    "message": "Regulärer Ausdruck"
+  },
+  "regexFlags": {
+    "message": "Flags"
+  },
+  "regexText": {
+    "message": "Text zum Testen"
+  },
+  "regexSlow": {
+    "message": "Abgebrochen: Dieser Ausdruck braucht zu lange."
+  },
+  "matches_one": {
+    "message": "$P1$ Treffer",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "matches_many": {
+    "message": "$P1$ Treffer",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorAny": {
+    "message": "Beliebige CSS-Farbe"
+  },
+  "colorPick": {
+    "message": "Farbe vom Bildschirm aufnehmen"
+  },
+  "colorInvalid": {
+    "message": "Diese Farbe kenne ich nicht."
+  },
+  "colorContrast": {
+    "message": "Kontrast zu Weiß $P1$, zu Schwarz $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeTool": {
+    "message": "Zeit"
+  },
+  "timeInput": {
+    "message": "Unix-Zeit oder Datum"
+  },
+  "timeUnit": {
+    "message": "Erkannt als Unix-Zeit in $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeInvalid": {
+    "message": "Das ist weder Unix-Zeit noch Datum."
+  },
+  "timeLocal": {
+    "message": "Lokal"
+  },
+  "timeDistance": {
+    "message": "Abstand"
+  },
+  "now": {
+    "message": "Jetzt"
+  },
+  "toolReset": {
+    "message": "Werkzeug zurücksetzen"
+  },
+  "toolWasReset": {
+    "message": "$P1$ zurückgesetzt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "urlInput": {
+    "message": "Adresse, Parameter oder Text"
+  },
+  "urlEncode": {
+    "message": "Kodieren"
+  },
+  "urlDecode": {
+    "message": "Dekodieren"
+  },
+  "urlEscapes": {
+    "message": "Der Text enthält ungültige %-Zeichen."
+  },
+  "urlHost": {
+    "message": "Host"
+  },
+  "urlPath": {
+    "message": "Pfad"
+  },
+  "urlHash": {
+    "message": "Anker"
+  },
+  "urlParams": {
+    "message": "Parameter ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "urlClean": {
+    "message": "Ohne Tracking"
+  },
+  "sizeBase": {
+    "message": "1 rem in px"
+  },
+  "sizeFluid": {
+    "message": "Mitwachsende Größe"
+  },
+  "sizeFrom": {
+    "message": "Größe klein (px)"
+  },
+  "sizeTo": {
+    "message": "Größe groß (px)"
+  },
+  "sizeMinWidth": {
+    "message": "Fenster schmal (px)"
+  },
+  "sizeMaxWidth": {
+    "message": "Fenster breit (px)"
+  },
+  "sizeSameWidth": {
+    "message": "Die beiden Fensterbreiten müssen sich unterscheiden."
+  },
+  "sizeInvalid": {
+    "message": "Gib überall eine Zahl ein."
+  },
+  "contrastTool": {
+    "message": "Kontrast"
+  },
+  "contrastText": {
+    "message": "Textfarbe"
+  },
+  "contrastBackground": {
+    "message": "Hintergrundfarbe"
+  },
+  "contrastPicker": {
+    "message": "$P1$ wählen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastDropper": {
+    "message": "$P1$ vom Bildschirm aufnehmen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastSwap": {
+    "message": "Farben tauschen"
+  },
+  "contrastNormal": {
+    "message": "Normaler Text"
+  },
+  "contrastLarge": {
+    "message": "Großer Text"
+  },
+  "contrastParts": {
+    "message": "Symbole und Bedienelemente"
+  },
+  "contrastPass": {
+    "message": "✓ erfüllt"
+  },
+  "contrastFail": {
+    "message": "✗ zu wenig"
+  },
+  "contrastSuggestions": {
+    "message": "Nächste Farben, mit denen es für normalen Text reicht"
+  },
+  "contrastHint": {
+    "message": "Nach WCAG 2. Als groß gilt Text ab 24 px, fett ab etwa 18,7 px."
+  },
+  "contrastForText": {
+    "message": "$P1$: Text",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastForBackground": {
+    "message": "$P1$: Hintergrund",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

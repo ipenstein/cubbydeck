@@ -1028,5 +1028,254 @@
   },
   "parkingNoGroup": {
     "message": "No group"
+  },
+  "widgetTools": {
+    "message": "Tools"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copyNamed": {
+    "message": "Copy $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jsonFormat": {
+    "message": "Format"
+  },
+  "jsonMinify": {
+    "message": "Minify"
+  },
+  "jsonValid": {
+    "message": "Valid JSON"
+  },
+  "jsonInvalid": {
+    "message": "Error in line $P1$, column $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "plainText": {
+    "message": "Plain text"
+  },
+  "base64Invalid": {
+    "message": "This isn't valid Base64."
+  },
+  "base64Binary": {
+    "message": "The content isn't text but binary data."
+  },
+  "regexPattern": {
+    "message": "Regular expression"
+  },
+  "regexFlags": {
+    "message": "Flags"
+  },
+  "regexText": {
+    "message": "Text to test"
+  },
+  "regexSlow": {
+    "message": "Stopped: this expression takes too long."
+  },
+  "matches_one": {
+    "message": "$P1$ match",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "matches_many": {
+    "message": "$P1$ matches",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorAny": {
+    "message": "Any CSS color"
+  },
+  "colorPick": {
+    "message": "Pick a color from the screen"
+  },
+  "colorInvalid": {
+    "message": "This isn't a known color."
+  },
+  "colorContrast": {
+    "message": "Contrast to white $P1$, to black $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeTool": {
+    "message": "Time"
+  },
+  "timeInput": {
+    "message": "Unix time or date"
+  },
+  "timeUnit": {
+    "message": "Read as Unix time in $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeInvalid": {
+    "message": "This is neither Unix time nor a date."
+  },
+  "timeLocal": {
+    "message": "Local"
+  },
+  "timeDistance": {
+    "message": "Distance"
+  },
+  "now": {
+    "message": "Now"
+  },
+  "toolReset": {
+    "message": "Reset tool"
+  },
+  "toolWasReset": {
+    "message": "$P1$ was reset",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "urlInput": {
+    "message": "Address, parameters or text"
+  },
+  "urlEncode": {
+    "message": "Encode"
+  },
+  "urlDecode": {
+    "message": "Decode"
+  },
+  "urlEscapes": {
+    "message": "The text contains invalid % sequences."
+  },
+  "urlHost": {
+    "message": "Host"
+  },
+  "urlPath": {
+    "message": "Path"
+  },
+  "urlHash": {
+    "message": "Hash"
+  },
+  "urlParams": {
+    "message": "Parameters ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "urlClean": {
+    "message": "No tracking"
+  },
+  "sizeBase": {
+    "message": "1 rem in px"
+  },
+  "sizeFluid": {
+    "message": "Fluid size"
+  },
+  "sizeFrom": {
+    "message": "Smallest size (px)"
+  },
+  "sizeTo": {
+    "message": "Largest size (px)"
+  },
+  "sizeMinWidth": {
+    "message": "Narrow window (px)"
+  },
+  "sizeMaxWidth": {
+    "message": "Wide window (px)"
+  },
+  "sizeSameWidth": {
+    "message": "The two window widths have to differ."
+  },
+  "sizeInvalid": {
+    "message": "Enter a number everywhere."
+  },
+  "contrastTool": {
+    "message": "Contrast"
+  },
+  "contrastText": {
+    "message": "Text color"
+  },
+  "contrastBackground": {
+    "message": "Background color"
+  },
+  "contrastPicker": {
+    "message": "Choose $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastDropper": {
+    "message": "Pick $P1$ from the screen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastSwap": {
+    "message": "Swap colors"
+  },
+  "contrastNormal": {
+    "message": "Normal text"
+  },
+  "contrastLarge": {
+    "message": "Large text"
+  },
+  "contrastParts": {
+    "message": "Icons and controls"
+  },
+  "contrastPass": {
+    "message": "✓ passes"
+  },
+  "contrastFail": {
+    "message": "✗ too low"
+  },
+  "contrastSuggestions": {
+    "message": "Closest colors that are enough for normal text"
+  },
+  "contrastHint": {
+    "message": "According to WCAG 2. Text counts as large from 24 px, or about 18.7 px if bold."
+  },
+  "contrastForText": {
+    "message": "$P1$: text",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastForBackground": {
+    "message": "$P1$: background",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

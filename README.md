@@ -1,6 +1,6 @@
 # CubbyTab
 
-Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, Medikamenten, Pomodoro-Timer und Tab-Parkplatz.
+Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, Medikamenten, Pomodoro-Timer, Tab-Parkplatz und kleinen Entwickler-Werkzeugen.
 
 ## Installieren
 
