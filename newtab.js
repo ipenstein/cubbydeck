@@ -1,0 +1,513 @@
+import { h, t, icon, iconButton, field, checkbox, select, translatePage } from './lib/dom.js';
+import { folderPicker } from './lib/bookmarks.js';
+import { placePicker } from './lib/place-picker.js';
+import { formDialog, guard, toast } from './lib/ui.js';
+import { initTooltips } from './lib/tooltip.js';
+import { openBoardSettings } from './settings.js';
+import { WIDGETS } from './widgets/index.js';
+import * as store from './lib/store.js';
+import { clamp, insertAt, moveVertically, pack } from './lib/layout.js';
+
+const board = document.querySelector('#board');
+const GAP = 18; // px, between columns and widgets
+const MIN_HEIGHT = 120; // px, of a widget with a set height
+const FOLD_TIME = 180; // ms
+const mounted = new Map(); // widget id -> { el, json, collapsed, destroy }
+let preview = null; // arrangement shown while a widget is dragged or resized
+let held = null; // { el, y } widget that must not end above this window position while its width changes
+
+/* ---------- Widgets ---------- */
+
+const isCollapsed = (widget) => widget.header && widget.collapsed;
+
+/** Changes whenever a widget has to be built anew. Collapsing doesn't, see fold(). */
+const contentKey = (widget) => widget && JSON.stringify({ ...widget, collapsed: undefined });
+
+function mount(widget) {
+  const def = WIDGETS[widget.type];
+  const { id } = widget;
+  const cleanups = [];
+  let alive = true;
+
+  const title = h('h2', { 'data-tip': true }, widget.title || t(def.label));
+  const actions = h('span', { class: 'actions' });
+  const collapsed = isCollapsed(widget);
+  const body = h('div', { class: 'widget-body', hidden: collapsed });
+  const header = h('header', { draggable: 'true' },
+    iconButton('grip', t('move'), null, { class: 'icon-button grip', onkeydown: (e) => moveByKey(e, id) }),
+    title,
+    actions,
+    iconButton('settings', t('widgetSettings'), () => openWidgetSettings(id)),
+    widget.header && iconButton('chevron', t(collapsed ? 'expand' : 'collapse'), () => guard(() =>
+      store.update((s) => { s.widgets[id].collapsed = !s.widgets[id].collapsed; })),
+    { class: 'icon-button collapse', 'aria-expanded': String(!collapsed) }),
+    iconButton('close', t('removeWidget'), () => guard(async () => {
+      const name = title.textContent;
+      if (def.confirmRemove && await store.getData(id) !== undefined) {
+        const confirmed = await formDialog({
+          title: t('removeWidget'), content: [h('p', {}, t(def.confirmRemove))], submit: t('delete'),
+        });
+        if (!confirmed) return;
+      }
+      const restore = await store.removeWidget(id);
+      toast(t('widgetRemoved', name), { label: t('undo'), run: restore });
+    })));
+  const el = h('section', {
+    class: `widget type-${widget.type}${widget.header ? '' : ' bare'}${collapsed ? ' collapsed' : ''}`,
+    dataset: { id, color: widget.color },
+    'aria-label': title.textContent,
+  }, header, body, h('div', { class: 'resizer', title: t('resize'), onpointerdown: (e) => startResize(e, id) }),
+    def.scrollable ? heightHandle(id) : '');
+  sizes.observe(el);
+
+  header.addEventListener('dragstart', (event) => startDrag(event, el));
+  header.addEventListener('dragend', endDrag);
+
+  const ctx = {
+    id,
+    body,
+    config: widget.config,
+    data: {
+      get: () => store.getData(id),
+      set: (value) => store.setData(id, value),
+      onChange: (fn) => store.onDataChanged(id, fn),
+    },
+    setTitle: (text) => {
+      if (widget.title) return;
+      title.textContent = text;
+      el.setAttribute('aria-label', text);
+    },
+    setActions: (...els) => actions.replaceChildren(...els),
+    openSettings: () => openWidgetSettings(id),
+  };
+  guard(async () => {
+    const cleanup = await def.render(ctx);
+    if (!cleanup) return;
+    if (alive) cleanups.push(cleanup);
+    else cleanup();
+  });
+
+  return {
+    el,
+    json: contentKey(widget),
+    collapsed,
+    destroy: () => { alive = false; cleanups.forEach((fn) => fn()); sizes.unobserve(el); el.remove(); },
+  };
+}
+
+/* ---------- Board ---------- */
+
+const visibleCount = () => store.columnCount(board.clientWidth, GAP);
+const currentLayout = () => preview ?? store.getLayout(visibleCount());
+const heightOf = (id) => mounted.get(id)?.el.offsetHeight ?? 0;
+const columnStep = (count) => (board.clientWidth + GAP) / count; // column plus gap
+
+/** Tells the stylesheet how wide a scrollbar is. That depends on the system and the zoom level. */
+function measureScrollbar() {
+  const probe = h('div', { class: 'scrollbar-probe' });
+  document.body.append(probe);
+  document.documentElement.style.setProperty('--scrollbar', `${probe.offsetWidth - probe.clientWidth}px`);
+  probe.remove();
+}
+
+/** Moves the widgets to where the arrangement puts them. */
+function position() {
+  const count = preview ? Number(board.dataset.columns) : visibleCount();
+  const items = currentLayout().filter((o) => mounted.has(o.id));
+  const step = columnStep(count);
+  // Widths first, the heights depend on them.
+  for (const { id, col, span, height } of items) {
+    const { style, classList } = mounted.get(id).el;
+    const sized = height !== undefined && !classList.contains('collapsed') && !classList.contains('folding');
+    classList.toggle('sized', sized);
+    classList.toggle('window-height', sized && height === 'window');
+    style.height = sized && height !== 'window' ? `max(${MIN_HEIGHT}px, var(--max-height) * ${height})` : '';
+    style.left = `${col * step}px`;
+    style.width = `${span * step - GAP}px`;
+    classList.toggle('fixed-width', span === 1 && col === count - 1);
+  }
+  const { tops, bottoms } = pack(items, count, heightOf, GAP);
+  for (const [id, top] of tops) mounted.get(id).el.style.top = `${top}px`;
+  // While dragging, the page must not get shorter: it would scroll and move away under the pointer.
+  const atLeast = preview ? parseFloat(board.style.minHeight) || 0 : 0;
+  board.style.minHeight = `${Math.max(atLeast, ...bottoms)}px`;
+  if (held) {
+    const { bottom } = held.el.getBoundingClientRect();
+    if (bottom < held.y) window.scrollBy(0, bottom - held.y);
+  }
+}
+
+const sizes = new ResizeObserver(position);
+
+/** Collapses or expands a widget. The widgets below follow, as each step changes its size. */
+function fold(entry, collapsed) {
+  const { el } = entry;
+  const body = el.querySelector('.widget-body');
+  const button = el.querySelector('.collapse');
+  const label = t(collapsed ? 'expand' : 'collapse');
+  button.setAttribute('aria-expanded', String(!collapsed));
+  button.setAttribute('aria-label', label);
+  button.dataset.tip = label;
+  entry.collapsed = collapsed;
+
+  const frame = (height) => ({ height: `${height}px`, paddingBlock: height ? getComputedStyle(body).paddingTop : '0px' });
+  // Starts from what is visible, also in the middle of a running animation.
+  const from = frame(body.hidden ? 0 : body.offsetHeight);
+  body.getAnimations().forEach((a) => a.cancel());
+  el.classList.remove('folding');
+  el.classList.toggle('collapsed', collapsed);
+  body.hidden = false;
+  position();
+  const to = frame(collapsed ? 0 : body.offsetHeight);
+
+  el.classList.add('folding');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animation = body.animate([from, to], { duration: reduced ? 0 : FOLD_TIME, easing: 'ease-out', fill: 'forwards' });
+  position(); // for the first frame, the following ones trigger it by changing the size
+  animation.onfinish = () => {
+    el.classList.remove('folding');
+    body.hidden = collapsed;
+    animation.cancel();
+    position();
+  };
+}
+
+/** Inserts a changed item near its current height. */
+function place(items, item, count, y = pack(items, count, heightOf, GAP).tops.get(item.id)) {
+  return insertAt(items, item, y, count, heightOf, GAP);
+}
+
+/** Brings the page in line with the state and only touches what changed. */
+function sync() {
+  const { settings, widgets } = store.getState();
+  const items = currentLayout();
+  document.documentElement.dataset.theme = settings.theme;
+  localStorage.setItem('theme', settings.theme);
+
+  for (const [id, entry] of mounted) {
+    if (entry.json === contentKey(widgets[id])) continue;
+    entry.destroy();
+    mounted.delete(id);
+  }
+
+  if (!preview) board.dataset.columns = visibleCount();
+  items.filter((o) => widgets[o.id]).forEach(({ id }, index) => {
+    if (!mounted.has(id)) mounted.set(id, mount(widgets[id]));
+    const { el } = mounted.get(id);
+    if (board.children[index] !== el) board.insertBefore(el, board.children[index] ?? null);
+  });
+  position();
+  for (const [id, entry] of mounted) {
+    if (entry.collapsed !== isCollapsed(widgets[id])) fold(entry, !entry.collapsed);
+  }
+  document.body.classList.toggle('is-empty', !Object.keys(widgets).length);
+  board.dataset.empty = t('emptyBoard');
+  guard(applyBackground);
+}
+
+async function applyBackground() {
+  const { background, backgroundColor } = store.getState().settings;
+  const image = background === 'image' ? await store.getBackgroundImage() : null;
+  const { style } = document.body;
+  style.backgroundColor = background === 'color' ? backgroundColor : '';
+  const value = image ? `url("${image}")` : '';
+  if (applyBackground.last !== value) style.backgroundImage = applyBackground.last = value;
+}
+
+/* ---------- Moving and resizing widgets ---------- */
+
+let dragged = null; // { item, el, count, items, colOffset }
+
+function startPreview() {
+  board.classList.add('animated');
+  preview = store.getLayout(Number(board.dataset.columns));
+  return preview;
+}
+
+/** Ends a preview, and saves it if the user completed the action. */
+async function endPreview(save) {
+  const items = preview;
+  const count = Number(board.dataset.columns);
+  preview = null;
+  held = null;
+  board.classList.remove('animated');
+  if (save) await guard(() => store.update((s) => store.setLayout(s, count, items)));
+  else sync();
+}
+
+function showPreview(items) {
+  if (JSON.stringify(items) === JSON.stringify(preview)) return;
+  preview = items;
+  position();
+}
+
+function startDrag(event, el) {
+  const { id } = el.dataset;
+  const count = Number(board.dataset.columns);
+  const offset = event.clientX - el.getBoundingClientRect().left;
+  const items = startPreview();
+  const item = items.find((o) => o.id === id);
+  dragged = { item, el, count, items, colOffset: Math.floor(offset / columnStep(count)) };
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('application/x-cubbytab', id);
+  event.dataTransfer.setDragImage(el, offset, 16);
+  setTimeout(() => el.classList.add('dragging'));
+}
+
+function endDrag() {
+  if (!dragged) return;
+  dragged.el.classList.remove('dragging');
+  dragged = null;
+  if (preview) endPreview(false); // not dropped, e.g. cancelled with Escape
+}
+
+document.addEventListener('dragover', (event) => {
+  if (!dragged || !preview) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  const { item, count, items, colOffset } = dragged;
+  const box = board.getBoundingClientRect();
+  const col = clamp(Math.floor((event.clientX - box.left) / columnStep(count)) - colOffset, 0, count - item.span);
+  showPreview(place(items, { ...item, col }, count, event.clientY - box.top));
+});
+
+document.addEventListener('drop', (event) => {
+  if (!dragged || !preview) return;
+  event.preventDefault();
+  endPreview(true);
+});
+
+/** Follows the pointer from a handle and saves the previewed arrangement when it is released. */
+function trackHandle(event, items, onMove) {
+  event.preventDefault();
+  const handle = event.currentTarget;
+  handle.setPointerCapture(event.pointerId);
+  handle.classList.add('active');
+  const end = (e) => {
+    handle.classList.remove('active');
+    for (const [name, fn] of Object.entries(events)) handle.removeEventListener(name, fn);
+    endPreview(e.type === 'pointerup' && preview !== items);
+  };
+  const events = { pointermove: onMove, pointerup: end, pointercancel: end };
+  for (const [name, fn] of Object.entries(events)) handle.addEventListener(name, fn);
+}
+
+function startResize(event, id) {
+  if (event.button !== 0 || preview) return;
+  const count = Number(board.dataset.columns);
+  const items = startPreview();
+  const item = items.find((o) => o.id === id);
+  const y = pack(items, count, heightOf, GAP).tops.get(id);
+  held = { el: mounted.get(id).el, y: event.clientY };
+  trackHandle(event, items, (e) => {
+    const step = columnStep(count);
+    const width = e.clientX - board.getBoundingClientRect().left - item.col * step;
+    const span = clamp(Math.round(width / step), 1, count - item.col);
+    showPreview(span === item.span ? items : place(items, { ...item, span }, count, y));
+  });
+}
+
+/* ---------- Height ---------- */
+
+/** Highest a widget can get, same as --max-height in newtab.css. */
+function maxHeight() {
+  const root = getComputedStyle(document.documentElement);
+  const space = parseInt(root.getPropertyValue('--board-top')) + parseInt(root.getPropertyValue('--board-bottom'));
+  return Math.max(240, window.innerHeight - space);
+}
+
+/** Copy of an arrangement with another height (in px) for one widget, null for automatic height. */
+function withHeight(items, id, px) {
+  const limit = maxHeight();
+  let height = px === null ? undefined : clamp(px, MIN_HEIGHT, limit) / limit;
+  if (height === 1) {
+    // Pulled down all the way: long content then keeps filling the window when its size changes.
+    const { el } = mounted.get(id);
+    const content = el.querySelector('.widget-body');
+    if (el.offsetHeight - content.offsetHeight + content.scrollHeight > limit) height = 'window';
+  }
+  return items.map((o) => (o.id === id ? { ...o, height } : o));
+}
+
+function startHeightResize(event, id) {
+  if (event.button !== 0 || preview || event.target.closest('button')) return;
+  const items = startPreview();
+  const { el } = mounted.get(id);
+  const offset = event.clientY - el.getBoundingClientRect().bottom;
+  const startY = event.clientY;
+  let moved = false;
+  trackHandle(event, items, (e) => {
+    if (!moved) {
+      if (Math.abs(e.clientY - startY) <= 3) return;
+      moved = true;
+      const limit = maxHeight();
+      if (el.offsetHeight > limit) {
+        // A long widget shrinks to the window height at once. Bring its lower edge back to the pointer.
+        showPreview(withHeight(items, id, limit));
+        window.scrollBy(0, el.getBoundingClientRect().bottom + offset - e.clientY);
+      }
+    }
+    showPreview(withHeight(items, id, e.clientY - offset - el.getBoundingClientRect().top));
+  });
+}
+
+const setHeight = (id, px) => guard(() => store.update((s) => {
+  const count = visibleCount();
+  store.setLayout(s, count, withHeight(store.getLayout(count), id, px));
+}));
+
+/** Strip below a widget: drag to set the height, the button goes back to automatic height. */
+function heightHandle(id) {
+  const strip = h('div', {
+    class: 'height-resizer', role: 'separator', tabindex: 0, 'aria-orientation': 'horizontal', 'aria-label': t('resizeHeight'),
+    onpointerdown: (e) => startHeightResize(e, id),
+    onkeydown: (e) => {
+      const step = { ArrowUp: -20, ArrowDown: 20 }[e.key];
+      if (!step || e.target !== strip || preview) return;
+      e.preventDefault();
+      setHeight(id, heightOf(id) + step).then(() => strip.scrollIntoView({ block: 'nearest' }));
+    },
+  }, iconButton('close', t('autoHeight'), () => { strip.focus({ focusVisible: false }); setHeight(id, null); }));
+  return strip;
+}
+
+async function moveByKey(event, id) {
+  const [dx, dy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key] ?? [];
+  if (dx === undefined || preview) return;
+  event.preventDefault();
+  const count = visibleCount();
+  const items = store.getLayout(count);
+  const item = items.find((o) => o.id === id);
+  const col = clamp(item.col + dx, 0, count - item.span);
+  if (dx && col === item.col) return;
+  const next = dx ? place(items, { ...item, col }, count) : moveVertically(items, id, dy);
+  await guard(() => store.update((s) => store.setLayout(s, count, next)));
+  mounted.get(id)?.el.querySelector('.grip').focus();
+}
+
+/* ---------- Widget settings ---------- */
+
+async function widgetForm(widget) {
+  const def = WIDGETS[widget.type];
+  const title = h('input', { type: 'text', value: widget.title, placeholder: t(def.label) });
+  const header = checkbox(t('showHeader'), widget.header);
+  const colors = h('fieldset', { class: 'colors' }, h('legend', {}, t('color')), store.COLORS.map((color) => {
+    const input = h('input', { type: 'radio', name: 'color', value: color, 'aria-label': color });
+    input.checked = color === widget.color;
+    return h('label', { dataset: { color } }, input);
+  }));
+
+  const readers = {};
+  const controls = [];
+  for (const f of def.fields) {
+    const value = widget.config[f.key];
+    if (f.type === 'folder') {
+      const picker = await folderPicker({ selected: value });
+      controls.push(picker.el);
+      readers[f.key] = () => picker.resolve();
+    } else if (f.type === 'place') {
+      const picker = placePicker(t(f.label), value);
+      controls.push(picker.el);
+      readers[f.key] = () => picker.resolve();
+    } else if (f.type === 'checkbox') {
+      const box = checkbox(t(f.label), value);
+      controls.push(box.el);
+      readers[f.key] = () => box.input.checked;
+    } else {
+      const list = select(f.options.map(([v, label]) => [v, t(label)]), value);
+      controls.push(field(t(f.label), list));
+      readers[f.key] = () => list.value;
+    }
+  }
+  return {
+    content: [...controls, field(t('title'), title), header.el, colors],
+    async values() {
+      const config = {};
+      for (const [key, read] of Object.entries(readers)) config[key] = await read();
+      return {
+        title: title.value.trim(),
+        header: header.input.checked,
+        color: colors.querySelector(':checked').value,
+        config,
+      };
+    },
+  };
+}
+
+async function openWidgetSettings(id) {
+  const widget = store.getState().widgets[id];
+  const form = await widgetForm(widget);
+  const count = visibleCount();
+  const item = store.getLayout(count).find((o) => o.id === id);
+  const span = select(Array.from({ length: count }, (_, i) => [i + 1, i + 1]), item.span);
+  await formDialog({
+    title: t('widgetSettings'),
+    content: [...form.content, count > 1 && field(t('span'), span)].filter(Boolean),
+    submit: t('save'),
+    onSubmit: async () => {
+      const values = await form.values();
+      const newSpan = Number(span.value);
+      const col = Math.min(item.col, count - newSpan);
+      await store.update((s) => {
+        if (!s.widgets[id]) return;
+        Object.assign(s.widgets[id], values);
+        if (newSpan !== item.span) store.setLayout(s, count, place(store.getLayout(count), { ...item, col, span: newSpan }, count));
+      });
+    },
+  });
+}
+
+async function addWidget(type) {
+  let widget = store.createWidget(type);
+  if (WIDGETS[type].fields.some((f) => f.type === 'folder')) {
+    const form = await widgetForm(widget);
+    const confirmed = await formDialog({
+      title: t('addWidget'),
+      content: form.content,
+      submit: t('add'),
+      onSubmit: async () => { widget = { ...widget, ...await form.values() }; },
+    });
+    if (!confirmed) return;
+  }
+  const count = visibleCount();
+  const { bottoms } = pack(currentLayout(), count, heightOf, GAP);
+  const col = bottoms.indexOf(Math.min(...bottoms));
+  await store.update((s) => {
+    s.widgets[widget.id] = widget;
+    store.setLayout(s, count, [...store.getLayout(count), { id: widget.id, col, span: 1 }]);
+  });
+  const { el } = mounted.get(widget.id);
+  el.scrollIntoView({ block: 'nearest' });
+  el.classList.add('added');
+}
+
+/* ---------- Start ---------- */
+
+function buildToolbar() {
+  const menu = h('div', { id: 'add-menu', popover: 'auto' }, Object.values(WIDGETS).map((def) =>
+    h('button', { type: 'button', onclick: () => { menu.hidePopover(); guard(() => addWidget(def.type)); } },
+      icon(def.icon), t(def.label))));
+  document.querySelector('#toolbar').append(
+    h('button', { type: 'button', class: 'button', popovertarget: 'add-menu' }, icon('plus'), t('addWidget')),
+    iconButton('settings', t('boardSettings'), () => guard(openBoardSettings)),
+    menu);
+}
+
+// A page restored from the back/forward cache has missed changes made meanwhile.
+window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
+
+measureScrollbar();
+window.addEventListener('resize', measureScrollbar);
+translatePage();
+document.title = t('newTab');
+buildToolbar();
+initTooltips();
+guard(async () => {
+  await store.load();
+  store.onStateChanged(sync);
+  sync();
+  new ResizeObserver(() => {
+    if (Number(board.dataset.columns) === visibleCount()) position();
+    else sync();
+  }).observe(document.querySelector('#toolbar')); // as wide as the board, but with a constant height
+});

@@ -1,0 +1,12 @@
+# Exported boards: contain personal notes and medications
+cubbytab-*.json
+bentotab-*.json
+startboard-*.json
+
+# Packed extension and its private key
+*.crx
+*.pem
+*.zip
+
+.DS_Store
+Thumbs.db

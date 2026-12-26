@@ -1,0 +1,739 @@
+{
+  "appName": {
+    "message": "CubbyTab"
+  },
+  "appDescription": {
+    "message": "Konfigurierbare Startseite mit Widgets und deinen Lesezeichen."
+  },
+  "actionTitle": {
+    "message": "Seite zu CubbyTab hinzufügen"
+  },
+  "newTab": {
+    "message": "Neuer Tab"
+  },
+  "addWidget": {
+    "message": "Widget hinzufügen"
+  },
+  "boardSettings": {
+    "message": "Einstellungen"
+  },
+  "columns": {
+    "message": "Spalten"
+  },
+  "columnsAuto": {
+    "message": "Automatisch nach Fensterbreite"
+  },
+  "columnWidth": {
+    "message": "Mindestbreite einer Spalte (Pixel)"
+  },
+  "columnWidthInvalid": {
+    "message": "Gib für die Mindestbreite einen Wert von $MIN$ bis $MAX$ ein.",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "theme": {
+    "message": "Farbschema"
+  },
+  "themeSystem": {
+    "message": "Wie System"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "background": {
+    "message": "Hintergrund"
+  },
+  "bgDefault": {
+    "message": "Standard"
+  },
+  "bgColor": {
+    "message": "Farbe"
+  },
+  "bgImage": {
+    "message": "Bild"
+  },
+  "bgChoose": {
+    "message": "Bilddatei auswählen"
+  },
+  "bgMissing": {
+    "message": "Wähle eine Bilddatei aus."
+  },
+  "bgInvalid": {
+    "message": "Diese Bilddatei lässt sich nicht lesen."
+  },
+  "backup": {
+    "message": "Sicherung"
+  },
+  "exportFile": {
+    "message": "Exportieren"
+  },
+  "importFile": {
+    "message": "Importieren"
+  },
+  "importTitle": {
+    "message": "Sicherung importieren?"
+  },
+  "importText": {
+    "message": "Das aktuelle Board und alle Notizen darauf werden ersetzt. Deine Lesezeichen bleiben unverändert."
+  },
+  "importInvalid": {
+    "message": "Das ist keine CubbyTab-Sicherung."
+  },
+  "importDone": {
+    "message": "Sicherung importiert"
+  },
+  "replaceBoard": {
+    "message": "Board ersetzen"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "add": {
+    "message": "Hinzufügen"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "title": {
+    "message": "Titel"
+  },
+  "color": {
+    "message": "Farbe"
+  },
+  "showHeader": {
+    "message": "Kopfzeile anzeigen"
+  },
+  "span": {
+    "message": "Breite in Spalten"
+  },
+  "resize": {
+    "message": "Breite ändern"
+  },
+  "resizeHeight": {
+    "message": "Höhe ändern"
+  },
+  "autoHeight": {
+    "message": "Höhe wieder automatisch anpassen"
+  },
+  "move": {
+    "message": "Verschieben (Pfeiltasten möglich)"
+  },
+  "widgetSettings": {
+    "message": "Widget einstellen"
+  },
+  "collapse": {
+    "message": "Einklappen"
+  },
+  "expand": {
+    "message": "Ausklappen"
+  },
+  "removeWidget": {
+    "message": "Widget entfernen"
+  },
+  "widgetRemoved": {
+    "message": "„$name$“ entfernt",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptyBoard": {
+    "message": "Dein Board ist leer. Füge oben rechts ein Widget hinzu."
+  },
+  "widgetBookmarks": {
+    "message": "Lesezeichen"
+  },
+  "widgetSearch": {
+    "message": "Suche"
+  },
+  "widgetClock": {
+    "message": "Uhr"
+  },
+  "widgetNotes": {
+    "message": "Notizen"
+  },
+  "folder": {
+    "message": "Ordner"
+  },
+  "newFolder": {
+    "message": "Neuer Ordner …"
+  },
+  "newFolderName": {
+    "message": "Name des neuen Ordners"
+  },
+  "newFolderNameMissing": {
+    "message": "Gib einen Namen für den Ordner ein."
+  },
+  "onBoard": {
+    "message": "Auf dem Board"
+  },
+  "allFolders": {
+    "message": "Alle Ordner"
+  },
+  "unnamed": {
+    "message": "Ohne Namen"
+  },
+  "view": {
+    "message": "Darstellung"
+  },
+  "viewList": {
+    "message": "Liste"
+  },
+  "viewTiles": {
+    "message": "Kacheln"
+  },
+  "viewIcons": {
+    "message": "Nur Icons"
+  },
+  "openNewTab": {
+    "message": "Links in neuem Tab öffnen"
+  },
+  "folderEmpty": {
+    "message": "Noch keine Lesezeichen in diesem Ordner."
+  },
+  "folderMissing": {
+    "message": "Dieser Ordner existiert nicht mehr."
+  },
+  "chooseFolder": {
+    "message": "Ordner auswählen"
+  },
+  "back": {
+    "message": "Zurück zu „$name$“",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "addBookmark": {
+    "message": "Lesezeichen hinzufügen"
+  },
+  "editBookmark": {
+    "message": "Lesezeichen bearbeiten"
+  },
+  "editNamed": {
+    "message": "„$name$“ bearbeiten",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarkDeleted": {
+    "message": "„$name$“ gelöscht",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "address": {
+    "message": "Adresse"
+  },
+  "urlInvalid": {
+    "message": "Gib eine gültige Adresse ein."
+  },
+  "bookmarklet": {
+    "message": "Bookmarklets funktionieren nur auf normalen Webseiten."
+  },
+  "searchPlaceholder": {
+    "message": "Im Web und in Lesezeichen suchen"
+  },
+  "showSeconds": {
+    "message": "Sekunden anzeigen"
+  },
+  "showDate": {
+    "message": "Datum anzeigen"
+  },
+  "notesPlaceholder": {
+    "message": "Notiz schreiben …"
+  },
+  "failed": {
+    "message": "Das hat nicht geklappt: $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSaved": {
+    "message": "Gespeichert in „$name$“",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupExists": {
+    "message": "Schon gespeichert in „$name$“",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupShowOnBoard": {
+    "message": "Ordner als Widget anzeigen"
+  },
+  "widgetMedication": {
+    "message": "Medikamente"
+  },
+  "medicationRemove": {
+    "message": "Alle Medikamente, Vorräte und Einnahmen in diesem Widget werden gelöscht."
+  },
+  "addMed": {
+    "message": "Medikament hinzufügen"
+  },
+  "editMed": {
+    "message": "Medikament bearbeiten"
+  },
+  "medDeleted": {
+    "message": "„$P1$“ gelöscht",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "medsEmpty": {
+    "message": "Noch keine Medikamente angelegt."
+  },
+  "medName": {
+    "message": "Name"
+  },
+  "medNameMissing": {
+    "message": "Gib einen Namen ein."
+  },
+  "unit": {
+    "message": "Einheit"
+  },
+  "rhythm": {
+    "message": "Rhythmus"
+  },
+  "rhythm_daily": {
+    "message": "Täglich"
+  },
+  "rhythm_weekdays": {
+    "message": "Wöchentlich an bestimmten Tagen"
+  },
+  "rhythm_interval": {
+    "message": "Alle X Tage"
+  },
+  "rhythm_needed": {
+    "message": "Bei Bedarf"
+  },
+  "rhythmEvery": {
+    "message": "Alle $P1$ Tage",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "weekdays": {
+    "message": "Wochentage"
+  },
+  "weekdaysMissing": {
+    "message": "Wähle mindestens einen Wochentag."
+  },
+  "everyDays": {
+    "message": "Abstand in Tagen"
+  },
+  "firstIntake": {
+    "message": "Erste Einnahme"
+  },
+  "firstIntakeMissing": {
+    "message": "Gib das Datum der ersten Einnahme an."
+  },
+  "lastIntake": {
+    "message": "Letzte Einnahme (optional)"
+  },
+  "lastIntakeInvalid": {
+    "message": "Die letzte Einnahme liegt vor der ersten."
+  },
+  "dosePerTime": {
+    "message": "Menge je Einnahmezeit (leer = keine)"
+  },
+  "doseMissing": {
+    "message": "Gib für mindestens eine Einnahmezeit eine Menge an."
+  },
+  "neededDose": {
+    "message": "Menge pro Einnahme"
+  },
+  "trackStock": {
+    "message": "Vorrat zählen"
+  },
+  "stock": {
+    "message": "Aktueller Bestand"
+  },
+  "packSize": {
+    "message": "Packungsgröße (optional)"
+  },
+  "warnDays": {
+    "message": "Warnen, wenn er weniger Tage reicht als"
+  },
+  "warnStock": {
+    "message": "Warnen bei weniger als"
+  },
+  "amountInvalid": {
+    "message": "Ungültiger Wert bei „$P1$“.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "intakeTimes": {
+    "message": "Einnahmezeiten"
+  },
+  "timeOfDay": {
+    "message": "Uhrzeit"
+  },
+  "timeLabel": {
+    "message": "Bezeichnung (optional)"
+  },
+  "addTime": {
+    "message": "Zeit hinzufügen"
+  },
+  "removeTime": {
+    "message": "Zeit entfernen"
+  },
+  "timeMissing": {
+    "message": "Gib für jede Einnahmezeit eine Uhrzeit an."
+  },
+  "timeInUse": {
+    "message": "„$P1$“ wird noch von $P2$ verwendet.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "time_morning": {
+    "message": "Morgens"
+  },
+  "time_noon": {
+    "message": "Mittags"
+  },
+  "time_evening": {
+    "message": "Abends"
+  },
+  "time_night": {
+    "message": "Nachts"
+  },
+  "today": {
+    "message": "heute"
+  },
+  "todayIs": {
+    "message": "Heute, $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "previousDay": {
+    "message": "Vorheriger Tag"
+  },
+  "nextDay": {
+    "message": "Nächster Tag"
+  },
+  "due": {
+    "message": "fällig"
+  },
+  "takeAll": {
+    "message": "Alle genommen"
+  },
+  "take": {
+    "message": "Einnahme eintragen"
+  },
+  "takeDose": {
+    "message": "$P1$ genommen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takenCount": {
+    "message": "$P1$ Einnahmen eingetragen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "$P1$ Einnahmen ausgelassen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "ausgelassen"
+  },
+  "skipRest": {
+    "message": "Rest als ausgelassen markieren"
+  },
+  "undoLast": {
+    "message": "Letzte Einnahme zurücknehmen"
+  },
+  "openIntakes_one": {
+    "message": "$P1$ Einnahme offen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openIntakes_many": {
+    "message": "$P1$ Einnahmen offen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "catchUp": {
+    "message": "Nachtragen"
+  },
+  "nothingPlanned": {
+    "message": "An diesem Tag ist nichts geplant."
+  },
+  "allMeds": {
+    "message": "Alle Medikamente ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nextOn": {
+    "message": "nächste Einnahme: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stockUntil": {
+    "message": "reicht bis $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stockEmpty": {
+    "message": "reicht nicht für heute"
+  },
+  "addPack": {
+    "message": "Neue Packung zum Bestand hinzufügen"
+  },
+  "packAdded": {
+    "message": "$P1$ zu „$P2$“ hinzugefügt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "unit_tablet_one": {
+    "message": "Tablette"
+  },
+  "unit_tablet_many": {
+    "message": "Tabletten"
+  },
+  "unit_capsule_one": {
+    "message": "Kapsel"
+  },
+  "unit_capsule_many": {
+    "message": "Kapseln"
+  },
+  "unit_drop_one": {
+    "message": "Tropfen"
+  },
+  "unit_drop_many": {
+    "message": "Tropfen"
+  },
+  "unit_ml_one": {
+    "message": "ml"
+  },
+  "unit_ml_many": {
+    "message": "ml"
+  },
+  "unit_spray_one": {
+    "message": "Sprühstoß"
+  },
+  "unit_spray_many": {
+    "message": "Sprühstöße"
+  },
+  "unit_injection_one": {
+    "message": "Spritze"
+  },
+  "unit_injection_many": {
+    "message": "Spritzen"
+  },
+  "unit_unit_one": {
+    "message": "Einheit"
+  },
+  "unit_unit_many": {
+    "message": "Einheiten"
+  },
+  "unit_piece_one": {
+    "message": "Stück"
+  },
+  "unit_piece_many": {
+    "message": "Stück"
+  },
+  "weatherPlace": {
+    "message": "Ort für das Wetter (leer = kein Wetter)"
+  },
+  "weatherSearch": {
+    "message": "Suchen"
+  },
+  "weatherChoose": {
+    "message": "Gefundene Orte"
+  },
+  "weatherChooseFirst": {
+    "message": "Wähle einen der gefundenen Orte aus."
+  },
+  "weatherNoPlace": {
+    "message": "Kein Ort namens „$P1$“ gefunden.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "weatherSearchFailed": {
+    "message": "Die Ortssuche ist gerade nicht erreichbar."
+  },
+  "weatherHint": {
+    "message": "Suchtext und ungefähre Koordinaten gehen an Open-Meteo."
+  },
+  "weatherSource": {
+    "message": "Wetterdaten von Open-Meteo.com"
+  },
+  "weatherUnavailable": {
+    "message": "Wetter für $P1$ gerade nicht verfügbar",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "weatherRainChance": {
+    "message": "Regen $P1$ %",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "weatherClear": {
+    "message": "Klar"
+  },
+  "weatherMostlyClear": {
+    "message": "Überwiegend klar"
+  },
+  "weatherPartlyCloudy": {
+    "message": "Teils bewölkt"
+  },
+  "weatherOvercast": {
+    "message": "Bedeckt"
+  },
+  "weatherFog": {
+    "message": "Nebel"
+  },
+  "weatherDrizzle": {
+    "message": "Nieselregen"
+  },
+  "weatherRain": {
+    "message": "Regen"
+  },
+  "weatherSnow": {
+    "message": "Schnee"
+  },
+  "weatherShowers": {
+    "message": "Schauer"
+  },
+  "weatherSnowShowers": {
+    "message": "Schneeschauer"
+  },
+  "weatherThunderstorm": {
+    "message": "Gewitter"
+  },
+  "widgetWelcome": {
+    "message": "Willkommen"
+  },
+  "welcomeIntro": {
+    "message": "So richtest du CubbyTab ein. Hake ab, was erledigt ist."
+  },
+  "welcomeDone": {
+    "message": "Alles erledigt. Du kannst dieses Widget jetzt entfernen und jederzeit wieder hinzufügen."
+  },
+  "welcomeShortcut": {
+    "message": "Tastenkürzel ansehen"
+  },
+  "welcomeStartup": {
+    "message": "Chrome-Einstellung öffnen"
+  },
+  "welcome_bookmarks": {
+    "message": "Lesezeichen hinzufügen"
+  },
+  "welcome_bookmarks_text": {
+    "message": "Klicke auf einer Webseite auf das CubbyTab-Symbol neben der Adressleiste oder auf das Plus in einem Lesezeichen-Widget. Auch Lesezeichen, die du in Chrome im passenden Ordner ablegst, erscheinen hier von selbst."
+  },
+  "welcome_arrange": {
+    "message": "Board anpassen"
+  },
+  "welcome_arrange_text": {
+    "message": "Ziehe Widgets an ihrer Kopfzeile an einen anderen Platz. Am rechten Rand änderst du die Breite, am unteren die Höhe. Neue Widgets fügst du oben rechts hinzu."
+  },
+  "welcome_footer": {
+    "message": "Leiste am unteren Rand ausblenden"
+  },
+  "welcome_footer_text": {
+    "message": "Diese Leiste zeigt Chrome selbst an. Klicke mit der rechten Maustaste darauf und wähle **Fußzeile auf der Seite „Neuer Tab“ ausblenden**. Oder klicke dort auf **Chrome anpassen** und schalte unter **Fußzeile** den Schalter **Fußzeile auf der Seite „Neuer Tab“ anzeigen** aus."
+  },
+  "welcome_startup": {
+    "message": "Beim Browserstart anzeigen"
+  },
+  "welcome_startup_text": {
+    "message": "Wähle in den Chrome-Einstellungen unter **Beim Start**, dass die Seite „Neuer Tab“ geöffnet wird."
+  },
+  "welcome_backup": {
+    "message": "Sicherung anlegen"
+  },
+  "welcome_backup_text": {
+    "message": "Layout, Notizen und Medikamente liegen nur in diesem Browser. Wird die Erweiterung entfernt, sind sie weg. Exportiere sie in den Einstellungen ab und zu als Datei."
+  }
+}

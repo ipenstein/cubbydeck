@@ -1,0 +1,739 @@
+{
+  "appName": {
+    "message": "CubbyTab"
+  },
+  "appDescription": {
+    "message": "A configurable start page with widgets and your bookmarks."
+  },
+  "actionTitle": {
+    "message": "Add page to CubbyTab"
+  },
+  "newTab": {
+    "message": "New Tab"
+  },
+  "addWidget": {
+    "message": "Add widget"
+  },
+  "boardSettings": {
+    "message": "Settings"
+  },
+  "columns": {
+    "message": "Columns"
+  },
+  "columnsAuto": {
+    "message": "Automatic by window width"
+  },
+  "columnWidth": {
+    "message": "Minimum column width (pixels)"
+  },
+  "columnWidthInvalid": {
+    "message": "Enter a minimum width from $MIN$ to $MAX$.",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "themeSystem": {
+    "message": "Match system"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "background": {
+    "message": "Background"
+  },
+  "bgDefault": {
+    "message": "Default"
+  },
+  "bgColor": {
+    "message": "Color"
+  },
+  "bgImage": {
+    "message": "Image"
+  },
+  "bgChoose": {
+    "message": "Choose image file"
+  },
+  "bgMissing": {
+    "message": "Choose an image file."
+  },
+  "bgInvalid": {
+    "message": "This image file can't be read."
+  },
+  "backup": {
+    "message": "Backup"
+  },
+  "exportFile": {
+    "message": "Export"
+  },
+  "importFile": {
+    "message": "Import"
+  },
+  "importTitle": {
+    "message": "Import backup?"
+  },
+  "importText": {
+    "message": "This replaces the current board and all notes on it. Your bookmarks stay as they are."
+  },
+  "importInvalid": {
+    "message": "This isn't a CubbyTab backup."
+  },
+  "importDone": {
+    "message": "Backup imported"
+  },
+  "replaceBoard": {
+    "message": "Replace board"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "title": {
+    "message": "Title"
+  },
+  "color": {
+    "message": "Color"
+  },
+  "showHeader": {
+    "message": "Show header"
+  },
+  "span": {
+    "message": "Width in columns"
+  },
+  "resize": {
+    "message": "Change width"
+  },
+  "resizeHeight": {
+    "message": "Change height"
+  },
+  "autoHeight": {
+    "message": "Back to automatic height"
+  },
+  "move": {
+    "message": "Move (arrow keys work too)"
+  },
+  "widgetSettings": {
+    "message": "Widget settings"
+  },
+  "collapse": {
+    "message": "Collapse"
+  },
+  "expand": {
+    "message": "Expand"
+  },
+  "removeWidget": {
+    "message": "Remove widget"
+  },
+  "widgetRemoved": {
+    "message": "“$name$” removed",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptyBoard": {
+    "message": "Your board is empty. Add a widget at the top right."
+  },
+  "widgetBookmarks": {
+    "message": "Bookmarks"
+  },
+  "widgetSearch": {
+    "message": "Search"
+  },
+  "widgetClock": {
+    "message": "Clock"
+  },
+  "widgetNotes": {
+    "message": "Notes"
+  },
+  "folder": {
+    "message": "Folder"
+  },
+  "newFolder": {
+    "message": "New folder…"
+  },
+  "newFolderName": {
+    "message": "New folder name"
+  },
+  "newFolderNameMissing": {
+    "message": "Enter a name for the folder."
+  },
+  "onBoard": {
+    "message": "On the board"
+  },
+  "allFolders": {
+    "message": "All folders"
+  },
+  "unnamed": {
+    "message": "Unnamed"
+  },
+  "view": {
+    "message": "View"
+  },
+  "viewList": {
+    "message": "List"
+  },
+  "viewTiles": {
+    "message": "Tiles"
+  },
+  "viewIcons": {
+    "message": "Icons only"
+  },
+  "openNewTab": {
+    "message": "Open links in a new tab"
+  },
+  "folderEmpty": {
+    "message": "No bookmarks in this folder yet."
+  },
+  "folderMissing": {
+    "message": "This folder no longer exists."
+  },
+  "chooseFolder": {
+    "message": "Choose folder"
+  },
+  "back": {
+    "message": "Back to “$name$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "addBookmark": {
+    "message": "Add bookmark"
+  },
+  "editBookmark": {
+    "message": "Edit bookmark"
+  },
+  "editNamed": {
+    "message": "Edit “$name$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarkDeleted": {
+    "message": "“$name$” deleted",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "address": {
+    "message": "Address"
+  },
+  "urlInvalid": {
+    "message": "Enter a valid address."
+  },
+  "bookmarklet": {
+    "message": "Bookmarklets only work on regular web pages."
+  },
+  "searchPlaceholder": {
+    "message": "Search the web and bookmarks"
+  },
+  "showSeconds": {
+    "message": "Show seconds"
+  },
+  "showDate": {
+    "message": "Show date"
+  },
+  "notesPlaceholder": {
+    "message": "Write a note…"
+  },
+  "failed": {
+    "message": "That didn't work: $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSaved": {
+    "message": "Saved to “$name$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupExists": {
+    "message": "Already saved in “$name$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupShowOnBoard": {
+    "message": "Show folder as a widget"
+  },
+  "widgetMedication": {
+    "message": "Medication"
+  },
+  "medicationRemove": {
+    "message": "This deletes all medications, stocks and intakes in this widget."
+  },
+  "addMed": {
+    "message": "Add medication"
+  },
+  "editMed": {
+    "message": "Edit medication"
+  },
+  "medDeleted": {
+    "message": "“$P1$” deleted",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "medsEmpty": {
+    "message": "No medications yet."
+  },
+  "medName": {
+    "message": "Name"
+  },
+  "medNameMissing": {
+    "message": "Enter a name."
+  },
+  "unit": {
+    "message": "Unit"
+  },
+  "rhythm": {
+    "message": "Schedule"
+  },
+  "rhythm_daily": {
+    "message": "Daily"
+  },
+  "rhythm_weekdays": {
+    "message": "Weekly on certain days"
+  },
+  "rhythm_interval": {
+    "message": "Every X days"
+  },
+  "rhythm_needed": {
+    "message": "As needed"
+  },
+  "rhythmEvery": {
+    "message": "Every $P1$ days",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "weekdays": {
+    "message": "Days of the week"
+  },
+  "weekdaysMissing": {
+    "message": "Choose at least one day of the week."
+  },
+  "everyDays": {
+    "message": "Days between intakes"
+  },
+  "firstIntake": {
+    "message": "First intake"
+  },
+  "firstIntakeMissing": {
+    "message": "Enter the date of the first intake."
+  },
+  "lastIntake": {
+    "message": "Last intake (optional)"
+  },
+  "lastIntakeInvalid": {
+    "message": "The last intake is before the first."
+  },
+  "dosePerTime": {
+    "message": "Amount per intake time (empty = none)"
+  },
+  "doseMissing": {
+    "message": "Enter an amount for at least one intake time."
+  },
+  "neededDose": {
+    "message": "Amount per intake"
+  },
+  "trackStock": {
+    "message": "Track stock"
+  },
+  "stock": {
+    "message": "Current stock"
+  },
+  "packSize": {
+    "message": "Pack size (optional)"
+  },
+  "warnDays": {
+    "message": "Warn when it lasts fewer days than"
+  },
+  "warnStock": {
+    "message": "Warn below"
+  },
+  "amountInvalid": {
+    "message": "Invalid value for “$P1$”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "intakeTimes": {
+    "message": "Intake times"
+  },
+  "timeOfDay": {
+    "message": "Time"
+  },
+  "timeLabel": {
+    "message": "Label (optional)"
+  },
+  "addTime": {
+    "message": "Add time"
+  },
+  "removeTime": {
+    "message": "Remove time"
+  },
+  "timeMissing": {
+    "message": "Enter a time for every intake time."
+  },
+  "timeInUse": {
+    "message": "“$P1$” is still used by $P2$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "time_morning": {
+    "message": "Morning"
+  },
+  "time_noon": {
+    "message": "Noon"
+  },
+  "time_evening": {
+    "message": "Evening"
+  },
+  "time_night": {
+    "message": "Night"
+  },
+  "today": {
+    "message": "today"
+  },
+  "todayIs": {
+    "message": "Today, $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "previousDay": {
+    "message": "Previous day"
+  },
+  "nextDay": {
+    "message": "Next day"
+  },
+  "due": {
+    "message": "due"
+  },
+  "takeAll": {
+    "message": "All taken"
+  },
+  "take": {
+    "message": "Record intake"
+  },
+  "takeDose": {
+    "message": "$P1$ taken",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "takenCount": {
+    "message": "$P1$ intakes recorded",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "$P1$ intakes skipped",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "skipped"
+  },
+  "skipRest": {
+    "message": "Mark the rest as skipped"
+  },
+  "undoLast": {
+    "message": "Undo last intake"
+  },
+  "openIntakes_one": {
+    "message": "$P1$ intake open",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openIntakes_many": {
+    "message": "$P1$ intakes open",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "catchUp": {
+    "message": "Catch up"
+  },
+  "nothingPlanned": {
+    "message": "Nothing planned for this day."
+  },
+  "allMeds": {
+    "message": "All medications ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nextOn": {
+    "message": "next intake: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stockUntil": {
+    "message": "lasts until $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stockEmpty": {
+    "message": "not enough for today"
+  },
+  "addPack": {
+    "message": "Add a new pack to the stock"
+  },
+  "packAdded": {
+    "message": "$P1$ added to “$P2$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "unit_tablet_one": {
+    "message": "tablet"
+  },
+  "unit_tablet_many": {
+    "message": "tablets"
+  },
+  "unit_capsule_one": {
+    "message": "capsule"
+  },
+  "unit_capsule_many": {
+    "message": "capsules"
+  },
+  "unit_drop_one": {
+    "message": "drop"
+  },
+  "unit_drop_many": {
+    "message": "drops"
+  },
+  "unit_ml_one": {
+    "message": "ml"
+  },
+  "unit_ml_many": {
+    "message": "ml"
+  },
+  "unit_spray_one": {
+    "message": "spray"
+  },
+  "unit_spray_many": {
+    "message": "sprays"
+  },
+  "unit_injection_one": {
+    "message": "injection"
+  },
+  "unit_injection_many": {
+    "message": "injections"
+  },
+  "unit_unit_one": {
+    "message": "unit"
+  },
+  "unit_unit_many": {
+    "message": "units"
+  },
+  "unit_piece_one": {
+    "message": "piece"
+  },
+  "unit_piece_many": {
+    "message": "pieces"
+  },
+  "weatherPlace": {
+    "message": "Place for the weather (empty = no weather)"
+  },
+  "weatherSearch": {
+    "message": "Search"
+  },
+  "weatherChoose": {
+    "message": "Places found"
+  },
+  "weatherChooseFirst": {
+    "message": "Choose one of the places found."
+  },
+  "weatherNoPlace": {
+    "message": "No place called “$P1$” found.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "weatherSearchFailed": {
+    "message": "The place search can't be reached right now."
+  },
+  "weatherHint": {
+    "message": "The search text and approximate coordinates are sent to Open-Meteo."
+  },
+  "weatherSource": {
+    "message": "Weather data by Open-Meteo.com"
+  },
+  "weatherUnavailable": {
+    "message": "Weather for $P1$ not available right now",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "weatherRainChance": {
+    "message": "Rain $P1$%",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "weatherClear": {
+    "message": "Clear"
+  },
+  "weatherMostlyClear": {
+    "message": "Mostly clear"
+  },
+  "weatherPartlyCloudy": {
+    "message": "Partly cloudy"
+  },
+  "weatherOvercast": {
+    "message": "Overcast"
+  },
+  "weatherFog": {
+    "message": "Fog"
+  },
+  "weatherDrizzle": {
+    "message": "Drizzle"
+  },
+  "weatherRain": {
+    "message": "Rain"
+  },
+  "weatherSnow": {
+    "message": "Snow"
+  },
+  "weatherShowers": {
+    "message": "Showers"
+  },
+  "weatherSnowShowers": {
+    "message": "Snow showers"
+  },
+  "weatherThunderstorm": {
+    "message": "Thunderstorm"
+  },
+  "widgetWelcome": {
+    "message": "Welcome"
+  },
+  "welcomeIntro": {
+    "message": "How to set up CubbyTab. Check off what is done."
+  },
+  "welcomeDone": {
+    "message": "All done. You can remove this widget now and add it again at any time."
+  },
+  "welcomeShortcut": {
+    "message": "View keyboard shortcut"
+  },
+  "welcomeStartup": {
+    "message": "Open Chrome setting"
+  },
+  "welcome_bookmarks": {
+    "message": "Add bookmarks"
+  },
+  "welcome_bookmarks_text": {
+    "message": "Click the CubbyTab icon next to the address bar on any web page, or the plus in a bookmarks widget. Bookmarks you save to the matching folder in Chrome show up here as well."
+  },
+  "welcome_arrange": {
+    "message": "Arrange your board"
+  },
+  "welcome_arrange_text": {
+    "message": "Drag widgets by their header to another place. Pull the right edge to change the width and the lower edge to change the height. Add new widgets at the top right."
+  },
+  "welcome_footer": {
+    "message": "Hide the bar at the bottom"
+  },
+  "welcome_footer_text": {
+    "message": "This bar is shown by Chrome itself. Right-click it and choose the option to hide the footer. Or click **Customize Chrome** in the bar and turn off **Show footer on New Tab page**."
+  },
+  "welcome_startup": {
+    "message": "Show when the browser starts"
+  },
+  "welcome_startup_text": {
+    "message": "In the Chrome settings under **On startup**, choose to open the New Tab page."
+  },
+  "welcome_backup": {
+    "message": "Make a backup"
+  },
+  "welcome_backup_text": {
+    "message": "Layout, notes and medications are only stored in this browser. They are gone if the extension is removed. Export them to a file from time to time in the settings."
+  }
+}

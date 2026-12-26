@@ -1,0 +1,25 @@
+/*
+ * To add a widget type: create a module like clock.js and list it here.
+ *
+ * type, label, icon   identity; label is a message key, icon a name from lib/dom.js
+ * color, header       defaults for new widgets
+ * scrollable          true if the user can set the height, the content then scrolls
+ * fields              settings: { key, type: 'select' | 'checkbox' | 'folder' | 'place', label, default, options }
+ * confirmRemove       message key of a question asked before the widget and its content are deleted
+ * render(ctx)         fills ctx.body, may return a cleanup function
+ *
+ * ctx.id                   id of this widget
+ * ctx.config               the settings from "fields"
+ * ctx.data                 content of this widget: get(), set(value), onChange(fn)
+ * ctx.setTitle(text)       title shown while the user hasn't set one
+ * ctx.setActions(...els)   extra buttons in the header
+ * ctx.openSettings()       opens the settings of this widget
+ */
+import bookmarks from './bookmarks.js';
+import search from './search.js';
+import clock from './clock.js';
+import notes from './notes.js';
+import medication from './medication.js';
+import welcome from './welcome.js';
+
+export const WIDGETS = Object.fromEntries([bookmarks, search, clock, notes, medication, welcome].map((w) => [w.type, w]));

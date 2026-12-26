@@ -1,0 +1,33 @@
+# CubbyTab
+
+Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen und Medikamenten.
+
+## Installieren
+
+1. `chrome://extensions` öffnen und den **Entwicklermodus** einschalten.
+2. **Entpackte Erweiterung laden** wählen und diesen Ordner angeben. Unter WSL: `\\wsl.localhost\Ubuntu\<Pfad>`
+3. Damit das Board auch beim Browserstart erscheint: Einstellungen → Beim Start → „Neuer Tab“-Seite öffnen.
+
+Nach Änderungen am Code auf `chrome://extensions` bei der Erweiterung auf „Neu laden“ klicken.
+
+**Vor dem Verschieben des Ordners das Board exportieren.** Chrome leitet die ID einer entpackten Erweiterung aus dem Pfad ab, am neuen Ort startet sie deshalb mit leerem Speicher.
+
+## Aufbau
+
+- Lesezeichen liegen ausschließlich im Browser. Ein Lesezeichen-Widget zeigt einen Ordner an.
+- Die Spaltenzahl richtet sich nach der Fensterbreite oder ist fest. Pro Spaltenzahl merkt sich das Board eine eigene Anordnung. Widgets können mehrere Spalten breit sein (Berechnung: `lib/layout.js`).
+- Layout, Einstellungen, Notizen und Medikamente liegen unverschlüsselt in `chrome.storage.local` (Aufbau: siehe `lib/store.js`).
+- Neue Widget-Typen: Modul in `widgets/` anlegen und in `widgets/index.js` eintragen, dort ist die Schnittstelle beschrieben.
+- Texte stehen in `_locales/de` und `_locales/en`.
+- Das Wetter der Uhr kommt von [Open-Meteo](https://open-meteo.com/) (kostenlos nur für nicht-kommerzielle Nutzung). Übertragen werden nur der Suchtext und die auf etwa 1 km gerundeten Koordinaten, und nur, wenn ein Ort eingestellt wird.
+- Kein Build-Schritt, keine Abhängigkeiten.
+
+## Berechtigungen
+
+| Berechtigung | Zweck |
+| --- | --- |
+| `bookmarks` | Ordner anzeigen, Lesezeichen anlegen, ändern und löschen |
+| `storage` | Board und Notizen speichern |
+| `favicon` | Icons der Lesezeichen aus dem Browser-Cache |
+| `search` | Websuche mit der Standardsuchmaschine |
+| `activeTab` | Titel und Adresse der Seite beim Klick auf das Extension-Icon |
