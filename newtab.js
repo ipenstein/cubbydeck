@@ -188,6 +188,8 @@ function sync() {
   localStorage.setItem('theme', settings.theme);
   board.dataset.look = settings.look;
   document.body.dataset.surface = settings.surface;
+  document.body.classList.toggle('outlined', settings.outline);
+  document.body.classList.toggle('shadowed', settings.shadow);
   document.body.style.setProperty('--opacity', `${settings.opacity}%`);
 
   for (const [id, entry] of mounted) {

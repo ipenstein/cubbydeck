@@ -60,6 +60,8 @@ export async function openBoardSettings() {
   opacity.addEventListener('input', showPercent);
   showPercent();
   const opacityField = field(t('opacity'), h('span', { class: 'range' }, opacity, percent));
+  const outline = checkbox(t('outline'), settings.outline);
+  const shadow = checkbox(t('shadow'), settings.shadow);
   const background = select([['default', t('bgDefault')], ['color', t('bgColor')], ['image', t('bgImage')]], settings.background);
   const color = h('input', { type: 'color', value: settings.backgroundColor });
   const image = h('input', { type: 'file', accept: 'image/*' });
@@ -93,6 +95,7 @@ export async function openBoardSettings() {
       field(t('look'), look),
       field(t('surface'), surface),
       opacityField,
+      h('div', { class: 'checks' }, outline.el, shadow.el),
       field(t('background'), background),
       colorField,
       imageField,
@@ -119,6 +122,8 @@ export async function openBoardSettings() {
           look: look.value,
           surface: surface.value,
           opacity: opacity.valueAsNumber,
+          outline: outline.input.checked,
+          shadow: shadow.input.checked,
           background: background.value,
           backgroundColor: color.value,
           gradient: gradient.input.checked,

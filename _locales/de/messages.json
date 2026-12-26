@@ -79,6 +79,12 @@
   "opacity": {
     "message": "Deckkraft"
   },
+  "outline": {
+    "message": "Kontur um Widgets"
+  },
+  "shadow": {
+    "message": "Schatten unter Widgets"
+  },
   "background": {
     "message": "Hintergrund der Seite"
   },

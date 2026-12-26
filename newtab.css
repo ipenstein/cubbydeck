@@ -37,7 +37,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .is-empty #board::before { content: attr(data-empty); position: absolute; inset: 40vh 0 auto; text-align: center; color: var(--muted); pointer-events: none; }
 
 /* Widget */
-.widget { --inner-radius: 12px; position: absolute; border-radius: 12px; background: var(--panel); box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 3px 10px rgb(0 0 0 / .07); }
+.widget { --inner-radius: 12px; position: absolute; border-radius: 12px; background: var(--panel); }
 .widget:focus-within { z-index: 1; }
 .widget.dragging { opacity: .45; }
 .widget.added { animation: added 1.4s ease-out; }
@@ -132,20 +132,21 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
   & .sized .crumb:not(:hover) { background: color-mix(in srgb, var(--panel) 80%, transparent); backdrop-filter: blur(10px); }
 }
 
-/* Mica: nearly opaque and only tinted by the background, with a light edge and
-   more depth */
+/* Mica: nearly opaque and only tinted by the background */
 [data-surface="mica"] {
   --backdrop: blur(40px) saturate(150%);
-  --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
   & .widget, & #toolbar > .button, & #toolbar > .icon-button {
     --glass: light-dark(rgb(243 243 243 / .88), rgb(32 32 32 / .88));
-    border: 1px solid var(--edge);
-  }
-  & .widget {
-    --inner-radius: 11px; /* inside the edge */
-    box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28));
   }
 }
+
+/* Optional for all surfaces */
+.outlined {
+  --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
+  & .widget { --inner-radius: 11px; border: 1px solid var(--edge); }
+  & #toolbar > :is(.button, .icon-button):not(:hover) { border-color: var(--edge); }
+}
+.shadowed .widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }
 
 /* Bookmarks */
 .bookmarks { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -237,6 +238,7 @@ legend { margin-bottom: 6px; padding: 0; }
 .colors input { appearance: none; display: block; width: 28px; height: 28px; margin: 0; border: 3px solid var(--panel); border-radius: 50%; background: var(--tint); cursor: pointer; }
 .colors input:checked { box-shadow: 0 0 0 2px var(--text); }
 .backup .button { margin-right: 8px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .range { display: flex; align-items: center; gap: 12px; }
 .range input { flex: 1; height: 24px; accent-color: var(--accent); }
 .range output { min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
