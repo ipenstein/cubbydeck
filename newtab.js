@@ -6,6 +6,7 @@ import { initTooltips } from './lib/tooltip.js';
 import { openBoardSettings } from './settings.js';
 import { WIDGETS } from './widgets/index.js';
 import * as store from './lib/store.js';
+import { LockedError } from './lib/vault.js';
 import { clamp, insertAt, moveVertically, pack } from './lib/layout.js';
 
 const board = document.querySelector('#board');
@@ -43,7 +44,7 @@ function mount(widget) {
     { class: 'icon-button collapse', 'aria-expanded': String(!collapsed) }),
     iconButton('close', t('removeWidget'), () => guard(async () => {
       const name = title.textContent;
-      if (def.confirmRemove && await store.getData(id) !== undefined) {
+      if (def.confirmRemove && await store.hasData(id)) {
         const confirmed = await formDialog({
           title: t('removeWidget'), content: [h('p', {}, t(def.confirmRemove))], submit: t('delete'),
         });
@@ -70,6 +71,7 @@ function mount(widget) {
     data: {
       get: () => store.getData(id),
       set: (value) => store.setData(id, value),
+      setLate: (value) => store.setDataLate(id, value),
       onChange: (fn) => store.onDataChanged(id, fn),
     },
     setTitle: (text) => {
@@ -81,7 +83,13 @@ function mount(widget) {
     openSettings: () => openWidgetSettings(id),
   };
   guard(async () => {
-    const cleanup = await def.render(ctx);
+    let cleanup;
+    try {
+      cleanup = await def.render(ctx);
+    } catch (error) {
+      if (!(error instanceof LockedError)) throw error;
+      body.replaceChildren(h('div', { class: 'notice low' }, icon('warning'), h('span', {}, error.message)));
+    }
     if (!cleanup) return;
     if (alive) cleanups.push(cleanup);
     else cleanup();

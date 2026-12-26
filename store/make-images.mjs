@@ -1,0 +1,209 @@
+/*
+ * Makes the pictures for the Chrome Web Store with invented example data:
+ *   node store/make-images.mjs de|en|art      needs the packages of tests/, see README.md
+ * Writes store/images/<language>-1.png to -5.png (1280 x 800), or with "art" the promo tile and icons/128.png.
+ */
+import http from 'node:http';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { start } from '../tests/helpers.mjs';
+
+const OUT = path.join(import.meta.dirname, 'images');
+const what = process.argv[2] ?? 'de';
+const FONTS = '/mnt/c/Windows/Fonts';
+const WEIGHTS = [['segoeuil', 300], ['segoeui', 400], ['seguisb', 600], ['segoeuib', 700]].filter(([f]) => existsSync(`${FONTS}/${f}.ttf`));
+
+/* Example websites, all served from here, with a letter as icon */
+const COLORS = ['#c2410c', '#0f766e', '#1d4ed8', '#7e22ce', '#be123c', '#4d7c0f', '#0369a1', '#a16207'];
+const hash = (text) => [...text].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
+const letters = new Map(); // host -> first letter of its title
+const web = http.createServer((request, response) => {
+  const host = request.headers.host.replace(/:.*/, '');
+  if (request.url === '/icon.svg') {
+    response.setHeader('content-type', 'image/svg+xml');
+    response.end(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${COLORS[hash(host) % 8]}"/><text x="16" y="23" font-family="sans-serif" font-weight="700" font-size="20" text-anchor="middle" fill="#fff">${letters.get(host) ?? host[0].toUpperCase()}</text></svg>`);
+    return;
+  }
+  response.setHeader('content-type', 'text/html');
+  response.end(`<link rel="icon" type="image/svg+xml" href="/icon.svg"><title>${host}</title>`);
+});
+await new Promise((resolve) => web.listen(0, '127.0.0.1', resolve));
+
+const de = what !== 'en';
+const L = (german, english) => (de ? german : english);
+const { ctx, p } = await start('store', false, {
+  grantOptional: true, viewport: { width: 1280, height: 800 }, locale: L('de-DE', 'en-GB'), colorScheme: 'dark',
+  extra: [`--lang=${L('de', 'en-GB')}`, `--host-resolver-rules=MAP *.example 127.0.0.1:${web.address().port}`],
+  env: { ...process.env, LANGUAGE: L('de', 'en_GB') },
+});
+
+async function useFont(page) {
+  for (const [file, weight] of WEIGHTS) {
+    await page.evaluate(async ([data, w]) => {
+      const font = new FontFace('Store', Uint8Array.from(atob(data), (c) => c.charCodeAt(0)), { weight: String(w) });
+      document.fonts.add(await font.load());
+    }, [readFileSync(`${FONTS}/${file}.ttf`, 'base64'), weight]);
+  }
+  await page.addStyleTag({ content: ':root { font-family: Store, system-ui, sans-serif !important; }' });
+}
+
+const LOGO = '<rect x="1" y="1" width="30" height="30" rx="7" fill="#12737a"/><rect x="7" y="7" width="8" height="18" rx="2" fill="#fff"/><rect x="17" y="7" width="8" height="7" rx="2" fill="#ffc46b"/><rect x="17" y="16" width="8" height="9" rx="2" fill="#fff"/>';
+
+if (what === 'art') {
+  const page = await ctx.newPage();
+  // The store wants 96 px of artwork with a transparent margin of 16 px.
+  await page.setViewportSize({ width: 128, height: 128 });
+  await page.setContent(`<style>body{margin:0}svg{display:block;margin:16px}</style><svg width="96" height="96" viewBox="1 1 30 30">${LOGO}</svg>`);
+  await page.screenshot({ path: path.join(import.meta.dirname, '../icons/128.png'), omitBackground: true });
+  await page.setViewportSize({ width: 440, height: 280 });
+  const tile = (x, y, w, h, fill = 'rgb(255 255 255 / 14%)') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}"/>`;
+  await page.setContent(`<style>body{margin:0;width:440px;height:280px;overflow:hidden;background:radial-gradient(circle at 100% 0%,#1b6f75,transparent 60%),radial-gradient(circle at 90% 110%,#2b4f7d,transparent 60%),#0b3d43}svg{position:absolute;inset:0}div{position:absolute;left:34px;top:88px;display:flex;align-items:center;gap:18px;color:#fff;font-size:46px;font-weight:600;letter-spacing:-.5px}div svg{position:static}</style>
+    <svg width="440" height="280">${tile(346, -30, 90, 84)}${tile(346, 68, 90, 150, '#ffc46b')}${tile(346, 232, 90, 90)}${tile(34, 232, 150, 90)}${tile(198, 232, 134, 90)}${tile(34, -50, 108, 90)}${tile(156, -50, 176, 90)}</svg>
+    <div><svg width="64" height="64" viewBox="1 1 30 30">${LOGO}</svg>CubbyTab</div>`);
+  await useFont(page);
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: path.join(OUT, 'promo-440x280.png') });
+} else {
+  const NOW = new Date('2027-05-12T09:41:00').getTime(); // ahead, so the timer can't end
+  await p.clock.setFixedTime(NOW);
+  const site = (name) => `http://${name}.example/`;
+  const folders = [
+    [L('Lesen', 'Reading'), [[L('Morgenblatt', 'Morning Paper'), 'morgenblatt'], [L('Bibliothek', 'Library'), 'bibliothek'], [L('Langlesen', 'Long Reads'), 'langlesen']]],
+    [L('Küche', 'Kitchen'), [[L('Rezepte', 'Recipes'), 'rezepte'], [L('Brot backen', 'Baking bread'), 'brot'], [L('Wochenmarkt', 'Farmers market'), 'markt']]],
+    [L('Reisen', 'Travel'), [[L('Fahrplan', 'Timetable'), 'fahrplan'], [L('Hütten', 'Mountain huts'), 'huetten'], [L('Karten', 'Maps'), 'karten']]],
+  ];
+  const top = [['Mail', 'mail'], [L('Kalender', 'Calendar'), 'kalender'], [L('Musik', 'Music'), 'musik'], [L('Fotos', 'Photos'), 'fotos'], ['Design', 'design'], [L('Projekte', 'Projects'), 'projekte'], [L('Wetterkarte', 'Weather map'), 'wetterkarte'], [L('Garten', 'Garden'), 'garten']];
+  const pages = [...top, ...folders.flatMap(([, x]) => x)];
+  for (const [title, host] of pages) letters.set(`${host}.example`, title[0]);
+  const hosts = pages.map(([, host]) => host);
+  const visitor = await ctx.newPage();
+  for (const host of hosts) {
+    await visitor.goto(site(host));
+    await visitor.waitForTimeout(120);
+  }
+  await visitor.close();
+  const ids = await p.evaluate(async ([bar, sub]) => {
+    for (const [title, url] of bar) await chrome.bookmarks.create({ parentId: '1', title, url });
+    const result = [];
+    for (const [title, items] of sub) {
+      const { id } = await chrome.bookmarks.create({ parentId: '1', title });
+      for (const [name, url] of items) await chrome.bookmarks.create({ parentId: id, title: name, url });
+      result.push(id);
+    }
+    return result;
+  }, [top.map(([n, h]) => [n, site(h)]), folders.map(([n, x]) => [n, x.map(([m, h]) => [m, site(h)])])]);
+
+  await ctx.route('**/api.open-meteo.com/**', (route) => route.fulfill({
+    json: { current: { temperature_2m: 18, weather_code: 2, is_day: 1 }, daily: { temperature_2m_max: [21], temperature_2m_min: [11], precipitation_probability_max: [10] } },
+    headers: { 'access-control-allow-origin': '*' },
+  }));
+
+  const place = { name: L('Freiburg', 'Oxford'), lat: 48, lon: 7.85 };
+  let opened = [];
+  /** columns: lists of [type, color, config, content, title] */
+  const show = async (number, settings, columns, scheme, then = async () => {}, extra = {}) => {
+    await p.emulateMedia({ colorScheme: scheme });
+    await p.evaluate(async ([s, cols, more]) => {
+      const store = await import(chrome.runtime.getURL('/lib/store.js'));
+      const vault = await import(chrome.runtime.getURL('/lib/vault.js'));
+      const widgets = {};
+      const items = [];
+      const data = {};
+      cols.forEach((list, col) => list.forEach(([type, color, config, content, title]) => {
+        const id = crypto.randomUUID();
+        widgets[id] = { ...store.createWidget(type), id, color, title: title ?? '' };
+        widgets[id].config = { ...widgets[id].config, ...config };
+        items.push({ id, col, span: 1 });
+        if (content) data[id] = content;
+      }));
+      await store.importBoard({ app: 'cubbytab', version: 1, board: { settings: s, widgets, layouts: { [cols.length]: items }, base: cols.length }, data, folderPaths: more.folderPaths });
+      if (more.feeds) await vault.writeCache('feeds', more.feeds);
+      if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
+      else await chrome.storage.local.remove('pomodoro');
+    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', shadow: true, ...settings }, columns, extra]);
+    if (extra.tabs) {
+      opened = await Promise.all(['garten', 'rezepte', 'musik'].map(async (host) => {
+        const page = await ctx.newPage();
+        await page.goto(site(host));
+        return page;
+      }));
+      await p.bringToFront();
+    }
+    await p.reload();
+    await p.waitForSelector('.widget');
+    await useFont(p);
+    await p.mouse.move(640, 3);
+    await p.waitForTimeout(900);
+    await then();
+    await p.waitForTimeout(300);
+    await p.screenshot({ path: path.join(OUT, `${what}-${number}.png`) });
+    await Promise.all(opened.splice(0).map((page) => page.close()));
+  };
+
+  const folderPaths = await p.evaluate(async () => {
+    const { listFolders } = await import(chrome.runtime.getURL('/lib/bookmarks.js'));
+    return Object.fromEntries((await listFolders()).map((x) => [x.id, x.path]));
+  });
+  const clock = ['clock', 'slate', { date: true, place }];
+  const bar = ['bookmarks', 'teal', { folderId: '1', view: 'tiles' }];
+  const folder = (i, color, view = 'list') => ['bookmarks', color, { folderId: ids[i], view }];
+  const shopping = L('## Heute\n- [x] Pflanzen gießen\n- [ ] Tickets buchen\n- [ ] Bei **Jonas** melden\n\n> Schlüssel liegt bei den Nachbarn.', '## Today\n- [x] Water the plants\n- [ ] Book the tickets\n- [ ] Call **Jonas** back\n\n> The neighbours have the key.');
+  const hour = 3600000;
+  const news = (name, list) => ({ at: NOW, title: name, items: list.map(([title, h], i) => ({ title, link: `${site(name.toLowerCase().replace(/\W/g, ''))}${i}`, date: NOW - h * hour })) });
+  const feeds = {
+    [`${site('pixelpost')}feed`]: news('Pixelpost', [[L('Container Queries im Alltag: fünf kleine Beispiele', 'Container queries in practice: five small examples'), 0.6], [L('Warum Formulare ohne JavaScript oft besser sind', 'Why forms are often better without JavaScript'), 7], [L('Ein Jahr mit OKLCH-Farben', 'A year with OKLCH colours'), 30], [L('Bilder verkleinern, ohne dass man es sieht', 'Smaller images without anyone noticing'), 52]]),
+    [`${site('gartenblog')}feed`]: news(L('Gartenblog', 'Garden Notes'), [[L('Was im Frühbeet jetzt schon wächst', 'What already grows in the cold frame'), 2.5], [L('Kompost ansetzen, Schritt für Schritt', 'Starting a compost heap, step by step'), 26], [L('Tomaten vorziehen am Fenster', 'Raising tomatoes on the windowsill'), 49]]),
+    [`${site('stadtradio')}feed`]: news(L('Stadtradio', 'City Radio'), [[L('Neue Radbrücke öffnet am Samstag', 'New cycle bridge opens on Saturday'), 1.2], [L('Lesenacht in der Bibliothek', 'Reading night at the library'), 5], [L('Flohmarkt zieht auf den Schlossplatz um', 'Flea market moves to the castle square'), 28]]),
+  };
+  const feedData = { feeds: Object.entries(feeds).map(([url, f]) => ({ url, name: f.title })), read: [] };
+  const tab = (host, title, group = null) => ({ url: site(host), title, group });
+  const parked = { sessions: [
+    { id: 'a', at: NOW - 2 * hour, name: L('Urlaub planen', 'Planning the holiday'), groups: [{ title: L('Anreise', 'Getting there'), color: 'blue' }, { title: L('Unterkunft', 'Places to stay'), color: 'green' }],
+      tabs: [tab('fahrplan', L('Nachtzug nach Süden', 'Night train south'), 0), tab('karten', L('Karte der Region', 'Map of the region'), 0), tab('huetten', L('Hütten mit freien Betten', 'Huts with free beds'), 1), tab('fotos', L('Packliste', 'Packing list'))] },
+    { id: 'b', at: NOW - 26 * hour, name: L('Küche renovieren', 'Kitchen renovation'), groups: [], tabs: [tab('design', L('Farben für kleine Räume', 'Colours for small rooms')), tab('projekte', L('Kostenplan', 'Budget'))] },
+  ] };
+  const day = new Date(NOW).toLocaleDateString('sv');
+  const meds = { consent: 1, times: [{ id: 'morning', label: L('Morgens', 'Morning'), time: '08:00' }, { id: 'evening', label: L('Abends', 'Evening'), time: '18:00' }],
+    meds: [
+      { id: 'm1', name: L('Vitamin D', 'Vitamin D'), unit: 'tablet', rhythm: 'daily', doses: { morning: 1 }, start: day, since: day, track: true, stock: 9, pack: 60, warnDays: 14 },
+      { id: 'm2', name: 'Magnesium', unit: 'tablet', rhythm: 'daily', doses: { evening: 2 }, start: day, since: day, track: true, stock: 80, pack: 100, warnDays: 14 },
+      { id: 'm3', name: L('Eisen', 'Iron'), unit: 'tablet', rhythm: 'daily', doses: { morning: 0.5 }, start: day, since: day, track: false }],
+    log: { [day]: { 'm1|morning': { dose: 1, used: 1 } } } };
+
+  await show(1, { surface: 'mica', outline: true, backgroundColor: '#1f6f78' }, [
+    [clock, ['search', 'slate', {}], ['notes', 'orange', { markdown: true }, shopping]],
+    [bar, ['feeds', 'green', { count: 4 }, feedData]],
+    [folder(0, 'violet'), folder(1, 'orange'), folder(2, 'blue')]], 'dark', undefined, { folderPaths, feeds });
+  await show(2, { surface: 'mica', outline: true, backgroundColor: '#5b4a8a' }, [
+    [['feeds', 'orange', { count: 10 }, feedData]],
+    [['parking', 'blue', {}, parked]],
+    [clock, bar, folder(2, 'violet')]], 'dark', async () => {
+    await p.bringToFront();
+    await p.waitForTimeout(500);
+  }, { folderPaths, feeds, tabs: true });
+  await show(3, { surface: 'solid', backgroundColor: '#cfe3df' }, [
+    [['medication', 'pink', {}, meds], ['search', 'slate', {}]],
+    [['pomodoro', 'red', {}], folder(0, 'violet'), folder(1, 'green')],
+    [clock, ['notes', 'teal', { markdown: true }, shopping], folder(2, 'blue')]], 'light', undefined, { folderPaths, pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
+  await show(4, { surface: 'mica', outline: true, backgroundColor: '#24506e' }, [
+    [['tools', 'teal', { }]], [['tools', 'violet', {}]], [['tools', 'orange', {}]]], 'dark', async () => {
+    const tools = p.locator('.type-tools');
+    const pick = (i, name) => tools.nth(i).getByRole('tab', { name, exact: true }).click();
+    await pick(0, 'JSON');
+    await tools.nth(0).locator('textarea').fill('{"name":"CubbyTab","widgets":10}');
+    await tools.nth(0).getByRole('button', { name: L('Formatieren', 'Format') }).click();
+    await pick(1, L('Kontrast', 'Contrast'));
+    await pick(2, 'px/rem');
+    await p.mouse.move(640, 3);
+    await p.evaluate(() => document.activeElement.blur());
+  }, { folderPaths });
+  await show(5, { surface: 'acrylic', opacity: 60, look: 'muted', backgroundColor: '#e2b48c' }, [
+    [clock, ['notes', 'orange', { markdown: true }, shopping]],
+    [bar, ['feeds', 'pink', { count: 4 }, feedData]],
+    [folder(1, 'green'), folder(2, 'blue'), folder(0, 'violet')]], 'light', async () => {
+    await p.getByRole('button', { name: L('Widget hinzufügen', 'Add widget'), exact: true }).click();
+  }, { folderPaths, feeds });
+}
+await ctx.close();
+web.closeAllConnections();
+web.close();

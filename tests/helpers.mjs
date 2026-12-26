@@ -117,6 +117,13 @@ export async function start(name, seed = true, { welcome, grantOptional, extra =
   return { ctx, p, id, errors };
 }
 
+/** Decrypted contents of all widgets: { widgetId: value }. */
+export const contents = (page) => page.evaluate(async () => {
+  const { open } = await import(chrome.runtime.getURL('/lib/vault.js'));
+  const all = Object.entries(await chrome.storage.local.get(null)).filter(([k]) => k.startsWith('data:'));
+  return Object.fromEntries(await Promise.all(all.map(async ([k, record]) => [k.slice(5), await open(k.slice(5), record)])));
+});
+
 export function ok(condition, message, details = '') {
   console.log((condition ? 'ok   ' : 'FAIL ') + message, condition ? '' : details);
   if (!condition) process.exitCode = 1;

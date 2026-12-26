@@ -1366,5 +1366,26 @@
   },
   "feedLoading": {
     "message": "Wird geladen …"
+  },
+  "dataLocked": {
+    "message": "Dieser Inhalt lässt sich nicht entschlüsseln, der Schlüssel dafür fehlt. Er bleibt unverändert gespeichert. Importiere eine Sicherung oder entferne das Widget."
+  },
+  "medConsentTitle": {
+    "message": "Darf CubbyTab deine Medikamentendaten speichern?"
+  },
+  "medConsentWhat": {
+    "message": "Gespeichert werden Medikamente, Einnahmezeiten, Vorrat und abgehakte Einnahmen der letzten 90 Tage. Das sind Gesundheitsdaten."
+  },
+  "medConsentWhere": {
+    "message": "Sie bleiben verschlüsselt in diesem Browserprofil und werden an niemanden übertragen."
+  },
+  "medConsentBackup": {
+    "message": "Nur wenn du das Board exportierst, stehen sie lesbar in der Datei."
+  },
+  "medConsentDelete": {
+    "message": "Entfernst du das Widget, werden sie gelöscht."
+  },
+  "medConsentAgree": {
+    "message": "Einverstanden"
   }
 }

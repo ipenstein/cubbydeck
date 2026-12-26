@@ -5,6 +5,7 @@ await step('time', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
   await p.locator('#add-menu').getByText('Medikamente').click();
   await p.waitForTimeout(300);
+  await p.locator('.type-medication').getByRole('button', { name: 'Einverstanden' }).click();
   const open = () => p.locator('.type-medication').getByRole('button', { name: 'Einnahmezeiten' }).click();
   await open();
   const i = d.locator('[type=time]').first();
