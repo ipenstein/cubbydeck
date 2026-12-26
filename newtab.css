@@ -323,3 +323,22 @@ legend { margin-bottom: 6px; padding: 0; }
 .welcome-text { padding: 4px 0 2px 24px; }
 .welcome-text p { margin: 0; line-height: 1.5; }
 .welcome-text .button { margin-top: 8px; }
+
+/* Pomodoro */
+.type-pomodoro { --phase: var(--danger); }
+.type-pomodoro [data-phase="short"], .type-pomodoro [data-phase="long"] { --phase: var(--accent); }
+.type-pomodoro .widget-body { container-type: inline-size; }
+.pomodoro-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; color: var(--muted); }
+.pomodoro-rounds { display: flex; gap: 6px; }
+.pomodoro-rounds i { width: 8px; height: 8px; border: 1.5px solid var(--phase); border-radius: 50%; opacity: .45; }
+.pomodoro-rounds .now { opacity: 1; }
+.pomodoro-rounds .done { background: var(--phase); opacity: 1; }
+.pomodoro-time { padding: 0 4px; font-size: min(60px, 27cqi); font-weight: 300; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.pomodoro-bar { height: 3px; margin: 4px 4px 14px; border-radius: 2px; background: color-mix(in srgb, var(--text) 14%, transparent); overflow: hidden; }
+.pomodoro-bar span { display: block; height: 100%; background: var(--phase); scale: 0 1; transform-origin: left; }
+.pomodoro-controls, .pomodoro-sounds { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pomodoro-controls .icon-button, .pomodoro-sounds .icon-button { width: 34px; height: 34px; border-radius: 6px; }
+.pomodoro-sounds { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pomodoro-sounds [aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
+.pomodoro-sounds .waiting { color: var(--accent); }
+.pomodoro-sounds input { flex: 1; min-width: 80px; max-width: 200px; height: 24px; margin-left: 8px; accent-color: var(--accent); }

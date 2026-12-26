@@ -789,5 +789,117 @@
   },
   "welcome_backup_text": {
     "message": "Layout, Notizen und Medikamente liegen nur in diesem Browser. Wird die Erweiterung entfernt, sind sie weg. Exportiere sie in den Einstellungen ab und zu als Datei."
+  },
+  "widgetPomodoro": {
+    "message": "Pomodoro"
+  },
+  "numberInvalid": {
+    "message": "„$P1$“ muss zwischen $P2$ und $P3$ liegen.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "pomodoro_focus": {
+    "message": "Fokus"
+  },
+  "pomodoro_short": {
+    "message": "Kurze Pause"
+  },
+  "pomodoro_long": {
+    "message": "Lange Pause"
+  },
+  "pomodoroStart": {
+    "message": "Starten"
+  },
+  "pomodoroPause": {
+    "message": "Anhalten"
+  },
+  "pomodoroResume": {
+    "message": "Fortsetzen"
+  },
+  "pomodoroSkip": {
+    "message": "Abschnitt überspringen"
+  },
+  "pomodoroReset": {
+    "message": "Zurücksetzen"
+  },
+  "pomodoroRoundOf": {
+    "message": "Runde $P1$ von $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pomodoroFocusMinutes": {
+    "message": "Fokuszeit (Minuten)"
+  },
+  "pomodoroShortMinutes": {
+    "message": "Kurze Pause (Minuten)"
+  },
+  "pomodoroLongMinutes": {
+    "message": "Lange Pause (Minuten)"
+  },
+  "pomodoroRounds": {
+    "message": "Fokuszeiten bis zur langen Pause"
+  },
+  "pomodoroAuto": {
+    "message": "Nächsten Abschnitt automatisch starten"
+  },
+  "pomodoroQuietBreaks": {
+    "message": "Geräusch in Pausen aussetzen"
+  },
+  "pomodoroFocusOver": {
+    "message": "Fokuszeit vorbei"
+  },
+  "pomodoroBreakOver": {
+    "message": "Pause vorbei"
+  },
+  "pomodoroNextFocus": {
+    "message": "Als Nächstes: $P1$ Minuten Fokus",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pomodoroNextShort": {
+    "message": "Als Nächstes: $P1$ Minuten Pause",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pomodoroNextLong": {
+    "message": "Als Nächstes: $P1$ Minuten lange Pause",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_rain": {
+    "message": "Regen"
+  },
+  "sound_sea": {
+    "message": "Meer"
+  },
+  "sound_noise": {
+    "message": "Weißes Rauschen"
+  },
+  "volume": {
+    "message": "Lautstärke"
   }
 }
