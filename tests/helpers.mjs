@@ -22,7 +22,9 @@ function grantedCopy() {
   const file = path.join(copy, 'manifest.json');
   const manifest = JSON.parse(readFileSync(file, 'utf8'));
   manifest.permissions.push(...manifest.optional_permissions);
+  manifest.host_permissions = manifest.optional_host_permissions;
   delete manifest.optional_permissions;
+  delete manifest.optional_host_permissions;
   writeFileSync(file, JSON.stringify(manifest));
   return copy;
 }

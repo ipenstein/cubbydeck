@@ -1277,5 +1277,94 @@
         "content": "$1"
       }
     }
+  },
+  "widgetFeeds": {
+    "message": "Feeds"
+  },
+  "feedOrder": {
+    "message": "Anordnung"
+  },
+  "feedByTime": {
+    "message": "Alle Quellen, Neuestes zuerst"
+  },
+  "feedBySource": {
+    "message": "Nach Quelle getrennt"
+  },
+  "feedCount": {
+    "message": "Einträge (bei getrennten Quellen je Quelle)"
+  },
+  "feedMinutes": {
+    "message": "Aktualisieren nach Minuten"
+  },
+  "feedAdd": {
+    "message": "Quelle hinzufügen"
+  },
+  "feedAddress": {
+    "message": "Adresse der Webseite oder des Feeds"
+  },
+  "feedAddHint": {
+    "message": "Es genügt die Webseite, der Feed wird dort gesucht. Chrome fragt, ob CubbyTab diese Seite lesen darf."
+  },
+  "feedNoAccess": {
+    "message": "Ohne Zugriff auf die Seite lässt sich der Feed nicht laden."
+  },
+  "feedOtherSite": {
+    "message": "Der Feed liegt auf $P1$. Klicke noch einmal auf „Hinzufügen“, um auch diese Seite zu erlauben.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedExists": {
+    "message": "„$P1$“ ist schon dabei.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedNone": {
+    "message": "Dort wurde kein RSS- oder Atom-Feed gefunden."
+  },
+  "feedGone": {
+    "message": "Diese Adresse gibt es nicht (mehr)."
+  },
+  "feedUnreachable": {
+    "message": "Gerade nicht erreichbar."
+  },
+  "feedManage": {
+    "message": "Quellen verwalten"
+  },
+  "feedName": {
+    "message": "Name von $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedRemove": {
+    "message": "$P1$ entfernen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedRefresh": {
+    "message": "Jetzt aktualisieren"
+  },
+  "feedEmpty": {
+    "message": "Noch keine Quellen. Füge einen Blog oder eine Nachrichtenseite hinzu."
+  },
+  "feedAccessMissing": {
+    "message": "Zum Laden fehlt der Zugriff auf die Seiten deiner Quellen."
+  },
+  "feedNoItems": {
+    "message": "Keine Einträge vorhanden."
+  },
+  "feedLoading": {
+    "message": "Wird geladen …"
   }
 }

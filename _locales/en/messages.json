@@ -1277,5 +1277,94 @@
         "content": "$1"
       }
     }
+  },
+  "widgetFeeds": {
+    "message": "Feeds"
+  },
+  "feedOrder": {
+    "message": "Order"
+  },
+  "feedByTime": {
+    "message": "All sources, newest first"
+  },
+  "feedBySource": {
+    "message": "Separated by source"
+  },
+  "feedCount": {
+    "message": "Entries (per source if separated)"
+  },
+  "feedMinutes": {
+    "message": "Refresh after minutes"
+  },
+  "feedAdd": {
+    "message": "Add source"
+  },
+  "feedAddress": {
+    "message": "Address of the website or feed"
+  },
+  "feedAddHint": {
+    "message": "The website is enough, its feed will be looked up. Chrome asks whether CubbyTab may read this site."
+  },
+  "feedNoAccess": {
+    "message": "The feed can't be loaded without access to the site."
+  },
+  "feedOtherSite": {
+    "message": "The feed is on $P1$. Click “Add” again to allow this site, too.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedExists": {
+    "message": "“$P1$” is already on the list.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedNone": {
+    "message": "No RSS or Atom feed was found there."
+  },
+  "feedGone": {
+    "message": "This address doesn't exist (anymore)."
+  },
+  "feedUnreachable": {
+    "message": "Can't be reached right now."
+  },
+  "feedManage": {
+    "message": "Manage sources"
+  },
+  "feedName": {
+    "message": "Name of $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedRemove": {
+    "message": "Remove $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedRefresh": {
+    "message": "Refresh now"
+  },
+  "feedEmpty": {
+    "message": "No sources yet. Add a blog or a news site."
+  },
+  "feedAccessMissing": {
+    "message": "Access to the sites of your sources is missing."
+  },
+  "feedNoItems": {
+    "message": "No entries."
+  },
+  "feedLoading": {
+    "message": "Loading…"
   }
 }

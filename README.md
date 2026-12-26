@@ -1,6 +1,6 @@
 # CubbyTab
 
-Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, Medikamenten, Pomodoro-Timer, Tab-Parkplatz und kleinen Entwickler-Werkzeugen.
+Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, RSS-Feeds, Medikamenten, Pomodoro-Timer, Tab-Parkplatz und kleinen Entwickler-Werkzeugen.
 
 ## Installieren
 
@@ -52,4 +52,5 @@ Wetterdienst und Suchmaschine werden dabei nachgestellt. `node weather.mjs real`
 | `notifications` | Meldung, wenn eine Fokuszeit oder Pause vorbei ist |
 | `offscreen` | Unsichtbare Seite, die Hintergrundgeräusche und Gong abspielt |
 | `tabs`, `tabGroups` (erst auf Nachfrage) | Titel, Adressen und Gruppen offener Tabs für den Tab-Parkplatz |
+| Zugriff auf einzelne Webseiten (erst auf Nachfrage) | Feeds der Seiten laden, die im Feed-Widget eingetragen werden |
 | `activeTab` | Titel und Adresse der Seite beim Klick auf das Extension-Icon |
