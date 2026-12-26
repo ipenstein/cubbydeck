@@ -100,8 +100,10 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
   }
 }
 #board[data-look="muted"] .widget > header {
-  background: light-dark(color-mix(in srgb, var(--tint) 22%, var(--panel)), color-mix(in srgb, var(--tint) 42%, var(--panel)));
+  --soft: light-dark(color-mix(in srgb, var(--tint) 22%, var(--panel)), color-mix(in srgb, var(--tint) 42%, var(--panel)));
+  background: var(--soft);
 }
+#board[data-look="muted"] .widget:not(.bare) > header { background: linear-gradient(to right, var(--soft), transparent); }
 #board[data-look="quiet"] {
   & .widget:not(.bare) { --body-top: 0px; }
   & .widget:not(.bare) > header { background: none; }
@@ -126,7 +128,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
     --line: color-mix(in srgb, var(--text) 20%, transparent);
     --muted: light-dark(#3c4744, #bcc8c4);
   }
-  & #board[data-look="muted"] .widget:not(.bare) > header { background: color-mix(in srgb, var(--tint) 45%, transparent); }
+  & #board[data-look="muted"] .widget:not(.bare) > header { --soft: color-mix(in srgb, var(--tint) 45%, transparent); }
   & .sized .crumb:not(:hover) { background: color-mix(in srgb, var(--panel) 80%, transparent); backdrop-filter: blur(10px); }
 }
 
