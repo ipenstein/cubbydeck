@@ -1,6 +1,6 @@
 # CubbyTab
 
-Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen und Medikamenten.
+Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, RSS-Feeds, Medikamenten, Pomodoro-Timer, Tab-Parkplatz und kleinen Entwickler-Werkzeugen.
 
 ## Installieren
 
@@ -18,6 +18,7 @@ Nach Änderungen am Code auf `chrome://extensions` bei der Erweiterung auf „Ne
 - Die Spaltenzahl richtet sich nach der Fensterbreite oder ist fest. Pro Spaltenzahl merkt sich das Board eine eigene Anordnung. Widgets können mehrere Spalten breit sein (Berechnung: `lib/layout.js`).
 - Layout, Einstellungen, Notizen und Medikamente liegen unverschlüsselt in `chrome.storage.local` (Aufbau: siehe `lib/store.js`).
 - Neue Widget-Typen: Modul in `widgets/` anlegen und in `widgets/index.js` eintragen, dort ist die Schnittstelle beschrieben.
+- Der Pomodoro-Timer läuft in `background.js`, die Geräusche berechnet `lib/sounds.js` und spielt `audio.html` ab. Audiodateien gibt es keine.
 - Texte stehen in `_locales/de` und `_locales/en`.
 - Das Wetter der Uhr kommt von [Open-Meteo](https://open-meteo.com/) (kostenlos nur für nicht-kommerzielle Nutzung). Übertragen werden nur der Suchtext und die auf etwa 1 km gerundeten Koordinaten, und nur, wenn ein Ort eingestellt wird.
 - Kein Build-Schritt, keine Abhängigkeiten (nur die Tests brauchen Playwright).
@@ -47,4 +48,9 @@ Wetterdienst und Suchmaschine werden dabei nachgestellt. `node weather.mjs real`
 | `storage` | Board und Notizen speichern |
 | `favicon` | Icons der Lesezeichen aus dem Browser-Cache |
 | `search` | Websuche mit der Standardsuchmaschine |
+| `alarms` | Pomodoro-Timer läuft auch ohne offenen Tab weiter |
+| `notifications` | Meldung, wenn eine Fokuszeit oder Pause vorbei ist |
+| `offscreen` | Unsichtbare Seite, die Hintergrundgeräusche und Gong abspielt |
+| `tabs`, `tabGroups` (erst auf Nachfrage) | Titel, Adressen und Gruppen offener Tabs für den Tab-Parkplatz |
+| Zugriff auf einzelne Webseiten (erst auf Nachfrage) | Feeds der Seiten laden, die im Feed-Widget eingetragen werden |
 | `activeTab` | Titel und Adresse der Seite beim Klick auf das Extension-Icon |

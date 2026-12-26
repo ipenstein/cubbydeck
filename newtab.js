@@ -1,7 +1,7 @@
 import { h, t, icon, iconButton, field, checkbox, select, translatePage } from './lib/dom.js';
 import { folderPicker } from './lib/bookmarks.js';
 import { placePicker } from './lib/place-picker.js';
-import { formDialog, guard, toast } from './lib/ui.js';
+import { formDialog, FormError, guard, toast } from './lib/ui.js';
 import { initTooltips } from './lib/tooltip.js';
 import { openBoardSettings } from './settings.js';
 import { WIDGETS } from './widgets/index.js';
@@ -427,6 +427,14 @@ async function widgetForm(widget) {
       const box = checkbox(t(f.label), value);
       controls.push(box.el);
       readers[f.key] = () => box.input.checked;
+    } else if (f.type === 'number') {
+      const input = h('input', { type: 'number', min: f.min, max: f.max, step: 1, value });
+      controls.push(field(t(f.label), input));
+      readers[f.key] = () => {
+        const number = input.valueAsNumber;
+        if (Number.isInteger(number) && number >= f.min && number <= f.max) return number;
+        throw new FormError(t('numberInvalid', t(f.label), f.min, f.max));
+      };
     } else {
       const list = select(f.options.map(([v, label]) => [v, t(label)]), value);
       controls.push(field(t(f.label), list));

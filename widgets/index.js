@@ -4,7 +4,8 @@
  * type, label, icon   identity; label is a message key, icon a name from lib/dom.js
  * color, header       defaults for new widgets
  * scrollable          true if the user can set the height, the content then scrolls
- * fields              settings: { key, type: 'select' | 'checkbox' | 'folder' | 'place', label, default, options }
+ * fields              settings: { key, type: 'select' | 'checkbox' | 'number' | 'folder' | 'place', label, default,
+ *                     options (select), min and max (number) }
  * confirmRemove       message key of a question asked before the widget and its content are deleted
  * render(ctx)         fills ctx.body, may return a cleanup function
  *
@@ -19,7 +20,11 @@ import bookmarks from './bookmarks.js';
 import search from './search.js';
 import clock from './clock.js';
 import notes from './notes.js';
+import feeds from './feeds.js';
 import medication from './medication.js';
+import parking from './parking.js';
+import pomodoro from './pomodoro.js';
+import tools from './tools.js';
 import welcome from './welcome.js';
 
-export const WIDGETS = Object.fromEntries([bookmarks, search, clock, notes, medication, welcome].map((w) => [w.type, w]));
+export const WIDGETS = Object.fromEntries([bookmarks, search, clock, notes, feeds, medication, pomodoro, parking, tools, welcome].map((w) => [w.type, w]));

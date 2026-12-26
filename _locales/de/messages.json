@@ -789,5 +789,582 @@
   },
   "welcome_backup_text": {
     "message": "Layout, Notizen und Medikamente liegen nur in diesem Browser. Wird die Erweiterung entfernt, sind sie weg. Exportiere sie in den Einstellungen ab und zu als Datei."
+  },
+  "widgetPomodoro": {
+    "message": "Pomodoro"
+  },
+  "numberInvalid": {
+    "message": "„$P1$“ muss zwischen $P2$ und $P3$ liegen.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "pomodoro_focus": {
+    "message": "Fokus"
+  },
+  "pomodoro_short": {
+    "message": "Kurze Pause"
+  },
+  "pomodoro_long": {
+    "message": "Lange Pause"
+  },
+  "pomodoroStart": {
+    "message": "Starten"
+  },
+  "pomodoroPause": {
+    "message": "Anhalten"
+  },
+  "pomodoroResume": {
+    "message": "Fortsetzen"
+  },
+  "pomodoroSkip": {
+    "message": "Abschnitt überspringen"
+  },
+  "pomodoroReset": {
+    "message": "Zurücksetzen"
+  },
+  "pomodoroRoundOf": {
+    "message": "Runde $P1$ von $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pomodoroFocusMinutes": {
+    "message": "Fokuszeit (Minuten)"
+  },
+  "pomodoroShortMinutes": {
+    "message": "Kurze Pause (Minuten)"
+  },
+  "pomodoroLongMinutes": {
+    "message": "Lange Pause (Minuten)"
+  },
+  "pomodoroRounds": {
+    "message": "Fokuszeiten bis zur langen Pause"
+  },
+  "pomodoroAuto": {
+    "message": "Nächsten Abschnitt automatisch starten"
+  },
+  "pomodoroQuietBreaks": {
+    "message": "Geräusch in Pausen aussetzen"
+  },
+  "pomodoroFocusOver": {
+    "message": "Fokuszeit vorbei"
+  },
+  "pomodoroBreakOver": {
+    "message": "Pause vorbei"
+  },
+  "pomodoroNextFocus": {
+    "message": "Als Nächstes: $P1$ Minuten Fokus",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pomodoroNextShort": {
+    "message": "Als Nächstes: $P1$ Minuten Pause",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pomodoroNextLong": {
+    "message": "Als Nächstes: $P1$ Minuten lange Pause",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_rain": {
+    "message": "Regen"
+  },
+  "sound_sea": {
+    "message": "Meer"
+  },
+  "sound_noise": {
+    "message": "Weißes Rauschen"
+  },
+  "volume": {
+    "message": "Lautstärke"
+  },
+  "widgetParking": {
+    "message": "Tab-Parkplatz"
+  },
+  "parkingRemove": {
+    "message": "Alle geparkten Tabs in diesem Widget werden gelöscht."
+  },
+  "parkingPermission": {
+    "message": "Um Tabs zu parken, braucht CubbyTab Zugriff auf Titel und Adressen deiner offenen Tabs. Chrome nennt das „Browserverlauf lesen“. Gespeichert wird nur, was du parkst, und nur auf diesem Rechner."
+  },
+  "parkingAllow": {
+    "message": "Zugriff erlauben"
+  },
+  "parkingDenied": {
+    "message": "Ohne Zugriff lassen sich keine Tabs parken."
+  },
+  "parkingPark": {
+    "message": "Parken"
+  },
+  "parkingParkCount": {
+    "message": "$P1$ parken",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingNoTabs": {
+    "message": "Keine Tabs zum Parken"
+  },
+  "parkingNothing": {
+    "message": "In diesem Fenster gibt es keine Tabs zum Parken."
+  },
+  "parkingNotSaved": {
+    "message": "Die Tabs konnten nicht gespeichert werden und bleiben offen."
+  },
+  "parkingDone": {
+    "message": "$P1$ geparkt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingChooseButton": {
+    "message": "Auswählen …"
+  },
+  "parkingChoose": {
+    "message": "Tabs auswählen"
+  },
+  "parkingChooseOne": {
+    "message": "Wähle mindestens einen Tab aus."
+  },
+  "parkingName": {
+    "message": "Name (optional)"
+  },
+  "parkingOpenAll": {
+    "message": "Alle wieder öffnen"
+  },
+  "parkingOpened": {
+    "message": "„$P1$“ geöffnet",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingFailed": {
+    "message": "$P1$ ließen sich nicht öffnen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingKeep": {
+    "message": "Eintrag behalten"
+  },
+  "parkingRename": {
+    "message": "Sitzung umbenennen"
+  },
+  "parkingDelete": {
+    "message": "Sitzung löschen"
+  },
+  "parkingDeleted": {
+    "message": "„$P1$“ gelöscht",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingRemoveTab": {
+    "message": "Vom Parkplatz entfernen"
+  },
+  "parkingRemoved": {
+    "message": "„$P1$“ entfernt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectAll": {
+    "message": "Alle"
+  },
+  "selectNone": {
+    "message": "Keine"
+  },
+  "tabs_one": {
+    "message": "$P1$ Tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabs_many": {
+    "message": "$P1$ Tabs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingNoGroup": {
+    "message": "Ohne Gruppe"
+  },
+  "widgetTools": {
+    "message": "Werkzeuge"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "copyNamed": {
+    "message": "$P1$ kopieren",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jsonFormat": {
+    "message": "Formatieren"
+  },
+  "jsonMinify": {
+    "message": "Verkleinern"
+  },
+  "jsonValid": {
+    "message": "Gültiges JSON"
+  },
+  "jsonInvalid": {
+    "message": "Fehler in Zeile $P1$, Spalte $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "plainText": {
+    "message": "Klartext"
+  },
+  "base64Invalid": {
+    "message": "Das ist kein gültiges Base64."
+  },
+  "base64Binary": {
+    "message": "Der Inhalt ist kein Text, sondern enthält Binärdaten."
+  },
+  "regexPattern": {
+    "message": "Regulärer Ausdruck"
+  },
+  "regexFlags": {
+    "message": "Flags"
+  },
+  "regexText": {
+    "message": "Text zum Testen"
+  },
+  "regexSlow": {
+    "message": "Abgebrochen: Dieser Ausdruck braucht zu lange."
+  },
+  "matches_one": {
+    "message": "$P1$ Treffer",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "matches_many": {
+    "message": "$P1$ Treffer",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorAny": {
+    "message": "Beliebige CSS-Farbe"
+  },
+  "colorPick": {
+    "message": "Farbe vom Bildschirm aufnehmen"
+  },
+  "colorInvalid": {
+    "message": "Diese Farbe kenne ich nicht."
+  },
+  "colorContrast": {
+    "message": "Kontrast zu Weiß $P1$, zu Schwarz $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeTool": {
+    "message": "Zeit"
+  },
+  "timeInput": {
+    "message": "Unix-Zeit oder Datum"
+  },
+  "timeUnit": {
+    "message": "Erkannt als Unix-Zeit in $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeInvalid": {
+    "message": "Das ist weder Unix-Zeit noch Datum."
+  },
+  "timeLocal": {
+    "message": "Lokal"
+  },
+  "timeDistance": {
+    "message": "Abstand"
+  },
+  "now": {
+    "message": "Jetzt"
+  },
+  "toolReset": {
+    "message": "Werkzeug zurücksetzen"
+  },
+  "toolWasReset": {
+    "message": "$P1$ zurückgesetzt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "urlInput": {
+    "message": "Adresse, Parameter oder Text"
+  },
+  "urlEncode": {
+    "message": "Kodieren"
+  },
+  "urlDecode": {
+    "message": "Dekodieren"
+  },
+  "urlEscapes": {
+    "message": "Der Text enthält ungültige %-Zeichen."
+  },
+  "urlHost": {
+    "message": "Host"
+  },
+  "urlPath": {
+    "message": "Pfad"
+  },
+  "urlHash": {
+    "message": "Anker"
+  },
+  "urlParams": {
+    "message": "Parameter ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "urlClean": {
+    "message": "Ohne Tracking"
+  },
+  "sizeBase": {
+    "message": "1 rem in px"
+  },
+  "sizeFluid": {
+    "message": "Mitwachsende Größe"
+  },
+  "sizeFrom": {
+    "message": "Größe klein (px)"
+  },
+  "sizeTo": {
+    "message": "Größe groß (px)"
+  },
+  "sizeMinWidth": {
+    "message": "Fenster schmal (px)"
+  },
+  "sizeMaxWidth": {
+    "message": "Fenster breit (px)"
+  },
+  "sizeSameWidth": {
+    "message": "Die beiden Fensterbreiten müssen sich unterscheiden."
+  },
+  "sizeInvalid": {
+    "message": "Gib überall eine Zahl ein."
+  },
+  "contrastTool": {
+    "message": "Kontrast"
+  },
+  "contrastText": {
+    "message": "Textfarbe"
+  },
+  "contrastBackground": {
+    "message": "Hintergrundfarbe"
+  },
+  "contrastPicker": {
+    "message": "$P1$ wählen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastDropper": {
+    "message": "$P1$ vom Bildschirm aufnehmen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastSwap": {
+    "message": "Farben tauschen"
+  },
+  "contrastNormal": {
+    "message": "Normaler Text"
+  },
+  "contrastLarge": {
+    "message": "Großer Text"
+  },
+  "contrastParts": {
+    "message": "Symbole und Bedienelemente"
+  },
+  "contrastPass": {
+    "message": "✓ erfüllt"
+  },
+  "contrastFail": {
+    "message": "✗ zu wenig"
+  },
+  "contrastSuggestions": {
+    "message": "Nächste Farben, mit denen es für normalen Text reicht"
+  },
+  "contrastHint": {
+    "message": "Nach WCAG 2. Als groß gilt Text ab 24 px, fett ab etwa 18,7 px."
+  },
+  "contrastForText": {
+    "message": "$P1$: Text",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastForBackground": {
+    "message": "$P1$: Hintergrund",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetFeeds": {
+    "message": "Feeds"
+  },
+  "feedOrder": {
+    "message": "Anordnung"
+  },
+  "feedByTime": {
+    "message": "Alle Quellen, Neuestes zuerst"
+  },
+  "feedBySource": {
+    "message": "Nach Quelle getrennt"
+  },
+  "feedCount": {
+    "message": "Einträge (bei getrennten Quellen je Quelle)"
+  },
+  "feedMinutes": {
+    "message": "Aktualisieren nach Minuten"
+  },
+  "feedAdd": {
+    "message": "Quelle hinzufügen"
+  },
+  "feedAddress": {
+    "message": "Adresse der Webseite oder des Feeds"
+  },
+  "feedAddHint": {
+    "message": "Es genügt die Webseite, der Feed wird dort gesucht. Chrome fragt, ob CubbyTab diese Seite lesen darf."
+  },
+  "feedNoAccess": {
+    "message": "Ohne Zugriff auf die Seite lässt sich der Feed nicht laden."
+  },
+  "feedOtherSite": {
+    "message": "Der Feed liegt auf $P1$. Klicke noch einmal auf „Hinzufügen“, um auch diese Seite zu erlauben.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedExists": {
+    "message": "„$P1$“ ist schon dabei.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedNone": {
+    "message": "Dort wurde kein RSS- oder Atom-Feed gefunden."
+  },
+  "feedGone": {
+    "message": "Diese Adresse gibt es nicht (mehr)."
+  },
+  "feedUnreachable": {
+    "message": "Gerade nicht erreichbar."
+  },
+  "feedManage": {
+    "message": "Quellen verwalten"
+  },
+  "feedName": {
+    "message": "Name von $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedRemove": {
+    "message": "$P1$ entfernen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedRefresh": {
+    "message": "Jetzt aktualisieren"
+  },
+  "feedEmpty": {
+    "message": "Noch keine Quellen. Füge einen Blog oder eine Nachrichtenseite hinzu."
+  },
+  "feedAccessMissing": {
+    "message": "Zum Laden fehlt der Zugriff auf die Seiten deiner Quellen."
+  },
+  "feedNoItems": {
+    "message": "Keine Einträge vorhanden."
+  },
+  "feedLoading": {
+    "message": "Wird geladen …"
   }
 }

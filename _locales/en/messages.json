@@ -789,5 +789,582 @@
   },
   "welcome_backup_text": {
     "message": "Layout, notes and medications are only stored in this browser. They are gone if the extension is removed. Export them to a file from time to time in the settings."
+  },
+  "widgetPomodoro": {
+    "message": "Pomodoro"
+  },
+  "numberInvalid": {
+    "message": "“$P1$” must be between $P2$ and $P3$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "pomodoro_focus": {
+    "message": "Focus"
+  },
+  "pomodoro_short": {
+    "message": "Short break"
+  },
+  "pomodoro_long": {
+    "message": "Long break"
+  },
+  "pomodoroStart": {
+    "message": "Start"
+  },
+  "pomodoroPause": {
+    "message": "Pause"
+  },
+  "pomodoroResume": {
+    "message": "Resume"
+  },
+  "pomodoroSkip": {
+    "message": "Skip this phase"
+  },
+  "pomodoroReset": {
+    "message": "Reset"
+  },
+  "pomodoroRoundOf": {
+    "message": "Round $P1$ of $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pomodoroFocusMinutes": {
+    "message": "Focus time (minutes)"
+  },
+  "pomodoroShortMinutes": {
+    "message": "Short break (minutes)"
+  },
+  "pomodoroLongMinutes": {
+    "message": "Long break (minutes)"
+  },
+  "pomodoroRounds": {
+    "message": "Focus times until the long break"
+  },
+  "pomodoroAuto": {
+    "message": "Start the next phase automatically"
+  },
+  "pomodoroQuietBreaks": {
+    "message": "Mute the sound during breaks"
+  },
+  "pomodoroFocusOver": {
+    "message": "Focus time is over"
+  },
+  "pomodoroBreakOver": {
+    "message": "Break is over"
+  },
+  "pomodoroNextFocus": {
+    "message": "Next: $P1$ minutes of focus",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pomodoroNextShort": {
+    "message": "Next: a break of $P1$ minutes",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pomodoroNextLong": {
+    "message": "Next: a long break of $P1$ minutes",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_rain": {
+    "message": "Rain"
+  },
+  "sound_sea": {
+    "message": "Sea"
+  },
+  "sound_noise": {
+    "message": "White noise"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "widgetParking": {
+    "message": "Tab parking"
+  },
+  "parkingRemove": {
+    "message": "This deletes all parked tabs in this widget."
+  },
+  "parkingPermission": {
+    "message": "To park tabs, CubbyTab needs the titles and addresses of your open tabs. Chrome calls this “Read your browsing history”. Only what you park is stored, and only on this computer."
+  },
+  "parkingAllow": {
+    "message": "Allow access"
+  },
+  "parkingDenied": {
+    "message": "Tabs can't be parked without access."
+  },
+  "parkingPark": {
+    "message": "Park"
+  },
+  "parkingParkCount": {
+    "message": "Park $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingNoTabs": {
+    "message": "No tabs to park"
+  },
+  "parkingNothing": {
+    "message": "There are no tabs to park in this window."
+  },
+  "parkingNotSaved": {
+    "message": "The tabs couldn't be saved and stay open."
+  },
+  "parkingDone": {
+    "message": "$P1$ parked",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingChooseButton": {
+    "message": "Choose…"
+  },
+  "parkingChoose": {
+    "message": "Choose tabs"
+  },
+  "parkingChooseOne": {
+    "message": "Choose at least one tab."
+  },
+  "parkingName": {
+    "message": "Name (optional)"
+  },
+  "parkingOpenAll": {
+    "message": "Open all again"
+  },
+  "parkingOpened": {
+    "message": "“$P1$” opened",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingFailed": {
+    "message": "$P1$ couldn't be opened",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingKeep": {
+    "message": "Keep entry"
+  },
+  "parkingRename": {
+    "message": "Rename session"
+  },
+  "parkingDelete": {
+    "message": "Delete session"
+  },
+  "parkingDeleted": {
+    "message": "“$P1$” deleted",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingRemoveTab": {
+    "message": "Remove from parking"
+  },
+  "parkingRemoved": {
+    "message": "“$P1$” removed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectAll": {
+    "message": "All"
+  },
+  "selectNone": {
+    "message": "None"
+  },
+  "tabs_one": {
+    "message": "$P1$ tab",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabs_many": {
+    "message": "$P1$ tabs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "parkingNoGroup": {
+    "message": "No group"
+  },
+  "widgetTools": {
+    "message": "Tools"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copyNamed": {
+    "message": "Copy $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jsonFormat": {
+    "message": "Format"
+  },
+  "jsonMinify": {
+    "message": "Minify"
+  },
+  "jsonValid": {
+    "message": "Valid JSON"
+  },
+  "jsonInvalid": {
+    "message": "Error in line $P1$, column $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "plainText": {
+    "message": "Plain text"
+  },
+  "base64Invalid": {
+    "message": "This isn't valid Base64."
+  },
+  "base64Binary": {
+    "message": "The content isn't text but binary data."
+  },
+  "regexPattern": {
+    "message": "Regular expression"
+  },
+  "regexFlags": {
+    "message": "Flags"
+  },
+  "regexText": {
+    "message": "Text to test"
+  },
+  "regexSlow": {
+    "message": "Stopped: this expression takes too long."
+  },
+  "matches_one": {
+    "message": "$P1$ match",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "matches_many": {
+    "message": "$P1$ matches",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorAny": {
+    "message": "Any CSS color"
+  },
+  "colorPick": {
+    "message": "Pick a color from the screen"
+  },
+  "colorInvalid": {
+    "message": "This isn't a known color."
+  },
+  "colorContrast": {
+    "message": "Contrast to white $P1$, to black $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeTool": {
+    "message": "Time"
+  },
+  "timeInput": {
+    "message": "Unix time or date"
+  },
+  "timeUnit": {
+    "message": "Read as Unix time in $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeInvalid": {
+    "message": "This is neither Unix time nor a date."
+  },
+  "timeLocal": {
+    "message": "Local"
+  },
+  "timeDistance": {
+    "message": "Distance"
+  },
+  "now": {
+    "message": "Now"
+  },
+  "toolReset": {
+    "message": "Reset tool"
+  },
+  "toolWasReset": {
+    "message": "$P1$ was reset",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "urlInput": {
+    "message": "Address, parameters or text"
+  },
+  "urlEncode": {
+    "message": "Encode"
+  },
+  "urlDecode": {
+    "message": "Decode"
+  },
+  "urlEscapes": {
+    "message": "The text contains invalid % sequences."
+  },
+  "urlHost": {
+    "message": "Host"
+  },
+  "urlPath": {
+    "message": "Path"
+  },
+  "urlHash": {
+    "message": "Hash"
+  },
+  "urlParams": {
+    "message": "Parameters ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "urlClean": {
+    "message": "No tracking"
+  },
+  "sizeBase": {
+    "message": "1 rem in px"
+  },
+  "sizeFluid": {
+    "message": "Fluid size"
+  },
+  "sizeFrom": {
+    "message": "Smallest size (px)"
+  },
+  "sizeTo": {
+    "message": "Largest size (px)"
+  },
+  "sizeMinWidth": {
+    "message": "Narrow window (px)"
+  },
+  "sizeMaxWidth": {
+    "message": "Wide window (px)"
+  },
+  "sizeSameWidth": {
+    "message": "The two window widths have to differ."
+  },
+  "sizeInvalid": {
+    "message": "Enter a number everywhere."
+  },
+  "contrastTool": {
+    "message": "Contrast"
+  },
+  "contrastText": {
+    "message": "Text color"
+  },
+  "contrastBackground": {
+    "message": "Background color"
+  },
+  "contrastPicker": {
+    "message": "Choose $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastDropper": {
+    "message": "Pick $P1$ from the screen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastSwap": {
+    "message": "Swap colors"
+  },
+  "contrastNormal": {
+    "message": "Normal text"
+  },
+  "contrastLarge": {
+    "message": "Large text"
+  },
+  "contrastParts": {
+    "message": "Icons and controls"
+  },
+  "contrastPass": {
+    "message": "✓ passes"
+  },
+  "contrastFail": {
+    "message": "✗ too low"
+  },
+  "contrastSuggestions": {
+    "message": "Closest colors that are enough for normal text"
+  },
+  "contrastHint": {
+    "message": "According to WCAG 2. Text counts as large from 24 px, or about 18.7 px if bold."
+  },
+  "contrastForText": {
+    "message": "$P1$: text",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastForBackground": {
+    "message": "$P1$: background",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetFeeds": {
+    "message": "Feeds"
+  },
+  "feedOrder": {
+    "message": "Order"
+  },
+  "feedByTime": {
+    "message": "All sources, newest first"
+  },
+  "feedBySource": {
+    "message": "Separated by source"
+  },
+  "feedCount": {
+    "message": "Entries (per source if separated)"
+  },
+  "feedMinutes": {
+    "message": "Refresh after minutes"
+  },
+  "feedAdd": {
+    "message": "Add source"
+  },
+  "feedAddress": {
+    "message": "Address of the website or feed"
+  },
+  "feedAddHint": {
+    "message": "The website is enough, its feed will be looked up. Chrome asks whether CubbyTab may read this site."
+  },
+  "feedNoAccess": {
+    "message": "The feed can't be loaded without access to the site."
+  },
+  "feedOtherSite": {
+    "message": "The feed is on $P1$. Click “Add” again to allow this site, too.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedExists": {
+    "message": "“$P1$” is already on the list.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedNone": {
+    "message": "No RSS or Atom feed was found there."
+  },
+  "feedGone": {
+    "message": "This address doesn't exist (anymore)."
+  },
+  "feedUnreachable": {
+    "message": "Can't be reached right now."
+  },
+  "feedManage": {
+    "message": "Manage sources"
+  },
+  "feedName": {
+    "message": "Name of $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedRemove": {
+    "message": "Remove $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedRefresh": {
+    "message": "Refresh now"
+  },
+  "feedEmpty": {
+    "message": "No sources yet. Add a blog or a news site."
+  },
+  "feedAccessMissing": {
+    "message": "Access to the sites of your sources is missing."
+  },
+  "feedNoItems": {
+    "message": "No entries."
+  },
+  "feedLoading": {
+    "message": "Loading…"
   }
 }
