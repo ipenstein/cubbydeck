@@ -16,7 +16,7 @@ Nach Änderungen am Code auf `chrome://extensions` bei der Erweiterung auf „Ne
 
 - Lesezeichen liegen ausschließlich im Browser. Ein Lesezeichen-Widget zeigt einen Ordner an.
 - Die Spaltenzahl richtet sich nach der Fensterbreite oder ist fest. Pro Spaltenzahl merkt sich das Board eine eigene Anordnung. Widgets können mehrere Spalten breit sein (Berechnung: `lib/layout.js`).
-- Layout, Einstellungen, Notizen und Medikamente liegen unverschlüsselt in `chrome.storage.local` (Aufbau: siehe `lib/store.js`).
+- Alles liegt in `chrome.storage.local` (Aufbau: siehe `lib/store.js`). Die Inhalte der Widgets, z. B. Notizen, Medikamente und geparkte Tabs, sind mit AES-GCM verschlüsselt (`lib/vault.js`), der nicht auslesbare Schlüssel liegt in IndexedDB. Dasselbe gilt für den Ort des Wetters, die Wetterdaten und die zwischengespeicherten Feeds. Unverschlüsselt bleiben Layout, Einstellungen und Hintergrundbild. Exportierte Boards sind lesbar.
 - Neue Widget-Typen: Modul in `widgets/` anlegen und in `widgets/index.js` eintragen, dort ist die Schnittstelle beschrieben.
 - Der Pomodoro-Timer läuft in `background.js`, die Geräusche berechnet `lib/sounds.js` und spielt `audio.html` ab. Audiodateien gibt es keine.
 - Texte stehen in `_locales/de` und `_locales/en`.
@@ -46,6 +46,7 @@ Wetterdienst und Suchmaschine werden dabei nachgestellt. `node weather.mjs real`
 | --- | --- |
 | `bookmarks` | Ordner anzeigen, Lesezeichen anlegen, ändern und löschen |
 | `storage` | Board und Notizen speichern |
+| `unlimitedStorage` | Chrome löscht den Schlüssel und die Daten nicht, wenn der Speicherplatz knapp wird |
 | `favicon` | Icons der Lesezeichen aus dem Browser-Cache |
 | `search` | Websuche mit der Standardsuchmaschine |
 | `alarms` | Pomodoro-Timer läuft auch ohne offenen Tab weiter |
@@ -54,3 +55,11 @@ Wetterdienst und Suchmaschine werden dabei nachgestellt. `node weather.mjs real`
 | `tabs`, `tabGroups` (erst auf Nachfrage) | Titel, Adressen und Gruppen offener Tabs für den Tab-Parkplatz |
 | Zugriff auf einzelne Webseiten (erst auf Nachfrage) | Feeds der Seiten laden, die im Feed-Widget eingetragen werden |
 | `activeTab` | Titel und Adresse der Seite beim Klick auf das Extension-Icon |
+
+## Chrome Web Store
+
+Texte, Begründungen der Berechtigungen, Datenschutzerklärung und Bilder liegen in `store/`. Das Paket enthält weder `store/` noch `tests/`:
+
+```sh
+git archive --format=zip -o cubbytab.zip HEAD -- . ':!store' ':!tests' ':!.gitignore'
+```
