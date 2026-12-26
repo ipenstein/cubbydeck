@@ -1387,5 +1387,44 @@
   },
   "medConsentAgree": {
     "message": "I agree"
+  },
+  "colorOwn": {
+    "message": "Custom color"
+  },
+  "pageFir": {
+    "message": "Fir"
+  },
+  "pagePetrol": {
+    "message": "Teal"
+  },
+  "pageNight": {
+    "message": "Night blue"
+  },
+  "pagePlum": {
+    "message": "Plum"
+  },
+  "pageBerry": {
+    "message": "Berry"
+  },
+  "pageSlate": {
+    "message": "Slate"
+  },
+  "pageSage": {
+    "message": "Sage"
+  },
+  "pageSky": {
+    "message": "Sky"
+  },
+  "pageLilac": {
+    "message": "Lilac"
+  },
+  "pageRose": {
+    "message": "Rose"
+  },
+  "pageSand": {
+    "message": "Sand"
+  },
+  "pageMist": {
+    "message": "Mist"
   }
 }

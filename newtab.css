@@ -9,7 +9,7 @@ html { overflow-x: clip; }
 body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: flex; flex-direction: column; padding: 14px 20px var(--board-bottom); background: var(--page) center / cover fixed no-repeat; }
 
 /* Mesh gradient: soft patches of neighbouring hues, derived from the chosen color */
-.mesh {
+.mesh, .with-mesh input {
   background-image:
     radial-gradient(at 12% 12% in oklab, oklch(from var(--page-color) calc(l + .1) c calc(h + 22)), transparent 55%),
     radial-gradient(at 90% 8% in oklab, oklch(from var(--page-color) calc(l + .03) c calc(h - 30)), transparent 55%),
@@ -428,3 +428,10 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .consent { padding: 4px 8px 6px; text-wrap: pretty; }
 .consent p { margin: 0 0 8px; }
 .consent ul { display: grid; gap: 6px; margin: 0 0 14px; padding-left: 18px; list-style: disc; }
+
+/* Colors of the page */
+.page-colors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.page-colors input { appearance: none; height: 34px; margin: 0; border: 1px solid var(--control-line); border-radius: 8px; background-color: var(--page-color); cursor: pointer; }
+.page-colors input:checked { outline: 2px solid var(--text); outline-offset: 2px; }
+.page-colors input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.own-color { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 12px; cursor: pointer; }

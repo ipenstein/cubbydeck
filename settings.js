@@ -42,6 +42,33 @@ async function importFile(file) {
   if (done) toast(t('importDone'));
 }
 
+// Suggestions for the page background, dark ones first
+const PAGE_COLORS = [
+  ['pageFir', '#2f4a46'], ['pagePetrol', '#1f6f78'], ['pageNight', '#24405e'],
+  ['pagePlum', '#4b3a63'], ['pageBerry', '#5f3b50'], ['pageSlate', '#3b444d'],
+  ['pageSage', '#cfe3df'], ['pageSky', '#cfdfee'], ['pageLilac', '#ddd5ea'],
+  ['pageRose', '#f0d6d6'], ['pageSand', '#ece0cc'], ['pageMist', '#e3e6e8'],
+];
+
+/** Suggested colors and a picker for any other. gradient: checkbox, the suggestions show its effect. */
+function pageColorPicker(selected, gradient) {
+  const input = h('input', { type: 'color', value: selected, 'aria-label': t('colorOwn') });
+  const presets = PAGE_COLORS.map(([name, value]) => {
+    const radio = h('input', { type: 'radio', name: 'page-color', value, 'aria-label': t(name), 'data-tip': t(name) });
+    radio.style.setProperty('--page-color', value);
+    radio.addEventListener('change', () => { input.value = value; });
+    return radio;
+  });
+  const mark = () => presets.forEach((radio) => { radio.checked = radio.value === input.value; });
+  input.addEventListener('input', mark);
+  mark();
+  const list = h('div', { class: 'page-colors' }, presets);
+  const showGradient = () => list.classList.toggle('with-mesh', gradient.checked);
+  gradient.addEventListener('change', showGradient);
+  showGradient();
+  return { input, el: h('fieldset', {}, h('legend', {}, t('bgColor')), list, h('label', { class: 'own-color' }, input, t('colorOwn'))) };
+}
+
 export async function openBoardSettings() {
   const { settings } = store.getState();
   const hasImage = Boolean(await store.getBackgroundImage());
@@ -63,10 +90,10 @@ export async function openBoardSettings() {
   const outline = checkbox(t('outline'), settings.outline);
   const shadow = checkbox(t('shadow'), settings.shadow);
   const background = select([['default', t('bgDefault')], ['color', t('bgColor')], ['image', t('bgImage')]], settings.background);
-  const color = h('input', { type: 'color', value: settings.backgroundColor });
   const image = h('input', { type: 'file', accept: 'image/*' });
   const gradient = checkbox(t('gradient'), settings.gradient);
-  const colorField = h('div', { class: 'stack' }, field(t('bgColor'), color), gradient.el);
+  const color = pageColorPicker(settings.backgroundColor, gradient.input);
+  const colorField = h('div', { class: 'stack' }, color.el, gradient.el);
   const imageField = field(t('bgChoose'), image);
   const showFields = () => {
     widthField.hidden = columns.value !== 'auto';
@@ -125,7 +152,7 @@ export async function openBoardSettings() {
           outline: outline.input.checked,
           shadow: shadow.input.checked,
           background: background.value,
-          backgroundColor: color.value,
+          backgroundColor: color.input.value,
           gradient: gradient.input.checked,
         });
       });
