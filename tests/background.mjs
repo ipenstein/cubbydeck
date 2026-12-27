@@ -1,8 +1,8 @@
-import { start, ok, step } from './helpers.mjs';
+import { start, ok, step, settingsTab } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('background');
 const dialog = p.locator('dialog');
-const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
+const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click().then(() => settingsTab(p, 'Hintergrund'));
 const save = async () => {
   await dialog.getByRole('button', { name: 'Speichern' }).click();
   await p.waitForTimeout(300);
@@ -35,6 +35,27 @@ await step('gradient', async () => {
     patches.map(async ([x, y]) => (await p.screenshot({ clip: { x, y: y > 800 ? y : 5, width: 2, height: 2 } })).toString('base64')),
   );
   ok(new Set(colors).size === 3, 'different colors in the corners');
+});
+
+await step('suggested colors', async () => {
+  const color = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await open();
+  const presets = dialog.locator('.page-colors input');
+  ok((await presets.count()) === 12 && (await dialog.locator('.page-colors input:checked').count()) === 0, 'none marked for an own color');
+  ok((await presets.first().evaluate((el) => getComputedStyle(el).backgroundImage)).includes('radial-gradient'), 'show the gradient');
+  await gradient.uncheck();
+  ok((await presets.first().evaluate((el) => getComputedStyle(el).backgroundImage)) === 'none', 'or the plain color');
+  await gradient.check();
+  await dialog.getByRole('radio', { name: 'Pflaume' }).click();
+  ok((await dialog.locator('[type=color]').inputValue()) === '#4b3a63', 'picker follows');
+  await save();
+  ok((await color()) === 'rgb(75, 58, 99)', 'applied', await color());
+  await open();
+  ok(await dialog.getByRole('radio', { name: 'Pflaume' }).isChecked(), 'marked when opened again');
+  await dialog.locator('[type=color]').fill('#123456');
+  ok((await dialog.locator('.page-colors input:checked').count()) === 0, 'not anymore after choosing another');
+  await save();
+  ok((await color()) === 'rgb(18, 52, 86)', 'own color applied', await color());
 });
 
 await step('switching', async () => {

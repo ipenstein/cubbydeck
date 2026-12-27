@@ -1,11 +1,11 @@
-# CubbyTab: Privacy policy
+# CubbyDeck: Privacy policy
 
 *Deutsche Fassung weiter unten.*
 
 Last updated: 26 December 2026
 Contact: Marc Wittenbrink, cubby@wittenbrink.com
 
-CubbyTab is a browser extension that replaces the new tab page with a board of widgets. It has no user accounts, no advertising and no analytics. The developer runs no server and receives none of your data.
+CubbyDeck is a browser extension that replaces the new tab page with a board of widgets. It has no user accounts, no advertising and no analytics. The developer runs no server and receives none of your data.
 
 ## What is stored on your device
 
@@ -18,14 +18,14 @@ Everything is stored in your browser profile and stays there:
 
 Contents of widgets, medication data and the place are encrypted with AES-GCM (256 bits). The key is kept in the same browser profile, so someone with full access to your user account could still get to the data. Layout, settings and the background image are not encrypted.
 
-Bookmarks remain in Chrome. CubbyTab shows them and changes them only when you do so. If you have turned on Chrome sync, Google syncs bookmarks according to its own privacy policy.
+Bookmarks remain in Chrome. CubbyDeck shows them and changes them only when you do so. If you have turned on Chrome sync, Google syncs bookmarks according to its own privacy policy.
 
 ## What is sent, and to whom
 
 Requests are only made for functions you use. Like any website, the services see your IP address.
 
 - **Weather:** Open-Meteo receives the text of your place search and, after you have chosen a place, its coordinates rounded to about one kilometre. See https://open-meteo.com/en/terms
-- **Feeds:** CubbyTab loads the feeds you add directly from their websites. No cookies are sent. Chrome asks you for access to each of these sites.
+- **Feeds:** CubbyDeck loads the feeds you add directly from their websites. No cookies are sent. Chrome asks you for access to each of these sites.
 - **Web search:** Your search goes to the default search engine set in Chrome.
 
 Your data is not sold, not passed on to others and not used for advertising. The use of information received from Google APIs and Chrome permissions complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.
@@ -44,12 +44,12 @@ Removing a widget deletes its contents. Uninstalling the extension deletes every
 
 ---
 
-# CubbyTab: Datenschutzerklärung
+# CubbyDeck: Datenschutzerklärung
 
 Stand: 26. Dezember 2026
 Kontakt: Marc Wittenbrink, cubby@wittenbrink.com
 
-CubbyTab ist eine Browser-Erweiterung, die die Seite „Neuer Tab“ durch ein Board mit Widgets ersetzt. Es gibt keine Benutzerkonten, keine Werbung und keine Statistik. Der Entwickler betreibt keinen Server und erhält keine deiner Daten.
+CubbyDeck ist eine Browser-Erweiterung, die die Seite „Neuer Tab“ durch ein Board mit Widgets ersetzt. Es gibt keine Benutzerkonten, keine Werbung und keine Statistik. Der Entwickler betreibt keinen Server und erhält keine deiner Daten.
 
 ## Was auf deinem Gerät gespeichert wird
 
@@ -62,14 +62,14 @@ Alles liegt in deinem Browserprofil und bleibt dort:
 
 Inhalte der Widgets, Medikamentendaten und der Ort sind mit AES-GCM (256 Bit) verschlüsselt. Der Schlüssel liegt im selben Browserprofil. Wer vollen Zugriff auf dein Benutzerkonto hat, könnte die Daten also trotzdem lesen. Layout, Einstellungen und Hintergrundbild sind nicht verschlüsselt.
 
-Lesezeichen bleiben in Chrome. CubbyTab zeigt sie an und ändert sie nur, wenn du das tust. Hast du die Chrome-Synchronisierung eingeschaltet, überträgt Google die Lesezeichen nach seiner eigenen Datenschutzerklärung.
+Lesezeichen bleiben in Chrome. CubbyDeck zeigt sie an und ändert sie nur, wenn du das tust. Hast du die Chrome-Synchronisierung eingeschaltet, überträgt Google die Lesezeichen nach seiner eigenen Datenschutzerklärung.
 
 ## Was an wen übertragen wird
 
 Anfragen gibt es nur für Funktionen, die du nutzt. Wie bei jeder Webseite sehen die Dienste dabei deine IP-Adresse.
 
 - **Wetter:** Open-Meteo erhält den Text deiner Ortssuche und nach der Auswahl die auf etwa einen Kilometer gerundeten Koordinaten. Siehe https://open-meteo.com/en/terms
-- **Feeds:** CubbyTab lädt die Feeds, die du hinzufügst, direkt von deren Webseiten. Cookies werden nicht mitgeschickt. Chrome fragt dich für jede dieser Seiten nach dem Zugriff.
+- **Feeds:** CubbyDeck lädt die Feeds, die du hinzufügst, direkt von deren Webseiten. Cookies werden nicht mitgeschickt. Chrome fragt dich für jede dieser Seiten nach dem Zugriff.
 - **Websuche:** Deine Suche geht an die Standardsuchmaschine, die in Chrome eingestellt ist.
 
 Deine Daten werden nicht verkauft, nicht an andere weitergegeben und nicht für Werbung verwendet. Die Verwendung von Informationen aus Google-APIs und Chrome-Berechtigungen entspricht der Richtlinie zu Nutzerdaten des Chrome Web Store einschließlich der Anforderungen zur eingeschränkten Verwendung.

@@ -1,4 +1,5 @@
 # Exported boards: contain personal notes and medications
+cubbydeck-*.json
 cubbytab-*.json
 bentotab-*.json
 startboard-*.json

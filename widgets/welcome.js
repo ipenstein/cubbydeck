@@ -10,7 +10,7 @@ const TIPS = [
   { id: 'footer' },
   { id: 'startup', button: 'welcomeStartup', action: openTab('chrome://settings/onStartup') },
   // Loaded on demand: settings.js depends on the list of widgets this module is part of.
-  { id: 'backup', button: 'boardSettings', action: async () => (await import('../settings.js')).openBoardSettings() },
+  { id: 'backup', button: 'backupOpen', action: async () => (await import('../settings.js')).openBoardSettings('backup') },
 ];
 
 const withBold = (text) => text.split('**').map((part, i) => (i % 2 ? h('strong', {}, part) : part));

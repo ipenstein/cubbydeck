@@ -19,7 +19,6 @@ let held = null; // { el, y } widget that must not end above this window positio
 
 /* ---------- Widgets ---------- */
 
-const isCollapsed = (widget) => widget.header && widget.collapsed;
 
 /** Changes whenever a widget has to be built anew. Collapsing doesn't, see fold(). */
 const contentKey = (widget) => widget && JSON.stringify({ ...widget, collapsed: undefined });
@@ -32,14 +31,14 @@ function mount(widget) {
 
   const title = h('h2', { 'data-tip': true }, widget.title || t(def.label));
   const actions = h('span', { class: 'actions' });
-  const collapsed = isCollapsed(widget);
+  const { collapsed } = widget;
   const body = h('div', { class: 'widget-body', hidden: collapsed });
   const header = h('header', { draggable: 'true' },
     iconButton('grip', t('move'), null, { class: 'icon-button grip', onkeydown: (e) => moveByKey(e, id) }),
     title,
     actions,
     iconButton('settings', t('widgetSettings'), () => openWidgetSettings(id)),
-    widget.header && iconButton('chevron', t(collapsed ? 'expand' : 'collapse'), () => guard(() =>
+    iconButton('chevron', t(collapsed ? 'expand' : 'collapse'), () => guard(() =>
       store.update((s) => { s.widgets[id].collapsed = !s.widgets[id].collapsed; })),
     { class: 'icon-button collapse', 'aria-expanded': String(!collapsed) }),
     iconButton('close', t('removeWidget'), () => guard(async () => {
@@ -54,7 +53,7 @@ function mount(widget) {
       toast(t('widgetRemoved', name), { label: t('undo'), run: restore });
     })));
   const el = h('section', {
-    class: `widget type-${widget.type}${widget.header ? '' : ' bare'}${collapsed ? ' collapsed' : ''}`,
+    class: `widget type-${widget.type}${widget.header || collapsed ? '' : ' bare'}${collapsed ? ' collapsed' : ''}`,
     dataset: { id, color: widget.color },
     'aria-label': title.textContent,
   }, header, body, h('div', { class: 'resizer', title: t('resize'), onpointerdown: (e) => startResize(e, id) }),
@@ -99,6 +98,7 @@ function mount(widget) {
     el,
     json: contentKey(widget),
     collapsed,
+    bare: !widget.header, // only shows its header while collapsed
     destroy: () => { alive = false; cleanups.forEach((fn) => fn()); sizes.unobserve(el); el.remove(); },
   };
 }
@@ -151,6 +151,7 @@ const sizes = new ResizeObserver(position);
 function fold(entry, collapsed) {
   const { el } = entry;
   const body = el.querySelector('.widget-body');
+  const header = el.querySelector('header');
   const button = el.querySelector('.collapse');
   const label = t(collapsed ? 'expand' : 'collapse');
   button.setAttribute('aria-expanded', String(!collapsed));
@@ -164,7 +165,9 @@ function fold(entry, collapsed) {
   };
   // Starts from what is visible, also in the middle of a running animation.
   const from = frame(body.hidden ? 0 : body.offsetHeight);
-  body.getAnimations().forEach((a) => a.cancel());
+  const headerFrom = el.classList.contains('bare') ? 0 : header.offsetHeight;
+  [body, header].forEach((x) => x.getAnimations().forEach((a) => a.cancel()));
+  el.classList.remove('bare');
   el.classList.remove('folding');
   el.classList.toggle('collapsed', collapsed);
   body.hidden = false;
@@ -174,11 +177,19 @@ function fold(entry, collapsed) {
   el.classList.add('folding');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animation = body.animate([from, to], { duration: reduced ? 0 : FOLD_TIME, easing: 'ease-out', fill: 'forwards' });
+  if (entry.bare) {
+    const headerFrame = (height, opacity) => ({ height: `${height}px`, minHeight: 0, overflow: 'clip', opacity });
+    const full = header.offsetHeight;
+    header.animate([headerFrame(headerFrom, headerFrom / full), headerFrame(collapsed ? full : 0, collapsed ? 1 : 0)],
+      { duration: reduced ? 0 : FOLD_TIME, easing: 'ease-out', fill: 'forwards' });
+  }
   position(); // for the first frame, the following ones trigger it by changing the size
   animation.onfinish = () => {
     el.classList.remove('folding');
     body.hidden = collapsed;
+    el.classList.toggle('bare', entry.bare && !collapsed);
     animation.cancel();
+    header.getAnimations().forEach((a) => a.cancel());
     position();
   };
 }
@@ -193,7 +204,7 @@ function sync() {
   const { settings, widgets } = store.getState();
   const items = currentLayout();
   document.documentElement.dataset.theme = settings.theme;
-  localStorage.setItem('theme', settings.theme);
+  if (!store.isTrial()) localStorage.setItem('theme', settings.theme);
   board.dataset.look = settings.look;
   document.body.dataset.surface = settings.surface;
   document.body.classList.toggle('outlined', settings.outline);
@@ -214,7 +225,7 @@ function sync() {
   });
   position();
   for (const [id, entry] of mounted) {
-    if (entry.collapsed !== isCollapsed(widgets[id])) fold(entry, !entry.collapsed);
+    if (entry.collapsed !== widgets[id].collapsed) fold(entry, !entry.collapsed);
   }
   document.body.classList.toggle('is-empty', !Object.keys(widgets).length);
   board.dataset.empty = t('emptyBoard');
@@ -223,7 +234,9 @@ function sync() {
 
 async function applyBackground() {
   const { background, backgroundColor, gradient } = store.getState().settings;
+  const turn = applyBackground.turn = (applyBackground.turn ?? 0) + 1;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
+  if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
   const { style } = document.body;
   style.backgroundColor = background === 'color' ? backgroundColor : '';
   style.setProperty('--page-color', backgroundColor);
@@ -267,7 +280,7 @@ function startDrag(event, el) {
   const item = items.find((o) => o.id === id);
   dragged = { item, el, count, items, colOffset: Math.floor(offset / columnStep(count)) };
   event.dataTransfer.effectAllowed = 'move';
-  event.dataTransfer.setData('application/x-cubbytab', id);
+  event.dataTransfer.setData('application/x-cubbydeck', id);
   event.dataTransfer.setDragImage(el, offset, 16);
   setTimeout(() => el.classList.add('dragging'));
 }
@@ -480,6 +493,8 @@ async function openWidgetSettings(id) {
       const col = Math.min(item.col, count - newSpan);
       await store.update((s) => {
         if (!s.widgets[id]) return;
+        // Without its header a widget is meant to be seen, not to stay collapsed.
+        if (widget.header && !values.header) s.widgets[id].collapsed = false;
         Object.assign(s.widgets[id], values);
         if (newSpan !== item.span) store.setLayout(s, count, place(store.getLayout(count), { ...item, col, span: newSpan }, count));
       });
@@ -548,7 +563,7 @@ function buildContextMenu() {
     h('p', {}, t('newWidget')),
     widgetButtons((type) => pick(() => addWidget(type, point))),
     h('hr'),
-    h('button', { type: 'button', onclick: () => pick(openBoardSettings) }, icon('settings'), t('boardSettings')));
+    h('button', { type: 'button', onclick: () => pick(() => openBoardSettings()) }, icon('settings'), t('boardSettings')));
   document.body.append(menu);
 
   const show = () => {
@@ -578,7 +593,7 @@ function buildToolbar() {
   }));
   document.querySelector('#toolbar').append(
     h('button', { type: 'button', class: 'button', popovertarget: 'add-menu' }, icon('plus'), t('addWidget')),
-    iconButton('settings', t('boardSettings'), () => guard(openBoardSettings)),
+    iconButton('settings', t('boardSettings'), () => guard(() => openBoardSettings())),
     menu);
 }
 

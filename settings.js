@@ -1,5 +1,5 @@
 import { h, t, checkbox, field, select } from './lib/dom.js';
-import { formDialog, FormError, toast } from './lib/ui.js';
+import { formDialog, FormError, guard, tabbed, toast } from './lib/ui.js';
 import * as store from './lib/store.js';
 
 const MAX_IMAGE_EDGE = 2560;
@@ -23,7 +23,7 @@ async function exportFile() {
   const blob = new Blob([JSON.stringify(await store.exportBoard(), null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const day = new Date().toLocaleDateString('sv');
-  h('a', { href: url, download: `cubbytab-${day}.json` }).click();
+  h('a', { href: url, download: `cubbydeck-${day}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
@@ -42,7 +42,35 @@ async function importFile(file) {
   if (done) toast(t('importDone'));
 }
 
-export async function openBoardSettings() {
+// Suggestions for the page background, dark ones first
+const PAGE_COLORS = [
+  ['pageFir', '#2f4a46'], ['pagePetrol', '#1f6f78'], ['pageNight', '#24405e'],
+  ['pagePlum', '#4b3a63'], ['pageBerry', '#5f3b50'], ['pageSlate', '#3b444d'],
+  ['pageSage', '#cfe3df'], ['pageSky', '#cfdfee'], ['pageLilac', '#ddd5ea'],
+  ['pageRose', '#f0d6d6'], ['pageSand', '#ece0cc'], ['pageMist', '#e3e6e8'],
+];
+
+/** Suggested colors and a picker for any other. gradient: checkbox, the suggestions show its effect. */
+function pageColorPicker(selected, gradient) {
+  const input = h('input', { type: 'color', value: selected, 'aria-label': t('colorOwn') });
+  const presets = PAGE_COLORS.map(([name, value]) => {
+    const radio = h('input', { type: 'radio', name: 'page-color', value, 'aria-label': t(name), 'data-tip': t(name) });
+    radio.style.setProperty('--page-color', value);
+    radio.addEventListener('change', () => { input.value = value; });
+    return radio;
+  });
+  const mark = () => presets.forEach((radio) => { radio.checked = radio.value === input.value; });
+  input.addEventListener('input', mark);
+  mark();
+  const list = h('div', { class: 'page-colors' }, presets);
+  const showGradient = () => list.classList.toggle('with-mesh', gradient.checked);
+  gradient.addEventListener('change', showGradient);
+  showGradient();
+  return { input, el: h('fieldset', {}, h('legend', {}, t('bgColor')), list, h('label', { class: 'own-color' }, input, t('colorOwn'))) };
+}
+
+/** tab: 'general' (default), 'widgets', 'page' or 'backup'. The board shows changes at once, saving keeps them. */
+export async function openBoardSettings(tab) {
   const { settings } = store.getState();
   const hasImage = Boolean(await store.getBackgroundImage());
 
@@ -63,10 +91,10 @@ export async function openBoardSettings() {
   const outline = checkbox(t('outline'), settings.outline);
   const shadow = checkbox(t('shadow'), settings.shadow);
   const background = select([['default', t('bgDefault')], ['color', t('bgColor')], ['image', t('bgImage')]], settings.background);
-  const color = h('input', { type: 'color', value: settings.backgroundColor });
   const image = h('input', { type: 'file', accept: 'image/*' });
   const gradient = checkbox(t('gradient'), settings.gradient);
-  const colorField = h('div', { class: 'stack' }, field(t('bgColor'), color), gradient.el);
+  const color = pageColorPicker(settings.backgroundColor, gradient.input);
+  const colorField = h('div', { class: 'stack' }, color.el, gradient.el);
   const imageField = field(t('bgChoose'), image);
   const showFields = () => {
     widthField.hidden = columns.value !== 'auto';
@@ -86,50 +114,75 @@ export async function openBoardSettings() {
     if (backupFile) upload.closest('dialog').close();
   });
 
-  await formDialog({
+  const tabs = tabbed([
+    ['general', t('tabGeneral'), [field(t('theme'), theme), field(t('columns'), columns), widthField]],
+    ['widgets', t('tabWidgets'), [
+      field(t('look'), look), field(t('surface'), surface), opacityField, h('div', { class: 'checks' }, outline.el, shadow.el)]],
+    ['page', t('tabPage'), [field(t('background'), background), colorField, imageField]],
+    ['backup', t('backup'), [
+      h('p', {}, t('exportText')),
+      h('button', { type: 'button', class: 'button', onclick: () => guard(exportFile) }, t('exportFile')),
+      h('p', {}, t('importHint')),
+      h('button', { type: 'button', class: 'button', onclick: () => upload.click() }, t('importFile')),
+      upload]],
+  ], tab);
+
+  const validWidth = () => width.valueAsNumber >= min && width.valueAsNumber <= max;
+  let newImage = null; // data URL
+  const values = () => ({
+    columns: columns.value === 'auto' ? 'auto' : Number(columns.value),
+    columnWidth: validWidth() ? width.valueAsNumber : settings.columnWidth,
+    theme: theme.value,
+    look: look.value,
+    surface: surface.value,
+    opacity: opacity.valueAsNumber,
+    outline: outline.input.checked,
+    shadow: shadow.input.checked,
+    background: background.value,
+    backgroundColor: color.input.value,
+    gradient: gradient.input.checked,
+  });
+  let open = true;
+  const tryOut = () => { if (open) store.tryOut({ ...values(), image: newImage }); };
+  let reading = null;
+  image.addEventListener('change', () => {
+    const file = image.files[0];
+    newImage = null;
+    reading = file ? readImage(file).then((data) => { if (image.files[0] === file) newImage = data; }) : null;
+    reading?.then(tryOut, () => {}); // saving reports a file that can't be read
+  });
+  tabs.el.addEventListener('input', tryOut);
+  tabs.el.addEventListener('change', tryOut);
+
+  const closed = formDialog({
     title: t('boardSettings'),
-    content: [
-      field(t('columns'), columns),
-      widthField,
-      field(t('theme'), theme),
-      field(t('look'), look),
-      field(t('surface'), surface),
-      opacityField,
-      h('div', { class: 'checks' }, outline.el, shadow.el),
-      field(t('background'), background),
-      colorField,
-      imageField,
-      h('fieldset', { class: 'backup' }, h('legend', {}, t('backup')),
-        h('button', { type: 'button', class: 'button', onclick: exportFile }, t('exportFile')),
-        h('button', { type: 'button', class: 'button', onclick: () => upload.click() }, t('importFile')),
-        upload),
-    ],
+    className: 'board-settings',
+    content: tabs.el,
     submit: t('save'),
     onSubmit: async () => {
-      const columnWidth = width.valueAsNumber;
-      if (columns.value === 'auto' && !(columnWidth >= min && columnWidth <= max)) {
+      if (columns.value === 'auto' && !validWidth()) {
+        tabs.show('general');
         throw new FormError(t('columnWidthInvalid', min, max));
       }
       if (background.value === 'image') {
-        if (image.files[0]) await store.setBackgroundImage(await readImage(image.files[0]));
-        else if (!hasImage) throw new FormError(t('bgMissing'));
+        try {
+          await reading;
+          if (!newImage && !hasImage) throw new FormError(t('bgMissing'));
+        } catch (error) {
+          tabs.show('page');
+          throw error;
+        }
+        if (newImage) await store.setBackgroundImage(newImage);
       }
-      await store.update((s) => {
-        Object.assign(s.settings, {
-          columns: columns.value === 'auto' ? 'auto' : Number(columns.value),
-          columnWidth,
-          theme: theme.value,
-          look: look.value,
-          surface: surface.value,
-          opacity: opacity.valueAsNumber,
-          outline: outline.input.checked,
-          shadow: shadow.input.checked,
-          background: background.value,
-          backgroundColor: color.value,
-          gradient: gradient.input.checked,
-        });
-      });
+      await store.update((s) => { Object.assign(s.settings, values()); });
     },
   });
+  if (tab) tabs.focus();
+  try {
+    await closed;
+  } finally {
+    open = false;
+    store.tryOut(null);
+  }
   if (backupFile) await importFile(backupFile);
 }

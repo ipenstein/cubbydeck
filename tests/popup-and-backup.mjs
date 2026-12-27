@@ -1,4 +1,4 @@
-import { start, ok, step, server, colsOf, ICON } from './helpers.mjs';
+import { start, ok, step, server, colsOf, ICON, settingsTab } from './helpers.mjs';
 import { readFileSync, writeFileSync } from 'fs';
 const srv = await server();
 const { ctx, p, id, errors } = await start('b');
@@ -43,6 +43,7 @@ await step('export', async () => {
   await p.locator('.notes').fill('wichtig');
   await p.waitForTimeout(500);
   await gear();
+  await settingsTab(p, 'Sicherung');
   const [dl] = await Promise.all([p.waitForEvent('download'), d.getByRole('button', { name: 'Exportieren' }).click()]);
   await dl.saveAs('backup.json');
   file = JSON.parse(readFileSync('backup.json'));
@@ -56,6 +57,7 @@ await step('settings', async () => {
   await gear();
   await d.getByLabel('Spalten').selectOption('2');
   await d.getByLabel('Farbschema').selectOption('dark');
+  await settingsTab(p, 'Hintergrund');
   await d.getByLabel('Hintergrund der Seite').selectOption('image');
   await d.getByRole('button', { name: 'Speichern' }).click();
   ok(await d.getByText('Wähle eine Bilddatei aus').isVisible(), 'image required');
@@ -75,7 +77,7 @@ await step('import', async () => {
   f2.folderPaths['9999'] = f2.folderPaths[hid];
   delete f2.folderPaths[hid];
   f2.board.widgets.evil = { id: 'evil', type: 'nope' };
-  ok(f2.app === 'cubbytab', 'backup carries the app name');
+  ok(f2.app === 'cubbydeck', 'backup carries the app name');
   const accepted = (app) =>
     p.evaluate(
       async (text) => {
@@ -84,7 +86,7 @@ await step('import', async () => {
       },
       JSON.stringify({ ...f2, app }),
     );
-  ok((await accepted('cubbytab')) && !(await accepted('other')), 'only own backups are accepted');
+  ok((await accepted('cubbydeck')) && (await accepted('cubbytab')) && !(await accepted('other')), 'only own backups are accepted');
   f2.app = 'startboard'; // backups made before the extension was renamed
   writeFileSync('b2.json', JSON.stringify(f2));
   writeFileSync('bad.json', '{"a":1}');
@@ -94,7 +96,7 @@ await step('import', async () => {
   await gear();
   await d.locator('#import-file').setInputFiles('bad.json');
   await p.waitForTimeout(300);
-  ok(await p.getByText('keine CubbyTab-Sicherung').isVisible(), 'bad file refused');
+  ok(await p.getByText('keine CubbyDeck-Sicherung').isVisible(), 'bad file refused');
   await gear();
   await d.locator('#import-file').setInputFiles('b2.json');
   await d.getByRole('button', { name: 'Board ersetzen' }).click();

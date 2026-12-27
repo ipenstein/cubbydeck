@@ -1,4 +1,4 @@
-import { start, ok, step, overlaps, contents } from './helpers.mjs';
+import { start, ok, step, overlaps, contents, settingsTab } from './helpers.mjs';
 import { readFileSync } from 'fs';
 const { ctx, p, errors } = await start('h');
 const d = p.locator('dialog');
@@ -20,7 +20,7 @@ await step('add widget', async () => {
   await btn(p, 'Widget hinzufügen').click();
   await p.locator('#add-menu').getByText('Medikamente').click();
   await p.waitForTimeout(400);
-  ok(await w.getByText('Darf CubbyTab').isVisible() && (await btn(w, 'Medikament hinzufügen').count()) === 0, 'asks for consent first');
+  ok(await w.getByText('Darf CubbyDeck').isVisible() && (await btn(w, 'Medikament hinzufügen').count()) === 0, 'asks for consent first');
   await btn(w, 'Einverstanden').click();
   await p.waitForTimeout(250);
   ok(await w.getByText('Noch keine Medikamente').isVisible(), 'empty state');
@@ -207,6 +207,7 @@ await step('delete+undo', async () => {
 });
 await step('export', async () => {
   await p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
+  await settingsTab(p, 'Sicherung');
   const [dl] = await Promise.all([p.waitForEvent('download'), btn(d, 'Exportieren').click()]);
   await dl.saveAs('med.json');
   ok(readFileSync('med.json', 'utf8').includes('Nasenspray'), 'in backup');

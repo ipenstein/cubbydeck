@@ -8,7 +8,7 @@ const EXTENSION = path.resolve(import.meta.dirname, '..');
 export const ICON = path.join(EXTENSION, 'icons/128.png');
 
 // Browser profile and files written by a test go to a temporary folder.
-const workDir = mkdtempSync(path.join(tmpdir(), 'cubbytab-test-'));
+const workDir = mkdtempSync(path.join(tmpdir(), 'cubbydeck-test-'));
 process.chdir(workDir);
 process.on('exit', () => {
   process.chdir(tmpdir());
@@ -123,6 +123,9 @@ export const contents = (page) => page.evaluate(async () => {
   const all = Object.entries(await chrome.storage.local.get(null)).filter(([k]) => k.startsWith('data:'));
   return Object.fromEntries(await Promise.all(all.map(async ([k, record]) => [k.slice(5), await open(k.slice(5), record)])));
 });
+
+/** Switches the tab in the settings of the board. */
+export const settingsTab = (page, name) => page.locator('dialog').getByRole('tab', { name, exact: true }).click();
 
 export function ok(condition, message, details = '') {
   console.log((condition ? 'ok   ' : 'FAIL ') + message, condition ? '' : details);

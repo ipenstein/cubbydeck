@@ -66,6 +66,36 @@ await step('auto height', async () => {
   ok((await H(L)) === h, 'original height');
   ok((await overlaps(p)) === 0, 'no overlaps');
 });
+await step('without a header', async () => {
+  const setHeader = async (on) => {
+    await W(L).hover();
+    await W(L).getByRole('button', { name: 'Widget einstellen' }).click();
+    await p.locator('dialog').getByLabel('Kopfzeile anzeigen').setChecked(on);
+    await p.locator('dialog').getByRole('button', { name: 'Speichern' }).click();
+    await p.waitForTimeout(300);
+  };
+  const title = () => W(L).locator('h2').isVisible();
+  await setHeader(false);
+  const h = await H(L);
+  ok(!(await title()), 'no title while open');
+  let hs = check(await run(L, 'Games'), 'bare collapse');
+  ok(hs.every((v, i) => !i || v <= hs[i - 1] + 1), 'bare: only shrinks', J(hs));
+  ok((await H(L)) === 46 && (await title()), 'shows the header while collapsed', await H(L));
+  await p.reload();
+  await p.waitForTimeout(500);
+  ok((await H(L)) === 46 && (await title()), 'also after a reload');
+  hs = check(await run(L, 'Games'), 'bare expand');
+  ok(hs.every((v, i) => !i || v >= hs[i - 1] - 1), 'bare: only grows', J(hs));
+  ok((await H(L)) === h && !(await title()), 'header is gone again', [h, await H(L)]);
+  const twice = (await run(L, 'Games', [0, 80], 600)).map((x) => x[1]);
+  ok(twice.every((v, i) => !i || Math.abs(v - twice[i - 1]) < h * 0.6) && (await H(L)) === h && !(await title()), 'bare: clicked twice', J(twice));
+  await setHeader(true);
+  await run(L, 'Games');
+  await setHeader(false);
+  ok((await H(L)) === h, 'opens when the header is turned off', await H(L));
+  await setHeader(true);
+  ok((await overlaps(p)) === 0, 'no overlaps');
+});
 await step('interrupted', async () => {
   const h = await H(L);
   const hs = (await run(L, 'Games', [0, 80], 600)).map((x) => x[1]);

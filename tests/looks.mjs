@@ -1,4 +1,4 @@
-import { start, ok, step } from './helpers.mjs';
+import { start, ok, step, settingsTab } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('looks');
 const dialog = p.locator('dialog');
@@ -11,6 +11,7 @@ const away = async () => {
 const style = (locator, name) => locator.evaluate((el, n) => getComputedStyle(el)[n], name);
 const choose = async (label) => {
   await p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
+  await settingsTab(p, 'Widgets');
   await dialog.getByRole('combobox', { name: /^Darstellung der Widgets/ }).selectOption({ label });
   await dialog.getByRole('button', { name: 'Speichern' }).click();
   await p.waitForTimeout(300);

@@ -1,4 +1,4 @@
-import { start, ok, step } from './helpers.mjs';
+import { start, ok, step, settingsTab } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('acrylic');
 const dialog = p.locator('dialog');
@@ -43,7 +43,7 @@ async function contrasts() {
 }
 
 await step('settings', async () => {
-  const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
+  const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click().then(() => settingsTab(p, 'Widgets'));
   ok((await p.locator('body').getAttribute('data-surface')) === 'solid', 'solid by default');
   await open();
   const opacity = dialog.getByLabel('Deckkraft');
