@@ -23,7 +23,7 @@ async function exportFile() {
   const blob = new Blob([JSON.stringify(await store.exportBoard(), null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const day = new Date().toLocaleDateString('sv');
-  h('a', { href: url, download: `cubbytab-${day}.json` }).click();
+  h('a', { href: url, download: `cubbydeck-${day}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 

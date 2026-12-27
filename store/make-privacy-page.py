@@ -31,7 +31,7 @@ print(f'''<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CubbyTab: Privacy policy / Datenschutzerklärung</title>
+<title>CubbyDeck: Privacy policy / Datenschutzerklärung</title>
 <style>
 :root {{ color-scheme: light dark; font: 17px/1.6 system-ui, sans-serif; }}
 body {{ max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; text-wrap: pretty; overflow-wrap: anywhere; }}

@@ -8,67 +8,49 @@ Zum Übertragen ins [Entwickler-Dashboard](https://chrome.google.com/webstore/de
 
 ## Beschreibung (Deutsch)
 
-CubbyTab ersetzt die Seite „Neuer Tab“ durch deine persönliche Startseite: ein Board aus Widgets, das du dir selbst zusammenstellst.
+Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet ruhige, kontraststarke Oberflächen mit durchdachten Werkzeugen für deinen Alltag und deine Entwicklung – frei konfigurierbar per Drag-and-Drop und mit Fokus auf maximale Lesbarkeit.
 
-Lesezeichen
-• Zeigt Ordner aus deinen Chrome-Lesezeichen als Liste, Kacheln oder Icons
-• Neue Lesezeichen über das Symbol neben der Adressleiste oder direkt im Widget
+✨ Highlights & Widgets im Überblick:
 
-Weitere Widgets
-• Uhr mit Wetter, Notizen mit Markdown, Suche mit deiner Standardsuchmaschine
-• Feeds: Überschriften aus RSS und Atom, streng nach Zeit
-• Tab-Parkplatz: offene Tabs samt Tabgruppen ablegen und später wieder öffnen
-• Pomodoro-Timer mit Regen, Meeresrauschen oder weißem Rauschen
-• Medikamente: Einnahmen abhaken und den Vorrat im Blick behalten
-• Werkzeuge für JSON, Base64, URL, Regex, px/rem, Farben, Kontrast und Unix-Zeit
+• Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl und drei wählbaren Oberflächen.
+• Medikamente & Einnahmeplan: Behalte deine täglichen Einnahmen nach Tageszeit sortiert im Blick, hake einzelne Dosen oder ganze Zeitblöcke ab und verwalte deinen Bestand.
+• Integrierte Developer-Tools: Greife direkt im neuen Tab auf praktische Helfer zu – darunter JSON-Formatierer, Base64-Encoder/Decoder, URL-Parser, Regex-Tester, px/rem-Umrechner, Farbwähler, Unix-Zeit-Konverter und einen WCAG-Kontrast-Checker (AA/AAA).
+• Tab-Parkplatz: Räume deine Tableiste auf, indem du offene Tabs samt Tab-Gruppen zwischenparkst und bei Bedarf wiederherstellst.
+• Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
+• Lesezeichen & App-Launcher: Organisiere deine wichtigsten Links übersichtlich als Liste, Kacheln oder kompaktes App-Raster.
+• Pomodoro, Feeds & Wetter: Bleib fokussiert mit dem integrierten Pomodoro-Timer (inkl. Hintergrundgeräuschen), lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Wetter (Open-Meteo) und Suche im Blick.
 
-Dein Board
-• Widgets frei verschieben, breiter ziehen und in der Höhe begrenzen
-• Helles und dunkles Farbschema, drei Oberflächen, eigenes Hintergrundbild oder Farbverlauf
-• Eigene Anordnung für jede Spaltenzahl
+🔒 Fokus auf Geschwindigkeit & Privatsphäre:
 
-Privat
-• Kein Konto, keine Werbung, keine Statistik, kein eigener Server
-• Widget-Inhalte liegen verschlüsselt in deinem Browserprofil
-• Zugriff auf Tabs und auf die Webseiten deiner Feeds nur, wenn du ihn erlaubst
-• Export und Import als Datei
+CubbyDeck arbeitet ohne Account, Werbung, Tracking oder eigenen Server. Deine Widget-Inhalte werden verschlüsselt lokal in deinem Browser-Profil gespeichert und lassen sich jederzeit als Datei exportieren.
 
-Die Wetterdaten stammen von Open-Meteo. Das Medikamenten-Widget ist eine Merkhilfe. Es erinnert nicht aktiv, prüft weder Dosierung noch Wechselwirkungen und ersetzt keine ärztliche Beratung.
+Hinweis: Das Medikamenten-Widget dient ausschließlich als persönliche Gedächtnisstütze. Es sendet keine aktiven Erinnerungen, prüft keine Dosierungen oder Wechselwirkungen und ersetzt keine ärztliche Beratung.
 
 ## Beschreibung (Englisch)
 
-CubbyTab replaces the new tab page with your own start page: a board of widgets that you arrange yourself.
+Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-contrast surfaces with practical everyday and developer utilities—built for effortless readability and fully customizable via drag-and-drop.
 
-Bookmarks
-• Shows folders of your Chrome bookmarks as a list, tiles or icons
-• Add bookmarks with the icon next to the address bar or right in the widget
+✨ Key Features & Widgets:
 
-More widgets
-• Clock with weather, notes with Markdown, search with your default search engine
-• Feeds: headlines from RSS and Atom, strictly by time
-• Tab parking: put open tabs aside with their tab groups and reopen them later
-• Pomodoro timer with rain, sea or white noise
-• Medication: tick off what you took and keep an eye on your stock
-• Tools for JSON, Base64, URLs, regular expressions, px/rem, colors, contrast and Unix time
+• Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count and three surface styles to choose from.
+• Medication Tracker: Keep track of your daily schedule organized by time of day, check off individual doses or entire time slots at once, and monitor your stock.
+• Built-in Developer Tools: Access essential utilities right from your new tab—including JSON formatter, Base64 encoder/decoder, URL parser, Regex tester, px/rem converter, color picker, Unix time converter, and a WCAG contrast checker (AA/AAA).
+• Tab Parking: Declutter your browser by parking open tabs along with their tab groups and restoring them whenever you need them.
+• Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
+• Bookmarks & App Launcher: Keep your favorite sites organized as a list, tiles, or a compact icon grid.
+• Pomodoro, Feeds & Weather: Stay focused with a built-in Pomodoro timer (with ambient sounds), follow RSS/Atom feeds chronologically, and keep the time, current weather (Open-Meteo), and search at hand.
 
-Your board
-• Move widgets freely, make them wider and limit their height
-• Light and dark theme, three surfaces, your own background image or a color gradient
-• A separate arrangement for each number of columns
+🔒 Fast & Privacy-First:
 
-Private
-• No account, no ads, no analytics, no server of our own
-• Contents of widgets are encrypted in your browser profile
-• Access to tabs and to the websites of your feeds only if you allow it
-• Export and import as a file
+CubbyDeck runs without accounts, ads, analytics, or a server of our own. Your widget contents are stored encrypted inside your browser profile and can be exported or imported as a file anytime.
 
-Weather data by Open-Meteo. The medication widget is a memory aid. It doesn't remind you actively, doesn't check doses or interactions and doesn't replace medical advice.
+Disclaimer: The medication widget is strictly a personal memory aid. It does not send active reminders, check dosages or interactions, and does not replace professional medical advice.
 
 ## Datenschutz-Tab (auf Englisch eintragen)
 
 ### Single purpose
 
-CubbyTab replaces the new tab page with a personal start page on which users arrange widgets with their bookmarks, notes and everyday information.
+CubbyDeck replaces the new tab page with a personal start page on which users arrange widgets with their bookmarks, notes and everyday information.
 
 ### Permission justifications
 

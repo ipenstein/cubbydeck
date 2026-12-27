@@ -1,12 +1,12 @@
 {
   "appName": {
-    "message": "CubbyTab"
+    "message": "CubbyDeck – Modulares New-Tab-Dashboard"
   },
   "appDescription": {
-    "message": "Konfigurierbare Startseite mit Widgets und deinen Lesezeichen."
+    "message": "Deine modulare New-Tab-Kommandozentrale: Konfigurierbare Widgets, Tab-Parkplatz, Markdown-Notizen, Medikamentenplan und Dev-Tools."
   },
   "actionTitle": {
-    "message": "Seite zu CubbyTab hinzufügen"
+    "message": "Seite zu CubbyDeck hinzufügen"
   },
   "newTab": {
     "message": "Neuer Tab"
@@ -125,7 +125,7 @@
     "message": "Das aktuelle Board und alle Notizen darauf werden ersetzt. Deine Lesezeichen bleiben unverändert."
   },
   "importInvalid": {
-    "message": "Das ist keine CubbyTab-Sicherung."
+    "message": "Das ist keine CubbyDeck-Sicherung."
   },
   "importDone": {
     "message": "Sicherung importiert"
@@ -749,7 +749,7 @@
     "message": "Willkommen"
   },
   "welcomeIntro": {
-    "message": "So richtest du CubbyTab ein. Hake ab, was erledigt ist."
+    "message": "So richtest du CubbyDeck ein. Hake ab, was erledigt ist."
   },
   "welcomeDone": {
     "message": "Alles erledigt. Du kannst dieses Widget jetzt entfernen und jederzeit wieder hinzufügen."
@@ -764,7 +764,7 @@
     "message": "Lesezeichen hinzufügen"
   },
   "welcome_bookmarks_text": {
-    "message": "Klicke auf einer Webseite auf das CubbyTab-Symbol neben der Adressleiste oder auf das Plus in einem Lesezeichen-Widget. Auch Lesezeichen, die du in Chrome im passenden Ordner ablegst, erscheinen hier von selbst."
+    "message": "Klicke auf einer Webseite auf das CubbyDeck-Symbol neben der Adressleiste oder auf das Plus in einem Lesezeichen-Widget. Auch Lesezeichen, die du in Chrome im passenden Ordner ablegst, erscheinen hier von selbst."
   },
   "welcome_arrange": {
     "message": "Board anpassen"
@@ -909,7 +909,7 @@
     "message": "Alle geparkten Tabs in diesem Widget werden gelöscht."
   },
   "parkingPermission": {
-    "message": "Um Tabs zu parken, braucht CubbyTab Zugriff auf Titel und Adressen deiner offenen Tabs. Chrome nennt das „Browserverlauf lesen“. Gespeichert wird nur, was du parkst, und nur auf diesem Rechner."
+    "message": "Um Tabs zu parken, braucht CubbyDeck Zugriff auf Titel und Adressen deiner offenen Tabs. Chrome nennt das „Browserverlauf lesen“. Gespeichert wird nur, was du parkst, und nur auf diesem Rechner."
   },
   "parkingAllow": {
     "message": "Zugriff erlauben"
@@ -1303,7 +1303,7 @@
     "message": "Adresse der Webseite oder des Feeds"
   },
   "feedAddHint": {
-    "message": "Es genügt die Webseite, der Feed wird dort gesucht. Chrome fragt, ob CubbyTab diese Seite lesen darf."
+    "message": "Es genügt die Webseite, der Feed wird dort gesucht. Chrome fragt, ob CubbyDeck diese Seite lesen darf."
   },
   "feedNoAccess": {
     "message": "Ohne Zugriff auf die Seite lässt sich der Feed nicht laden."
@@ -1371,7 +1371,7 @@
     "message": "Dieser Inhalt lässt sich nicht entschlüsseln, der Schlüssel dafür fehlt. Er bleibt unverändert gespeichert. Importiere eine Sicherung oder entferne das Widget."
   },
   "medConsentTitle": {
-    "message": "Darf CubbyTab deine Medikamentendaten speichern?"
+    "message": "Darf CubbyDeck deine Medikamentendaten speichern?"
   },
   "medConsentWhat": {
     "message": "Gespeichert werden Medikamente, Einnahmezeiten, Vorrat und abgehakte Einnahmen der letzten 90 Tage. Das sind Gesundheitsdaten."

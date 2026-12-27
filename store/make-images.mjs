@@ -57,9 +57,9 @@ if (what === 'art') {
   await page.screenshot({ path: path.join(import.meta.dirname, '../icons/128.png'), omitBackground: true });
   await page.setViewportSize({ width: 440, height: 280 });
   const tile = (x, y, w, h, fill = 'rgb(255 255 255 / 14%)') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}"/>`;
-  await page.setContent(`<style>body{margin:0;width:440px;height:280px;overflow:hidden;background:radial-gradient(circle at 100% 0%,#1b6f75,transparent 60%),radial-gradient(circle at 90% 110%,#2b4f7d,transparent 60%),#0b3d43}svg{position:absolute;inset:0}div{position:absolute;left:34px;top:88px;display:flex;align-items:center;gap:18px;color:#fff;font-size:46px;font-weight:600;letter-spacing:-.5px}div svg{position:static}</style>
+  await page.setContent(`<style>body{margin:0;width:440px;height:280px;overflow:hidden;background:radial-gradient(circle at 100% 0%,#1b6f75,transparent 60%),radial-gradient(circle at 90% 110%,#2b4f7d,transparent 60%),#0b3d43}svg{position:absolute;inset:0}div{position:absolute;left:34px;top:88px;display:flex;align-items:center;gap:18px;color:#fff;font-size:42px;font-weight:600;letter-spacing:-.5px}div svg{position:static}</style>
     <svg width="440" height="280">${tile(346, -30, 90, 84)}${tile(346, 68, 90, 150, '#ffc46b')}${tile(346, 232, 90, 90)}${tile(34, 232, 150, 90)}${tile(198, 232, 134, 90)}${tile(34, -50, 108, 90)}${tile(156, -50, 176, 90)}</svg>
-    <div><svg width="64" height="64" viewBox="1 1 30 30">${LOGO}</svg>CubbyTab</div>`);
+    <div><svg width="64" height="64" viewBox="1 1 30 30">${LOGO}</svg>CubbyDeck</div>`);
   await useFont(page);
   await page.waitForTimeout(200);
   await page.screenshot({ path: path.join(OUT, 'promo-440x280.png') });
@@ -116,7 +116,7 @@ if (what === 'art') {
         items.push({ id, col, span: 1 });
         if (content) data[id] = content;
       }));
-      await store.importBoard({ app: 'cubbytab', version: 1, board: { settings: s, widgets, layouts: { [cols.length]: items }, base: cols.length }, data, folderPaths: more.folderPaths });
+      await store.importBoard({ app: 'cubbydeck', version: 1, board: { settings: s, widgets, layouts: { [cols.length]: items }, base: cols.length }, data, folderPaths: more.folderPaths });
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
       else await chrome.storage.local.remove('pomodoro');
@@ -190,7 +190,7 @@ if (what === 'art') {
     const tools = p.locator('.type-tools');
     const pick = (i, name) => tools.nth(i).getByRole('tab', { name, exact: true }).click();
     await pick(0, 'JSON');
-    await tools.nth(0).locator('textarea').fill('{"name":"CubbyTab","widgets":10}');
+    await tools.nth(0).locator('textarea').fill('{"name":"CubbyDeck","widgets":10}');
     await tools.nth(0).getByRole('button', { name: L('Formatieren', 'Format') }).click();
     await pick(1, L('Kontrast', 'Contrast'));
     await pick(2, 'px/rem');

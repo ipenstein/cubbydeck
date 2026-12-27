@@ -8,7 +8,7 @@ const EXTENSION = path.resolve(import.meta.dirname, '..');
 export const ICON = path.join(EXTENSION, 'icons/128.png');
 
 // Browser profile and files written by a test go to a temporary folder.
-const workDir = mkdtempSync(path.join(tmpdir(), 'cubbytab-test-'));
+const workDir = mkdtempSync(path.join(tmpdir(), 'cubbydeck-test-'));
 process.chdir(workDir);
 process.on('exit', () => {
   process.chdir(tmpdir());

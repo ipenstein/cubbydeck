@@ -280,7 +280,7 @@ function startDrag(event, el) {
   const item = items.find((o) => o.id === id);
   dragged = { item, el, count, items, colOffset: Math.floor(offset / columnStep(count)) };
   event.dataTransfer.effectAllowed = 'move';
-  event.dataTransfer.setData('application/x-cubbytab', id);
+  event.dataTransfer.setData('application/x-cubbydeck', id);
   event.dataTransfer.setDragImage(el, offset, 16);
   setTimeout(() => el.classList.add('dragging'));
 }

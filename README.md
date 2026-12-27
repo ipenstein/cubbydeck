@@ -1,4 +1,4 @@
-# CubbyTab
+# CubbyDeck
 
 Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, RSS-Feeds, Medikamenten, Pomodoro-Timer, Tab-Parkplatz und kleinen Entwickler-Werkzeugen.
 
@@ -61,5 +61,5 @@ Wetterdienst und Suchmaschine werden dabei nachgestellt. `node weather.mjs real`
 Texte, Begründungen der Berechtigungen, Datenschutzerklärung und Bilder liegen in `store/`. Das Paket enthält weder `store/` noch `tests/`:
 
 ```sh
-git archive --format=zip -o cubbytab.zip HEAD -- . ':!store' ':!tests' ':!.gitignore'
+git archive --format=zip -o cubbydeck.zip HEAD -- . ':!store' ':!tests' ':!.gitignore'
 ```

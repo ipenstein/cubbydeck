@@ -20,7 +20,7 @@ await step('add widget', async () => {
   await btn(p, 'Widget hinzufügen').click();
   await p.locator('#add-menu').getByText('Medikamente').click();
   await p.waitForTimeout(400);
-  ok(await w.getByText('Darf CubbyTab').isVisible() && (await btn(w, 'Medikament hinzufügen').count()) === 0, 'asks for consent first');
+  ok(await w.getByText('Darf CubbyDeck').isVisible() && (await btn(w, 'Medikament hinzufügen').count()) === 0, 'asks for consent first');
   await btn(w, 'Einverstanden').click();
   await p.waitForTimeout(250);
   ok(await w.getByText('Noch keine Medikamente').isVisible(), 'empty state');

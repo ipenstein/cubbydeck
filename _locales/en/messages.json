@@ -1,12 +1,12 @@
 {
   "appName": {
-    "message": "CubbyTab"
+    "message": "CubbyDeck – Modular New Tab & Dashboard"
   },
   "appDescription": {
-    "message": "A configurable start page with widgets and your bookmarks."
+    "message": "Your modular New Tab command center: Customizable widgets, tab parking, Markdown notes, medication tracker, and dev tools."
   },
   "actionTitle": {
-    "message": "Add page to CubbyTab"
+    "message": "Add page to CubbyDeck"
   },
   "newTab": {
     "message": "New Tab"
@@ -125,7 +125,7 @@
     "message": "This replaces the current board and all notes on it. Your bookmarks stay as they are."
   },
   "importInvalid": {
-    "message": "This isn't a CubbyTab backup."
+    "message": "This isn't a CubbyDeck backup."
   },
   "importDone": {
     "message": "Backup imported"
@@ -749,7 +749,7 @@
     "message": "Welcome"
   },
   "welcomeIntro": {
-    "message": "How to set up CubbyTab. Check off what is done."
+    "message": "How to set up CubbyDeck. Check off what is done."
   },
   "welcomeDone": {
     "message": "All done. You can remove this widget now and add it again at any time."
@@ -764,7 +764,7 @@
     "message": "Add bookmarks"
   },
   "welcome_bookmarks_text": {
-    "message": "Click the CubbyTab icon next to the address bar on any web page, or the plus in a bookmarks widget. Bookmarks you save to the matching folder in Chrome show up here as well."
+    "message": "Click the CubbyDeck icon next to the address bar on any web page, or the plus in a bookmarks widget. Bookmarks you save to the matching folder in Chrome show up here as well."
   },
   "welcome_arrange": {
     "message": "Arrange your board"
@@ -909,7 +909,7 @@
     "message": "This deletes all parked tabs in this widget."
   },
   "parkingPermission": {
-    "message": "To park tabs, CubbyTab needs the titles and addresses of your open tabs. Chrome calls this “Read your browsing history”. Only what you park is stored, and only on this computer."
+    "message": "To park tabs, CubbyDeck needs the titles and addresses of your open tabs. Chrome calls this “Read your browsing history”. Only what you park is stored, and only on this computer."
   },
   "parkingAllow": {
     "message": "Allow access"
@@ -1303,7 +1303,7 @@
     "message": "Address of the website or feed"
   },
   "feedAddHint": {
-    "message": "The website is enough, its feed will be looked up. Chrome asks whether CubbyTab may read this site."
+    "message": "The website is enough, its feed will be looked up. Chrome asks whether CubbyDeck may read this site."
   },
   "feedNoAccess": {
     "message": "The feed can't be loaded without access to the site."
@@ -1371,7 +1371,7 @@
     "message": "This content can't be decrypted because its key is missing. It stays stored as it is. Import a backup or remove the widget."
   },
   "medConsentTitle": {
-    "message": "May CubbyTab store your medication data?"
+    "message": "May CubbyDeck store your medication data?"
   },
   "medConsentWhat": {
     "message": "It stores medications, intake times, stock and the intakes you ticked off in the last 90 days. This is health data."
