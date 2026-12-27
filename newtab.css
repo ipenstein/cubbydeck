@@ -314,6 +314,18 @@ legend { margin-bottom: 6px; padding: 0; }
 .weekday-names > * { height: 20px; }
 .weekday-names .today { color: var(--text); font-weight: 700; }
 
+/* Snippets */
+.snippets { display: grid; margin: 0; padding: 0; list-style: none; }
+.snippets li { position: relative; min-width: 0; }
+.snippets .entry { min-height: 36px; }
+.snippets .icon-copy { flex: none; width: 16px; height: 16px; color: var(--muted); }
+.snippets .entry:is(:hover, :focus-visible) .icon-copy { color: var(--accent); }
+.snippet { display: grid; min-width: 0; }
+.preview { overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.snippet-search { margin-bottom: 8px; }
+.snippet-search input { height: 36px; }
+.snippet-text { display: block; width: 100%; max-height: 50vh; padding: 8px 10px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--panel); resize: vertical; }
+
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; align-items: end; }
 .weekdays { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .doses { display: grid; gap: 6px; }

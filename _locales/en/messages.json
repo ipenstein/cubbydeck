@@ -1642,5 +1642,49 @@
   },
   "nextWeek": {
     "message": "Next week"
+  },
+  "widgetSnippets": {
+    "message": "Snippets"
+  },
+  "snippetsRemove": {
+    "message": "All snippets in this widget will be deleted."
+  },
+  "snippetsEmpty": {
+    "message": "No snippets yet. Add texts you often need, for example replies, addresses or code."
+  },
+  "snippetAdd": {
+    "message": "Add snippet"
+  },
+  "snippetEdit": {
+    "message": "Edit snippet"
+  },
+  "snippetText": {
+    "message": "Text"
+  },
+  "snippetTextMissing": {
+    "message": "Enter a text."
+  },
+  "snippetTitleMissing": {
+    "message": "Enter a title so you can find the hidden text again."
+  },
+  "snippetHide": {
+    "message": "Hide the text on the board"
+  },
+  "snippetHint": {
+    "message": "Keep passwords in a password manager: exported backups contain all texts in readable form."
+  },
+  "snippetSearch": {
+    "message": "Search snippets"
+  },
+  "snippetNothing": {
+    "message": "Nothing found"
+  },
+  "snippetCopied": {
+    "message": "“$P1$” copied",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

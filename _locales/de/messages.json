@@ -1642,5 +1642,49 @@
   },
   "nextWeek": {
     "message": "Nächste Woche"
+  },
+  "widgetSnippets": {
+    "message": "Textbausteine"
+  },
+  "snippetsRemove": {
+    "message": "Alle Textbausteine in diesem Widget werden gelöscht."
+  },
+  "snippetsEmpty": {
+    "message": "Noch keine Textbausteine. Lege Texte an, die du oft brauchst, zum Beispiel Antworten, Adressen oder Code."
+  },
+  "snippetAdd": {
+    "message": "Textbaustein hinzufügen"
+  },
+  "snippetEdit": {
+    "message": "Textbaustein bearbeiten"
+  },
+  "snippetText": {
+    "message": "Text"
+  },
+  "snippetTextMissing": {
+    "message": "Gib einen Text ein."
+  },
+  "snippetTitleMissing": {
+    "message": "Gib einen Titel ein, damit du den verborgenen Text wiederfindest."
+  },
+  "snippetHide": {
+    "message": "Text auf dem Board verbergen"
+  },
+  "snippetHint": {
+    "message": "Passwörter gehören in einen Passwortmanager: Exportierte Sicherungen enthalten alle Texte lesbar."
+  },
+  "snippetSearch": {
+    "message": "Textbausteine durchsuchen"
+  },
+  "snippetNothing": {
+    "message": "Nichts gefunden"
+  },
+  "snippetCopied": {
+    "message": "„$P1$“ kopiert",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -19,6 +19,7 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 • Kleine Entwicklerwerkzeuge: Formatiere JSON, teste einen regulären Ausdruck oder prüfe den Kontrast zweier Farben, ohne dafür eine andere Seite zu öffnen.
 • Tab-Parkplatz: Räume deine Tableiste auf, indem du offene Tabs samt Tab-Gruppen zwischenparkst und bei Bedarf wiederherstellst.
 • Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
+• Textbausteine: Bewahre häufig gebrauchte Texte auf und kopiere sie mit einem Klick.
 • Lesezeichen & App-Launcher: Organisiere deine wichtigsten Links übersichtlich als Liste, Kacheln oder kompaktes App-Raster.
 • Pomodoro, Feeds & Wetter: Bleib fokussiert mit dem integrierten Pomodoro-Timer (inkl. Hintergrundgeräuschen), lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Wetter (Open-Meteo) und Suche im Blick.
 
@@ -41,6 +42,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 • Small Developer Tools: Format JSON, test a regular expression, or check the contrast of two colors without opening another site.
 • Tab Parking: Declutter your browser by parking open tabs along with their tab groups and restoring them whenever you need them.
 • Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
+• Snippets: Keep texts you often need and copy them with one click.
 • Bookmarks & App Launcher: Keep your favorite sites organized as a list, tiles, or a compact icon grid.
 • Pomodoro, Feeds & Weather: Stay focused with a built-in Pomodoro timer (with ambient sounds), follow RSS/Atom feeds chronologically, and keep the time, current weather (Open-Meteo), and search at hand.
 
