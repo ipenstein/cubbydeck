@@ -4,6 +4,8 @@ Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeic
 
 ## Installieren
 
+Am einfachsten aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/gmhnpidceiibffbepdgjojcjbppgnmhm). Den Stand aus diesem Ordner lädst du so:
+
 1. `chrome://extensions` öffnen und den **Entwicklermodus** einschalten.
 2. **Entpackte Erweiterung laden** wählen und diesen Ordner angeben. Unter WSL: `\\wsl.localhost\Ubuntu\<Pfad>`
 3. Damit das Board auch beim Browserstart erscheint: Einstellungen → Beim Start → „Neuer Tab“-Seite öffnen.
