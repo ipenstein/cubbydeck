@@ -48,7 +48,7 @@ await step('everywhere around the widgets', async () => {
   ok((await colsOf(p))[1][0] === 'Uhr', 'a click above puts the widget on top', JSON.stringify(await colsOf(p)));
   await p.evaluate(async () => {
     const { board } = await chrome.storage.local.get('board');
-    const [id] = board.layouts[3].filter((o) => o.col === 1).map((o) => o.id);
+    const [id] = board.profiles[0].layouts[3].filter((o) => o.col === 1).map((o) => o.id);
     delete board.widgets[id];
     await chrome.storage.local.set({ board: { ...board, by: 'test' } });
   });
@@ -84,7 +84,7 @@ await step('keyboard and settings', async () => {
   ok((await p.evaluate(() => document.activeElement.textContent)) === 'Einstellungen', 'arrow keys wrap around');
   await p.keyboard.press('Enter');
   await p.locator('dialog').waitFor();
-  ok(await p.locator('dialog').getByText('Farbschema').isVisible(), 'opens the settings');
+  ok(await p.locator('dialog').getByText('Farbschema', { exact: true }).isVisible(), 'opens the settings');
   await rightClick(20, 20);
   ok(!(await menu.isVisible()), 'not behind a dialog');
 });

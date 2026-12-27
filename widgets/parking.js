@@ -17,6 +17,7 @@ const dot = (color) => {
 
 export default {
   type: 'parking',
+  shareable: true,
   label: 'widgetParking',
   icon: 'parking',
   color: 'teal',

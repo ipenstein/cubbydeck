@@ -122,7 +122,7 @@
     "message": "Sicherung importieren?"
   },
   "importText": {
-    "message": "Das aktuelle Board und alle Notizen darauf werden ersetzt. Deine Lesezeichen bleiben unverändert."
+    "message": "Alle Profile und die Notizen darin werden ersetzt. Deine Lesezeichen bleiben unverändert."
   },
   "importInvalid": {
     "message": "Das ist keine CubbyDeck-Sicherung."
@@ -1440,9 +1440,160 @@
     "message": "Sicherung öffnen"
   },
   "exportText": {
-    "message": "Speichert Layout, Einstellungen, Hintergrundbild und die Inhalte aller Widgets in einer Datei. Lesezeichen gehören nicht dazu. Die Datei ist nicht verschlüsselt, auch Notizen und Medikamente sind darin lesbar."
+    "message": "Speichert alle Profile mit Layout, Einstellungen, Hintergrundbildern und den Inhalten der Widgets in einer Datei. Lesezeichen gehören nicht dazu. Die Datei ist nicht verschlüsselt, auch Notizen und Medikamente sind darin lesbar."
   },
   "importHint": {
-    "message": "Ein Import ersetzt das ganze Board durch den Stand aus der Datei."
+    "message": "Ein Import ersetzt das ganze Board mit allen Profilen durch den Stand aus der Datei."
+  },
+  "tabProfiles": {
+    "message": "Profile"
+  },
+  "profileDefault": {
+    "message": "Standard"
+  },
+  "profileSwitch": {
+    "message": "Profil: $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileMenu": {
+    "message": "Profil wechseln"
+  },
+  "profileManage": {
+    "message": "Profile verwalten"
+  },
+  "profileIntro": {
+    "message": "Jedes Profil hat ein eigenes Board, zum Beispiel für Arbeit und Privates. Ab zwei Profilen wechselst du oben rechts zwischen ihnen oder mit Alt und einer Zahl."
+  },
+  "profileNew": {
+    "message": "Neues Profil"
+  },
+  "profileEdit": {
+    "message": "Profil bearbeiten"
+  },
+  "profileDelete": {
+    "message": "Profil löschen"
+  },
+  "profileActive": {
+    "message": "aktiv"
+  },
+  "profileName": {
+    "message": "Name"
+  },
+  "profileNameMissing": {
+    "message": "Gib einen Namen ein."
+  },
+  "profileIcon": {
+    "message": "Symbol"
+  },
+  "profileStart": {
+    "message": "Board"
+  },
+  "profileStartCopy": {
+    "message": "Kopie von „$name$“",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileStartEmpty": {
+    "message": "Leer beginnen"
+  },
+  "profileStartHint": {
+    "message": "Notizen werden mitkopiert und sind danach getrennt. Medikamente, geparkte Tabs und Feeds teilen sich beide Profile."
+  },
+  "profileCreate": {
+    "message": "Anlegen"
+  },
+  "profileCreated": {
+    "message": "Profil „$name$“ angelegt",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileDeleteText": {
+    "message": "„$name$“ wird mit seinem Board gelöscht. Inhalte, die nur dort liegen, zum Beispiel Notizen, gehen dabei verloren. Widgets, die auch in anderen Profilen vorkommen, bleiben dort erhalten.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileDeleted": {
+    "message": "Profil „$name$“ gelöscht",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileOwnLook": {
+    "message": "Eigenes Aussehen für „$name$“",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileOwnLookHint": {
+    "message": "Farbschema, Widgets und Hintergrund gelten dann nur für dieses Profil."
+  },
+  "lookScopeOwn": {
+    "message": "Gilt nur für das Profil „$name$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "lookScopeShared": {
+    "message": "Gilt für alle Profile ohne eigenes Aussehen."
+  },
+  "iconLayers": {
+    "message": "Ebenen"
+  },
+  "iconHome": {
+    "message": "Haus"
+  },
+  "iconBriefcase": {
+    "message": "Aktentasche"
+  },
+  "iconCode": {
+    "message": "Code"
+  },
+  "iconBook": {
+    "message": "Buch"
+  },
+  "iconHeart": {
+    "message": "Herz"
+  },
+  "iconStar": {
+    "message": "Stern"
+  },
+  "iconGame": {
+    "message": "Spiel"
+  },
+  "widgetRemovedHere": {
+    "message": "„$name$“ aus diesem Profil entfernt",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "shareText": {
+    "message": "Dieses Widget gibt es schon in einem anderen Profil. Übernimmst du es, haben beide Profile dieselben Inhalte und Einstellungen."
+  },
+  "shareWhich": {
+    "message": "Inhalt"
+  },
+  "shareNew": {
+    "message": "Neu anfangen"
   }
 }

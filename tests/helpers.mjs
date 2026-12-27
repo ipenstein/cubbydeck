@@ -66,14 +66,15 @@ async function arrangeBoard() {
   const list = (color) => widgets.find((w) => w.config.view === 'list' && w.color === color).id;
   const bar = widgets.find((w) => w.config.view === 'tiles').id;
   board.widgets = Object.fromEntries(widgets.map((w) => [w.id, w]));
-  board.layouts = {
+  const [profile] = board.profiles;
+  profile.layouts = {
     3: [
       [type('clock'), type('notes')],
       [type('search'), bar, list('violet')],
       [list('teal'), list('orange')],
     ],
   };
-  board.base = 3;
+  profile.base = 3;
   await chrome.storage.local.set({ board: { ...board, by: 'test' } });
 }
 
@@ -102,7 +103,7 @@ export async function start(name, seed = true, { welcome, grantOptional, extra =
   });
   const p = await ctx.newPage();
   await p.goto('chrome://newtab/');
-  await p.waitForSelector('#toolbar button');
+  await p.waitForSelector('#toolbar button:not([hidden])');
   const id = await p.evaluate(() => chrome.runtime.id);
   if (seed) {
     await p.evaluate(createBookmarks);

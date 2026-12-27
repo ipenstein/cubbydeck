@@ -122,7 +122,7 @@
     "message": "Import backup?"
   },
   "importText": {
-    "message": "This replaces the current board and all notes on it. Your bookmarks stay as they are."
+    "message": "This replaces all profiles and the notes in them. Your bookmarks stay as they are."
   },
   "importInvalid": {
     "message": "This isn't a CubbyDeck backup."
@@ -1440,9 +1440,160 @@
     "message": "Open backup"
   },
   "exportText": {
-    "message": "Saves the layout, settings, background image and the contents of all widgets to a file. Bookmarks aren't included. The file isn't encrypted, so notes and medication can be read in it."
+    "message": "Saves all profiles with their layout, settings, background images and the contents of the widgets to a file. Bookmarks aren't included. The file isn't encrypted, so notes and medication can be read in it."
   },
   "importHint": {
-    "message": "An import replaces the whole board with the one from the file."
+    "message": "An import replaces the whole board and all profiles with those from the file."
+  },
+  "tabProfiles": {
+    "message": "Profiles"
+  },
+  "profileDefault": {
+    "message": "Default"
+  },
+  "profileSwitch": {
+    "message": "Profile: $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileMenu": {
+    "message": "Switch profile"
+  },
+  "profileManage": {
+    "message": "Manage profiles"
+  },
+  "profileIntro": {
+    "message": "Each profile has a board of its own, for example for work and private things. Once there are two, switch between them at the top right or with Alt and a number."
+  },
+  "profileNew": {
+    "message": "New profile"
+  },
+  "profileEdit": {
+    "message": "Edit profile"
+  },
+  "profileDelete": {
+    "message": "Delete profile"
+  },
+  "profileActive": {
+    "message": "active"
+  },
+  "profileName": {
+    "message": "Name"
+  },
+  "profileNameMissing": {
+    "message": "Enter a name."
+  },
+  "profileIcon": {
+    "message": "Icon"
+  },
+  "profileStart": {
+    "message": "Board"
+  },
+  "profileStartCopy": {
+    "message": "Copy of “$name$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileStartEmpty": {
+    "message": "Start empty"
+  },
+  "profileStartHint": {
+    "message": "Notes are copied and separate from then on. Medication, parked tabs and feeds are shared by both profiles."
+  },
+  "profileCreate": {
+    "message": "Create"
+  },
+  "profileCreated": {
+    "message": "Profile “$name$” created",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileDeleteText": {
+    "message": "This deletes “$name$” and its board. Contents that are only there, such as notes, are lost. Widgets that other profiles have as well stay there.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileDeleted": {
+    "message": "Profile “$name$” deleted",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileOwnLook": {
+    "message": "Own appearance for “$name$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileOwnLookHint": {
+    "message": "Theme, widgets and background then only apply to this profile."
+  },
+  "lookScopeOwn": {
+    "message": "Only applies to the profile “$name$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "lookScopeShared": {
+    "message": "Applies to all profiles without their own appearance."
+  },
+  "iconLayers": {
+    "message": "Layers"
+  },
+  "iconHome": {
+    "message": "House"
+  },
+  "iconBriefcase": {
+    "message": "Briefcase"
+  },
+  "iconCode": {
+    "message": "Code"
+  },
+  "iconBook": {
+    "message": "Book"
+  },
+  "iconHeart": {
+    "message": "Heart"
+  },
+  "iconStar": {
+    "message": "Star"
+  },
+  "iconGame": {
+    "message": "Game"
+  },
+  "widgetRemovedHere": {
+    "message": "“$name$” removed from this profile",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "shareText": {
+    "message": "Another profile already has this widget. If you use it here as well, both profiles have the same contents and settings."
+  },
+  "shareWhich": {
+    "message": "Contents"
+  },
+  "shareNew": {
+    "message": "Start anew"
   }
 }
