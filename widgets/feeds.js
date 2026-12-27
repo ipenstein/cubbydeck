@@ -21,6 +21,7 @@ function normalize(raw) {
 
 export default {
   type: 'feeds',
+  shareable: true,
   label: 'widgetFeeds',
   icon: 'feed',
   color: 'orange',

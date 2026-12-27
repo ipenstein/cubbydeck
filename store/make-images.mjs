@@ -116,11 +116,13 @@ if (what === 'art') {
         items.push({ id, col, span: 1 });
         if (content) data[id] = content;
       }));
-      await store.importBoard({ app: 'cubbydeck', version: 1, board: { settings: s, widgets, layouts: { [cols.length]: items }, base: cols.length }, data, folderPaths: more.folderPaths });
+      await store.importBoard({ app: 'cubbydeck', version: 2, board: { settings: s, widgets, profiles: [
+        { id: 'one', name: more.names[0], icon: 'home', layouts: { [cols.length]: items }, base: cols.length },
+        { id: 'two', name: more.names[1], icon: 'briefcase', layouts: {} }] }, data, folderPaths: more.folderPaths });
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
       else await chrome.storage.local.remove('pomodoro');
-    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', shadow: true, ...settings }, columns, extra]);
+    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', shadow: true, ...settings }, columns, { ...extra, names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
     if (extra.tabs) {
       opened = await Promise.all(['garten', 'rezepte', 'musik'].map(async (host) => {
         const page = await ctx.newPage();
@@ -173,7 +175,9 @@ if (what === 'art') {
   await show(1, { surface: 'mica', outline: true, backgroundColor: '#1f6f78' }, [
     [clock, ['search', 'slate', {}], ['notes', 'orange', { markdown: true }, shopping]],
     [bar, ['feeds', 'green', { count: 4 }, feedData]],
-    [folder(0, 'violet'), folder(1, 'orange'), folder(2, 'blue')]], 'dark', undefined, { folderPaths, feeds });
+    [folder(0, 'violet'), folder(1, 'orange'), folder(2, 'blue')]], 'dark', async () => {
+    await p.locator('#profile-button').click();
+  }, { folderPaths, feeds });
   await show(2, { surface: 'mica', outline: true, backgroundColor: '#5b4a8a' }, [
     [['feeds', 'orange', { count: 10 }, feedData]],
     [['parking', 'blue', {}, parked]],

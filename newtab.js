@@ -43,14 +43,15 @@ function mount(widget) {
     { class: 'icon-button collapse', 'aria-expanded': String(!collapsed) }),
     iconButton('close', t('removeWidget'), () => guard(async () => {
       const name = title.textContent;
-      if (def.confirmRemove && await store.hasData(id)) {
+      const shared = store.alsoIn(id).length > 0;
+      if (def.confirmRemove && !shared && await store.hasData(id)) {
         const confirmed = await formDialog({
           title: t('removeWidget'), content: [h('p', {}, t(def.confirmRemove))], submit: t('delete'),
         });
         if (!confirmed) return;
       }
       const restore = await store.removeWidget(id);
-      toast(t('widgetRemoved', name), { label: t('undo'), run: restore });
+      toast(t(shared ? 'widgetRemovedHere' : 'widgetRemoved', name), { label: t('undo'), run: restore });
     })));
   const el = h('section', {
     class: `widget type-${widget.type}${widget.header || collapsed ? '' : ' bare'}${collapsed ? ' collapsed' : ''}`,
@@ -204,7 +205,7 @@ function sync() {
   const { settings, widgets } = store.getState();
   const items = currentLayout();
   document.documentElement.dataset.theme = settings.theme;
-  if (!store.isTrial()) localStorage.setItem('theme', settings.theme);
+  if (!store.isTrial() && store.isLatest()) localStorage.setItem('theme', settings.theme);
   board.dataset.look = settings.look;
   document.body.dataset.surface = settings.surface;
   document.body.classList.toggle('outlined', settings.outline);
@@ -227,10 +228,53 @@ function sync() {
   for (const [id, entry] of mounted) {
     if (entry.collapsed !== widgets[id].collapsed) fold(entry, !entry.collapsed);
   }
+  showProfiles();
   document.body.classList.toggle('is-empty', !Object.keys(widgets).length);
   board.dataset.empty = t('emptyBoard');
   guard(applyBackground);
 }
+
+/** Brings the button with the profiles up to date. It only exists if there are several. */
+function showProfiles() {
+  const profiles = store.getProfiles();
+  const now = profiles.find((p) => p.current);
+  if (showProfiles.shown && showProfiles.shown !== now.id) window.scrollTo(0, 0);
+  showProfiles.shown = now.id;
+  const state = JSON.stringify(profiles);
+  if (showProfiles.last === state) return;
+  showProfiles.last = state;
+  const button = document.querySelector('#profile-button');
+  const menu = document.querySelector('#profile-menu');
+  button.hidden = profiles.length < 2;
+  const name = h('span', {}, now.name);
+  button.replaceChildren(icon(now.icon), name, icon('chevron'));
+  button.setAttribute('aria-label', t('profileSwitch', now.name));
+  const { platform } = navigator.userAgentData;
+  const key = { Linux: null, macOS: '⌥' }[platform]; // Chrome on Linux uses these keys for its tabs
+  menu.replaceChildren(...profiles.map((p, i) => h('button', {
+    type: 'button', 'aria-current': p.current && 'true', onclick: () => { menu.hidePopover(); switchProfile(p.id); },
+  }, icon(p.icon), h('span', { class: 'profile-name' }, p.name), i < 9 && key !== null && h('kbd', {}, `${key ?? 'Alt+'}${i + 1}`))),
+  h('hr'),
+  h('button', { type: 'button', onclick: () => { menu.hidePopover(); guard(() => openBoardSettings('profiles')); } },
+    icon('settings'), t('profileManage')));
+}
+
+const switchProfile = (id) => guard(() => store.switchTo(id));
+
+/** Alt+1 to Alt+9 */
+document.addEventListener('keydown', (event) => {
+  const [, digit] = /^Digit([1-9])$/.exec(event.code) ?? [];
+  if (!digit || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.defaultPrevented) return;
+  if (preview || !store.isLoaded() || document.querySelector('dialog[open]')) return;
+  // On a Mac these keys write characters such as ¡ and ™.
+  if (navigator.userAgentData.platform === 'macOS' && event.target.closest('input, textarea')) return;
+  const profiles = store.getProfiles();
+  const chosen = profiles[digit - 1];
+  if (profiles.length < 2 || !chosen) return;
+  event.preventDefault();
+  document.querySelectorAll('.menu:popover-open').forEach((menu) => menu.hidePopover());
+  switchProfile(chosen.id);
+});
 
 async function applyBackground() {
   const { background, backgroundColor, gradient } = store.getState().settings;
@@ -505,6 +549,19 @@ async function openWidgetSettings(id) {
 /** Adds a widget where there is most room, or near a point { x, y } of the window. */
 async function addWidget(type, point = null) {
   let widget = store.createWidget(type);
+  const others = WIDGETS[type].shareable ? store.elsewhere(type) : [];
+  if (others.length) {
+    const which = select([
+      ...others.map((o) => [o.widget.id, `${o.widget.title || t(WIDGETS[type].label)} (${o.profiles.join(', ')})`]),
+      ['new', t('shareNew')]], others[0].widget.id);
+    const confirmed = await formDialog({
+      title: t('addWidget'),
+      content: [h('p', {}, t('shareText')), field(t('shareWhich'), which)],
+      submit: t('add'),
+    });
+    if (!confirmed) return;
+    widget = others.find((o) => o.widget.id === which.value)?.widget ?? widget;
+  }
   if (WIDGETS[type].fields.some((f) => f.type === 'folder')) {
     const form = await widgetForm(widget);
     const confirmed = await formDialog({
@@ -591,10 +648,18 @@ function buildToolbar() {
     menu.hidePopover();
     guard(() => addWidget(type));
   }));
+  const profiles = h('div', { id: 'profile-menu', class: 'menu', popover: 'auto', onkeydown: moveInMenu, 'aria-label': t('profileMenu') });
+  profiles.addEventListener('beforetoggle', (event) => {
+    if (event.newState !== 'open') return;
+    const box = document.querySelector('#profile-button').getBoundingClientRect();
+    profiles.style.top = `${box.bottom + 6}px`;
+    profiles.style.right = `${document.documentElement.clientWidth - box.right}px`;
+  });
   document.querySelector('#toolbar').append(
+    h('button', { type: 'button', class: 'button', id: 'profile-button', popovertarget: 'profile-menu', hidden: true }),
     h('button', { type: 'button', class: 'button', popovertarget: 'add-menu' }, icon('plus'), t('addWidget')),
     iconButton('settings', t('boardSettings'), () => guard(() => openBoardSettings())),
-    menu);
+    menu, profiles);
 }
 
 // A page restored from the back/forward cache has missed changes made meanwhile.

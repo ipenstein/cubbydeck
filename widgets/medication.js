@@ -144,6 +144,7 @@ function timesForm(times) {
 
 export default {
   type: 'medication',
+  shareable: true,
   label: 'widgetMedication',
   icon: 'pill',
   color: 'red',

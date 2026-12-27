@@ -13,8 +13,9 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 ✨ Highlights & Widgets im Überblick:
 
 • Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl und drei wählbaren Oberflächen.
+• Profile: Lege getrennte Boards an, zum Beispiel für Arbeit und Privates, und wechsle oben rechts mit einem Klick zwischen ihnen.
 • Medikamente & Einnahmeplan: Behalte deine täglichen Einnahmen nach Tageszeit sortiert im Blick, hake einzelne Dosen oder ganze Zeitblöcke ab und verwalte deinen Bestand.
-• Integrierte Developer-Tools: Greife direkt im neuen Tab auf praktische Helfer zu – darunter JSON-Formatierer, Base64-Encoder/Decoder, URL-Parser, Regex-Tester, px/rem-Umrechner, Farbwähler, Unix-Zeit-Konverter und einen WCAG-Kontrast-Checker (AA/AAA).
+• Kleine Entwicklerwerkzeuge: Formatiere JSON, teste einen regulären Ausdruck oder prüfe den Kontrast zweier Farben, ohne dafür eine andere Seite zu öffnen.
 • Tab-Parkplatz: Räume deine Tableiste auf, indem du offene Tabs samt Tab-Gruppen zwischenparkst und bei Bedarf wiederherstellst.
 • Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
 • Lesezeichen & App-Launcher: Organisiere deine wichtigsten Links übersichtlich als Liste, Kacheln oder kompaktes App-Raster.
@@ -33,8 +34,9 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 ✨ Key Features & Widgets:
 
 • Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count and three surface styles to choose from.
+• Profiles: Set up separate boards, for example for work and private life, and switch between them with one click at the top right.
 • Medication Tracker: Keep track of your daily schedule organized by time of day, check off individual doses or entire time slots at once, and monitor your stock.
-• Built-in Developer Tools: Access essential utilities right from your new tab—including JSON formatter, Base64 encoder/decoder, URL parser, Regex tester, px/rem converter, color picker, Unix time converter, and a WCAG contrast checker (AA/AAA).
+• Small Developer Tools: Format JSON, test a regular expression, or check the contrast of two colors without opening another site.
 • Tab Parking: Declutter your browser by parking open tabs along with their tab groups and restoring them whenever you need them.
 • Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
 • Bookmarks & App Launcher: Keep your favorite sites organized as a list, tiles, or a compact icon grid.

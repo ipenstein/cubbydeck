@@ -1,4 +1,4 @@
-import { h, t, checkbox, field, select } from './lib/dom.js';
+import { h, t, checkbox, field, icon, iconButton, select } from './lib/dom.js';
 import { formDialog, FormError, guard, tabbed, toast } from './lib/ui.js';
 import * as store from './lib/store.js';
 
@@ -66,10 +66,94 @@ function pageColorPicker(selected, gradient) {
   const showGradient = () => list.classList.toggle('with-mesh', gradient.checked);
   gradient.addEventListener('change', showGradient);
   showGradient();
-  return { input, el: h('fieldset', {}, h('legend', {}, t('bgColor')), list, h('label', { class: 'own-color' }, input, t('colorOwn'))) };
+  const set = (value) => { input.value = value; mark(); showGradient(); };
+  return { input, set, el: h('fieldset', {}, h('legend', {}, t('bgColor')), list, h('label', { class: 'own-color' }, input, t('colorOwn'))) };
 }
 
-/** tab: 'general' (default), 'widgets', 'page' or 'backup'. The board shows changes at once, saving keeps them. */
+/** Name and icon of a profile: { content, values() }. */
+function profileForm(profile) {
+  const name = h('input', { type: 'text', value: profile?.name ?? '', maxlength: store.NAME_LENGTH });
+  const icons = h('fieldset', { class: 'profile-icons' }, h('legend', {}, t('profileIcon')), store.PROFILE_ICONS.map((value) => {
+    const label = t(`icon${value[0].toUpperCase()}${value.slice(1)}`);
+    const input = h('input', { type: 'radio', name: 'profile-icon', value, 'aria-label': label });
+    input.checked = value === (profile?.icon ?? store.PROFILE_ICONS[0]);
+    return h('label', { 'data-tip': label }, input, icon(value));
+  }));
+  return {
+    content: [field(t('profileName'), name), icons],
+    values() {
+      if (!name.value.trim()) throw new FormError(t('profileNameMissing'));
+      return { name: name.value.trim(), icon: icons.querySelector(':checked').value };
+    },
+  };
+}
+
+const editProfile = (profile) => {
+  const form = profileForm(profile);
+  return formDialog({
+    title: t('profileEdit'), content: form.content, submit: t('save'),
+    onSubmit: () => store.changeProfile(profile.id, form.values()),
+  });
+};
+
+/** Resolves with the id of the new profile, null if the user cancels. */
+async function createProfile() {
+  const { name } = store.getProfiles().find((p) => p.current);
+  const form = profileForm();
+  const start = select([['copy', t('profileStartCopy', name)], ['empty', t('profileStartEmpty')]], 'copy');
+  const hint = h('p', { class: 'hint' }, t('profileStartHint'));
+  start.addEventListener('change', () => { hint.style.visibility = start.value === 'copy' ? '' : 'hidden'; });
+  let id = null;
+  await formDialog({
+    title: t('profileNew'), content: [...form.content, field(t('profileStart'), start), hint], submit: t('profileCreate'),
+    onSubmit: async () => { id = await store.addProfile({ ...form.values(), copy: start.value === 'copy' }); },
+  });
+  return id;
+}
+
+async function deleteProfile({ id, name }) {
+  const confirmed = await formDialog({
+    title: t('profileDelete'), content: h('p', {}, t('profileDeleteText', name)), submit: t('delete'),
+  });
+  if (!confirmed) return false;
+  const restore = await store.removeProfile(id);
+  if (restore) toast(t('profileDeleted', name), { label: t('undo'), run: restore });
+  return true;
+}
+
+/** List of the profiles. onLeave: called when the page shows another profile, isChanged: whether settings are unsaved. */
+function profileList({ onLeave, onChange, isChanged }) {
+  const list = h('ul', { class: 'profiles' });
+  const paint = () => {
+    const profiles = store.getProfiles();
+    list.replaceChildren(...profiles.map((p) => h('li', {},
+      icon(p.icon),
+      h('span', { class: 'profile-name', 'data-tip': true }, p.name),
+      p.current && profiles.length > 1 && h('span', { class: 'profile-active' }, t('profileActive')),
+      iconButton('edit', `${t('profileEdit')}: ${p.name}`, () => guard(async () => { if (await editProfile(p)) paint(); })),
+      profiles.length > 1 && iconButton('close', `${t('profileDelete')}: ${p.name}`, () => guard(async () => {
+        if (!await deleteProfile(p)) return;
+        if (p.current) onLeave();
+        else paint();
+      })))));
+    onChange();
+  };
+  const add = h('button', { type: 'button', class: 'button', onclick: () => guard(async () => {
+    const id = await createProfile();
+    if (!id) return;
+    toast(t('profileCreated', store.getProfiles().find((p) => p.id === id).name));
+    // Switching closes the dialog, which must not cost settings that aren't saved yet.
+    if (isChanged()) {
+      paint();
+      return;
+    }
+    onLeave();
+    await store.switchTo(id);
+  }) }, icon('plus'), t('profileNew'));
+  return { list, add, paint };
+}
+
+/** tab: 'general' (default), 'widgets', 'page', 'profiles' or 'backup'. The board shows changes at once, saving keeps them. */
 export async function openBoardSettings(tab) {
   const { settings } = store.getState();
   const hasImage = Boolean(await store.getBackgroundImage());
@@ -86,7 +170,6 @@ export async function openBoardSettings(tab) {
   const percent = h('output', {});
   const showPercent = () => { percent.textContent = `${opacity.value} %`; };
   opacity.addEventListener('input', showPercent);
-  showPercent();
   const opacityField = field(t('opacity'), h('span', { class: 'range' }, opacity, percent));
   const outline = checkbox(t('outline'), settings.outline);
   const shadow = checkbox(t('shadow'), settings.shadow);
@@ -105,7 +188,41 @@ export async function openBoardSettings(tab) {
   columns.addEventListener('change', showFields);
   surface.addEventListener('change', showFields);
   background.addEventListener('change', showFields);
-  showFields();
+
+  /** Shows the given appearance in the controls. */
+  const fill = (s) => {
+    theme.value = s.theme;
+    look.value = s.look;
+    surface.value = s.surface;
+    opacity.value = s.opacity;
+    outline.input.checked = s.outline;
+    shadow.input.checked = s.shadow;
+    background.value = s.background;
+    gradient.input.checked = s.gradient;
+    color.set(s.backgroundColor);
+    showPercent();
+    showFields();
+  };
+  fill(settings);
+
+  const ownLook = checkbox('', store.hasOwnLook());
+  const ownLookField = h('div', { class: 'own-look' }, ownLook.el, h('p', { class: 'hint' }, t('profileOwnLookHint')));
+  const scopes = [0, 1, 2].map(() => h('p', { class: 'hint' }));
+  const showScope = () => {
+    const profiles = store.getProfiles();
+    const { name } = profiles.find((p) => p.current);
+    const several = profiles.length > 1 || ownLook.input.checked;
+    ownLook.el.querySelector('span').textContent = t('profileOwnLook', name);
+    ownLookField.hidden = !several;
+    for (const scope of scopes) {
+      scope.hidden = !several;
+      scope.textContent = ownLook.input.checked ? t('lookScopeOwn', name) : t('lookScopeShared');
+    }
+  };
+  ownLook.input.addEventListener('change', () => {
+    if (!ownLook.input.checked) fill(store.sharedSettings());
+    showScope();
+  });
 
   const upload = h('input', { type: 'file', accept: '.json,application/json', hidden: true, id: 'import-file' });
   let backupFile = null;
@@ -114,11 +231,18 @@ export async function openBoardSettings(tab) {
     if (backupFile) upload.closest('dialog').close();
   });
 
+  const dialog = () => tabs.el.closest('dialog');
+  const profiles = profileList({
+    onLeave: () => dialog()?.close(),
+    onChange: showScope,
+    isChanged: () => newImage !== null || JSON.stringify([values(), ownLook.input.checked]) !== before,
+  });
   const tabs = tabbed([
-    ['general', t('tabGeneral'), [field(t('theme'), theme), field(t('columns'), columns), widthField]],
+    ['general', t('tabGeneral'), [field(t('theme'), theme), scopes[0], field(t('columns'), columns), widthField]],
     ['widgets', t('tabWidgets'), [
-      field(t('look'), look), field(t('surface'), surface), opacityField, h('div', { class: 'checks' }, outline.el, shadow.el)]],
-    ['page', t('tabPage'), [field(t('background'), background), colorField, imageField]],
+      field(t('look'), look), field(t('surface'), surface), opacityField, h('div', { class: 'checks' }, outline.el, shadow.el), scopes[1]]],
+    ['page', t('tabPage'), [field(t('background'), background), colorField, imageField, scopes[2]]],
+    ['profiles', t('tabProfiles'), [h('p', {}, t('profileIntro')), profiles.list, profiles.add, ownLookField]],
     ['backup', t('backup'), [
       h('p', {}, t('exportText')),
       h('button', { type: 'button', class: 'button', onclick: () => guard(exportFile) }, t('exportFile')),
@@ -142,8 +266,10 @@ export async function openBoardSettings(tab) {
     backgroundColor: color.input.value,
     gradient: gradient.input.checked,
   });
+  const before = JSON.stringify([values(), ownLook.input.checked]);
+  profiles.paint();
   let open = true;
-  const tryOut = () => { if (open) store.tryOut({ ...values(), image: newImage }); };
+  const tryOut = () => { if (open) store.tryOut({ ...values(), image: newImage, own: ownLook.input.checked }); };
   let reading = null;
   image.addEventListener('change', () => {
     const file = image.files[0];
@@ -172,9 +298,8 @@ export async function openBoardSettings(tab) {
           tabs.show('page');
           throw error;
         }
-        if (newImage) await store.setBackgroundImage(newImage);
       }
-      await store.update((s) => { Object.assign(s.settings, values()); });
+      await store.saveSettings(values(), { own: ownLook.input.checked, image: background.value === 'image' ? newImage : null });
     },
   });
   if (tab) tabs.focus();

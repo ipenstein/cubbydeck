@@ -6,6 +6,7 @@
  * scrollable          true if the user can set the height, the content then scrolls
  * fields              settings: { key, type: 'select' | 'checkbox' | 'number' | 'folder' | 'place', label, default,
  *                     options (select), min and max (number) }
+ * shareable           true if the content is the same everywhere, e.g. medication: profiles then share one widget
  * confirmRemove       message key of a question asked before the widget and its content are deleted
  * render(ctx)         fills ctx.body, may return a cleanup function
  *

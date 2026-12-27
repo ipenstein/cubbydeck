@@ -11,7 +11,7 @@ await step('1.1 board', async () => {
   const want = await p.evaluate(async () => {
     for (let i = 0; i < 30; i++)
       await chrome.bookmarks.create({ parentId: '1', title: 'L' + i, url: 'https://l' + i + '.example/' });
-    const { board: b } = await chrome.storage.local.get('board');
+    const { profiles, ...b } = (await chrome.storage.local.get('board')).board;
     const by = (n) =>
       [...document.querySelectorAll('.widget')].find((w) => w.querySelector('h2').textContent === n).dataset.id;
     const six = [['Uhr', 'Suche'], ['Lesezeichenleiste'], ['Home', 'Stream'], ['Games'], [], ['Notizen']];
