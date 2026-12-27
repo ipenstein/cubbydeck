@@ -1,68 +1,68 @@
 # CubbyDeck
 
-Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, Textbausteinen, RSS-Feeds, Medikamenten, Gewohnheiten, Pomodoro-Timer, Tab-Parkplatz und kleinen Entwickler-Werkzeugen.
+A new tab page for Chromium browsers (version 123 and later): a board of widgets with bookmarks, search, clock and weather, notes, snippets, RSS feeds, medication, habits, a pomodoro timer, tab parking and small developer tools. Available in English and German.
 
-## Installieren
+No account, no ads, no tracking, no server. Everything you enter stays in your browser profile, see the [privacy policy](https://ipenstein.github.io/cubbytab-privacy/).
 
-Am einfachsten aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/gmhnpidceiibffbepdgjojcjbppgnmhm). Den Stand aus diesem Ordner lädst du so:
+![A board with several widgets](store/images/en-1.png)
 
-1. `chrome://extensions` öffnen und den **Entwicklermodus** einschalten.
-2. **Entpackte Erweiterung laden** wählen und diesen Ordner angeben. Unter WSL: `\\wsl.localhost\Ubuntu\<Pfad>`
-3. Damit das Board auch beim Browserstart erscheint: Einstellungen → Beim Start → „Neuer Tab“-Seite öffnen.
+## Install
 
-Nach Änderungen am Code auf `chrome://extensions` bei der Erweiterung auf „Neu laden“ klicken.
+The easiest way is the [Chrome Web Store](https://chromewebstore.google.com/detail/gmhnpidceiibffbepdgjojcjbppgnmhm). To run the code from this repository:
 
-**Vor dem Verschieben des Ordners das Board exportieren.** Chrome leitet die ID einer entpackten Erweiterung aus dem Pfad ab, am neuen Ort startet sie deshalb mit leerem Speicher.
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Choose **Load unpacked** and select this folder.
+3. To see the board when the browser starts, too: Settings → On startup → Open the New Tab page.
 
-## Aufbau
+After changing the code, click the reload button of the extension on `chrome://extensions`.
 
-- Lesezeichen liegen ausschließlich im Browser. Ein Lesezeichen-Widget zeigt einen Ordner an.
-- Die Spaltenzahl richtet sich nach der Fensterbreite oder ist fest. Pro Spaltenzahl merkt sich jedes Profil eine eigene Anordnung. Widgets können mehrere Spalten breit sein (Berechnung: `lib/layout.js`).
-- Alles liegt in `chrome.storage.local` (Aufbau: siehe `lib/store.js`). Die Inhalte der Widgets, z. B. Notizen, Medikamente und geparkte Tabs, sind mit AES-GCM verschlüsselt (`lib/vault.js`), der nicht auslesbare Schlüssel liegt in IndexedDB. Dasselbe gilt für den Ort des Wetters, die Wetterdaten und die zwischengespeicherten Feeds. Unverschlüsselt bleiben Layout, Einstellungen, Profilnamen und Hintergrundbilder. Exportierte Boards sind lesbar.
-- Mehrere Profile teilen sich einen Vorrat an Widgets, ihre Anordnungen legen fest, welche dazugehören (`lib/board.js`). `getState()` und `update()` in `lib/store.js` zeigen nur das aktuelle Profil. Beim Kopieren eines Profils bleiben Widgets mit `shareable` (Medikamente, Gewohnheiten, Textbausteine, Tab-Parkplatz, Feeds) gemeinsam, alle anderen werden samt Inhalt kopiert. Boards und Sicherungen bis Version 1.20 werden zu einem Profil.
-- Neue Widget-Typen: Modul in `widgets/` anlegen und in `widgets/index.js` eintragen, dort ist die Schnittstelle beschrieben.
-- Der Pomodoro-Timer läuft in `background.js`, die Geräusche berechnet `lib/sounds.js` und spielt `audio.html` ab. Audiodateien gibt es keine.
-- Texte stehen in `_locales/de` und `_locales/en`.
-- Das Wetter der Uhr kommt von [Open-Meteo](https://open-meteo.com/) (kostenlos nur für nicht-kommerzielle Nutzung). Übertragen werden nur der Suchtext und die auf etwa 1 km gerundeten Koordinaten, und nur, wenn ein Ort eingestellt wird.
-- Kein Build-Schritt, keine Abhängigkeiten (nur die Tests brauchen Playwright).
+**Export your board before you move the folder.** Chrome derives the ID of an unpacked extension from its path, so in a new place it starts with empty storage.
+
+## How it works
+
+- There is no build step and no dependency, only the tests need Playwright.
+- Bookmarks stay in the browser. A bookmark widget shows a folder.
+- The number of columns follows the width of the window or is fixed. Each profile remembers an arrangement per number of columns. Widgets can span several columns (`lib/layout.js`).
+- Everything is stored in `chrome.storage.local` (structure: `lib/store.js`). The contents of widgets, the place for the weather, weather data and cached feeds are encrypted with AES-GCM (`lib/vault.js`). The key can't be extracted and is kept in IndexedDB of the same browser profile, so this doesn't protect against someone with full access to your user account. Layout, settings, names of profiles and background images are not encrypted. Exported boards are readable.
+- Profiles share one pool of widgets, their arrangements tell which belong to them (`lib/board.js`). `getState()` and `update()` in `lib/store.js` only show the current profile. Copying a profile copies its widgets with their contents, except those marked as `shareable` (medication, habits, snippets, parked tabs, feeds), which both profiles then use.
+- To add a type of widget, create a module in `widgets/` and list it in `widgets/index.js`, which describes the interface.
+- The pomodoro timer runs in `background.js`. The sounds are computed in `lib/sounds.js` and played by `audio.html`, there are no audio files.
+- Texts are in `_locales/en` and `_locales/de`.
+- The weather comes from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use only). It receives the search text and coordinates rounded to about 1 km, and only if you choose a place.
 
 ## Tests
 
-Die Tests starten ein eigenes Chromium mit der Erweiterung und bedienen das Board wie ein Mensch. Einmalig einrichten:
+The tests start their own Chromium with the extension and use the board like a person would. They expect the German texts. Set up once:
 
 ```bash
 cd tests && npm install && npm run setup
 ```
 
-Alle ausführen, oder nur die mit passendem Namen:
+Run all of them, or only those with a matching name:
 
 ```bash
 npm test
 npm test -- toast
 ```
 
-Wetterdienst und Suchmaschine werden dabei nachgestellt. `node weather.mjs real` fragt den echten Wetterdienst.
+Weather service and search engine are simulated. `node weather.mjs real` asks the real weather service.
 
-## Berechtigungen
+## Permissions
 
-| Berechtigung | Zweck |
+| Permission | Used for |
 | --- | --- |
-| `bookmarks` | Ordner anzeigen, Lesezeichen anlegen, ändern und löschen |
-| `storage` | Board und Notizen speichern |
-| `unlimitedStorage` | Chrome löscht den Schlüssel und die Daten nicht, wenn der Speicherplatz knapp wird |
-| `favicon` | Icons der Lesezeichen aus dem Browser-Cache |
-| `search` | Websuche mit der Standardsuchmaschine |
-| `alarms` | Pomodoro-Timer läuft auch ohne offenen Tab weiter |
-| `notifications` | Meldung, wenn eine Fokuszeit oder Pause vorbei ist |
-| `offscreen` | Unsichtbare Seite, die Hintergrundgeräusche und Gong abspielt |
-| `tabs`, `tabGroups` (erst auf Nachfrage) | Titel, Adressen und Gruppen offener Tabs für den Tab-Parkplatz |
-| Zugriff auf einzelne Webseiten (erst auf Nachfrage) | Feeds der Seiten laden, die im Feed-Widget eingetragen werden |
-| `activeTab` | Titel und Adresse der Seite beim Klick auf das Extension-Icon |
+| `bookmarks` | Show folders, add, change and delete bookmarks |
+| `storage` | Save the board and the contents of widgets |
+| `unlimitedStorage` | Keeps Chrome from deleting the key and the data when disk space is low |
+| `favicon` | Icons of bookmarks from the browser cache |
+| `search` | Web search with the default search engine |
+| `alarms` | The pomodoro timer keeps running without an open tab |
+| `notifications` | Tells when a focus time or break is over |
+| `offscreen` | Invisible page that plays the sounds |
+| `tabs`, `tabGroups` (asked for when needed) | Titles, addresses and groups of open tabs for tab parking |
+| Access to single websites (asked for when needed) | Load the feeds you add |
+| `activeTab` | Title and address of the page when you click the extension icon |
 
-## Chrome Web Store
+## License
 
-Texte, Begründungen der Berechtigungen, Datenschutzerklärung und Bilder liegen in `store/`. Das Paket enthält weder `store/` noch `tests/`:
-
-```sh
-git archive --format=zip -o cubbydeck.zip HEAD -- . ':!store' ':!tests' ':!.gitignore'
-```
+[MIT](LICENSE). The license covers the code, not the name CubbyDeck and its icon.
