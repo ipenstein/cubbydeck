@@ -1595,5 +1595,52 @@
   },
   "shareNew": {
     "message": "Start anew"
+  },
+  "widgetHabits": {
+    "message": "Habits"
+  },
+  "habitsRemove": {
+    "message": "All habits in this widget and their history will be deleted."
+  },
+  "habitsEmpty": {
+    "message": "No habits yet. Add what you want to do regularly, for example reading or exercise."
+  },
+  "habitAdd": {
+    "message": "Add habit"
+  },
+  "habitEdit": {
+    "message": "Edit habit"
+  },
+  "habitRhythm_daily": {
+    "message": "Daily"
+  },
+  "habitRhythm_weekdays": {
+    "message": "On certain weekdays"
+  },
+  "habitRhythm_weekly": {
+    "message": "Several times a week, on any day"
+  },
+  "habitTimes": {
+    "message": "Times per week"
+  },
+  "habitCount": {
+    "message": "$P1$ of $P2$ done",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "thisWeek": {
+    "message": "This week"
+  },
+  "previousWeek": {
+    "message": "Previous week"
+  },
+  "nextWeek": {
+    "message": "Next week"
   }
 }

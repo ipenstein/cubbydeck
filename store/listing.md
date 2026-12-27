@@ -15,6 +15,7 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 • Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl und drei wählbaren Oberflächen.
 • Profile: Lege getrennte Boards an, zum Beispiel für Arbeit und Privates, und wechsle oben rechts mit einem Klick zwischen ihnen.
 • Medikamente & Einnahmeplan: Behalte deine täglichen Einnahmen nach Tageszeit sortiert im Blick, hake einzelne Dosen oder ganze Zeitblöcke ab und verwalte deinen Bestand.
+• Gewohnheiten: Hake ab, was du regelmäßig tun möchtest, und sieh auf einen Blick, wie deine Woche läuft.
 • Kleine Entwicklerwerkzeuge: Formatiere JSON, teste einen regulären Ausdruck oder prüfe den Kontrast zweier Farben, ohne dafür eine andere Seite zu öffnen.
 • Tab-Parkplatz: Räume deine Tableiste auf, indem du offene Tabs samt Tab-Gruppen zwischenparkst und bei Bedarf wiederherstellst.
 • Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
@@ -36,6 +37,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 • Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count and three surface styles to choose from.
 • Profiles: Set up separate boards, for example for work and private life, and switch between them with one click at the top right.
 • Medication Tracker: Keep track of your daily schedule organized by time of day, check off individual doses or entire time slots at once, and monitor your stock.
+• Habits: Tick off what you want to do regularly and see at a glance how your week is going.
 • Small Developer Tools: Format JSON, test a regular expression, or check the contrast of two colors without opening another site.
 • Tab Parking: Declutter your browser by parking open tabs along with their tab groups and restoring them whenever you need them.
 • Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
@@ -82,7 +84,7 @@ https://ipenstein.github.io/cubbytab-privacy/
 
 Google zählt auch Daten mit, die nur lokal gespeichert werden. Anzukreuzen sind deshalb:
 
-- **Health information:** Medikamente und Einnahmen
+- **Health information:** Medikamente und Einnahmen, je nach Eingabe auch Gewohnheiten
 - **Location:** der Ort für das Wetter, vom Nutzer eingegeben
 - **Web history:** Titel und Adressen geparkter Tabs
 - **User-generated content / website content**, falls angeboten: Notizen, Lesezeichen, Feeds

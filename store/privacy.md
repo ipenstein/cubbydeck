@@ -13,6 +13,7 @@ Everything is stored in your browser profile and stays there:
 
 - **Layout and settings** of the board, the names of profiles, the titles of widgets and your background images
 - **Contents of widgets:** notes, parked tabs (title, address, group), addresses of your feeds and which entries you opened
+- **Habits**, if you use that widget: their names, how often you want to do them and the days you ticked off in the last year. Depending on what you enter, this can say something about your health.
 - **Place for the weather**, if you choose one
 - **Medication data**, if you use that widget: medications, intake times, stock and the intakes you ticked off in the last 90 days. This is health data. The widget asks for your consent before you can enter anything.
 
@@ -57,6 +58,7 @@ Alles liegt in deinem Browserprofil und bleibt dort:
 
 - **Layout und Einstellungen** des Boards, die Namen der Profile, die Titel der Widgets und deine Hintergrundbilder
 - **Inhalte der Widgets:** Notizen, geparkte Tabs (Titel, Adresse, Gruppe), Adressen deiner Feeds und welche Einträge du geöffnet hast
+- **Gewohnheiten**, falls du dieses Widget nutzt: ihre Namen, wie oft du sie dir vornimmst und die abgehakten Tage des letzten Jahres. Je nachdem, was du einträgst, kann das etwas über deine Gesundheit aussagen.
 - **Ort für das Wetter**, falls du einen auswählst
 - **Medikamentendaten**, falls du dieses Widget nutzt: Medikamente, Einnahmezeiten, Vorrat und abgehakte Einnahmen der letzten 90 Tage. Das sind Gesundheitsdaten. Das Widget bittet um deine Zustimmung, bevor du etwas eintragen kannst.
 

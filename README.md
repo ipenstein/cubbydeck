@@ -1,6 +1,6 @@
 # CubbyDeck
 
-Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, RSS-Feeds, Medikamenten, Pomodoro-Timer, Tab-Parkplatz und kleinen Entwickler-Werkzeugen.
+Startseite für Chromium-Browser (ab Version 123): ein Widget-Board mit Lesezeichen, Suche, Uhr, Notizen, RSS-Feeds, Medikamenten, Gewohnheiten, Pomodoro-Timer, Tab-Parkplatz und kleinen Entwickler-Werkzeugen.
 
 ## Installieren
 
@@ -19,7 +19,7 @@ Nach Änderungen am Code auf `chrome://extensions` bei der Erweiterung auf „Ne
 - Lesezeichen liegen ausschließlich im Browser. Ein Lesezeichen-Widget zeigt einen Ordner an.
 - Die Spaltenzahl richtet sich nach der Fensterbreite oder ist fest. Pro Spaltenzahl merkt sich jedes Profil eine eigene Anordnung. Widgets können mehrere Spalten breit sein (Berechnung: `lib/layout.js`).
 - Alles liegt in `chrome.storage.local` (Aufbau: siehe `lib/store.js`). Die Inhalte der Widgets, z. B. Notizen, Medikamente und geparkte Tabs, sind mit AES-GCM verschlüsselt (`lib/vault.js`), der nicht auslesbare Schlüssel liegt in IndexedDB. Dasselbe gilt für den Ort des Wetters, die Wetterdaten und die zwischengespeicherten Feeds. Unverschlüsselt bleiben Layout, Einstellungen, Profilnamen und Hintergrundbilder. Exportierte Boards sind lesbar.
-- Mehrere Profile teilen sich einen Vorrat an Widgets, ihre Anordnungen legen fest, welche dazugehören (`lib/board.js`). `getState()` und `update()` in `lib/store.js` zeigen nur das aktuelle Profil. Beim Kopieren eines Profils bleiben Widgets mit `shareable` (Medikamente, Tab-Parkplatz, Feeds) gemeinsam, alle anderen werden samt Inhalt kopiert. Boards und Sicherungen bis Version 1.20 werden zu einem Profil.
+- Mehrere Profile teilen sich einen Vorrat an Widgets, ihre Anordnungen legen fest, welche dazugehören (`lib/board.js`). `getState()` und `update()` in `lib/store.js` zeigen nur das aktuelle Profil. Beim Kopieren eines Profils bleiben Widgets mit `shareable` (Medikamente, Gewohnheiten, Tab-Parkplatz, Feeds) gemeinsam, alle anderen werden samt Inhalt kopiert. Boards und Sicherungen bis Version 1.20 werden zu einem Profil.
 - Neue Widget-Typen: Modul in `widgets/` anlegen und in `widgets/index.js` eintragen, dort ist die Schnittstelle beschrieben.
 - Der Pomodoro-Timer läuft in `background.js`, die Geräusche berechnet `lib/sounds.js` und spielt `audio.html` ab. Audiodateien gibt es keine.
 - Texte stehen in `_locales/de` und `_locales/en`.

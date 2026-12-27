@@ -23,9 +23,10 @@ import clock from './clock.js';
 import notes from './notes.js';
 import feeds from './feeds.js';
 import medication from './medication.js';
+import habits from './habits.js';
 import parking from './parking.js';
 import pomodoro from './pomodoro.js';
 import tools from './tools.js';
 import welcome from './welcome.js';
 
-export const WIDGETS = Object.fromEntries([bookmarks, search, clock, notes, feeds, medication, pomodoro, parking, tools, welcome].map((w) => [w.type, w]));
+export const WIDGETS = Object.fromEntries([bookmarks, search, clock, notes, feeds, medication, habits, pomodoro, parking, tools, welcome].map((w) => [w.type, w]));

@@ -1,3 +1,4 @@
+import * as days from '../lib/days.js';
 import * as m from '../lib/medication.js';
 const eq = (a, b, n) => {
   const x = JSON.stringify(a) === JSON.stringify(b);
@@ -57,8 +58,8 @@ eq(
   [
     m.dayPlan(dst, '2026-04-01').length,
     m.dayPlan(dst, '2026-03-31').length,
-    m.addDays('2026-10-25', 1),
-    m.addDays('2026-03-28', 1),
+    days.addDays('2026-10-25', 1),
+    days.addDays('2026-03-28', 1),
   ],
   [1, 0, '2026-10-26', '2026-03-29'],
   'dst',
