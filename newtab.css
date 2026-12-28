@@ -404,12 +404,21 @@ legend { margin-bottom: 6px; padding: 0; }
 /* Welcome */
 .welcome-intro { margin: 2px 8px 8px; color: var(--muted); }
 .welcome { margin: 0; padding: 0; list-style: none; }
-.welcome li { padding: 8px; border-top: 1px solid var(--line); }
-.welcome .check { font-weight: 600; cursor: pointer; }
-.welcome .check input { flex: none; }
-.welcome .done .check { color: var(--muted); font-weight: 400; }
-.welcome-text { padding: 4px 0 2px 24px; }
+.welcome li { border-top: 1px solid var(--line); }
+.welcome-row { display: flex; align-items: center; padding-left: 8px; }
+.welcome-row input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.welcome-head { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; padding: 10px 8px; border: 0; border-radius: 5px; background: none; font-weight: 600; text-align: left; cursor: pointer; }
+.welcome-head span { flex: 1; }
+.welcome-head .icon { width: 16px; height: 16px; color: var(--muted); transition: rotate .25s; }
+.welcome-head:hover .icon { color: inherit; }
+.welcome .open .welcome-head .icon { rotate: 180deg; }
+.welcome .done .welcome-head { color: var(--muted); font-weight: 400; }
+.welcome-text { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .25s ease, opacity .25s, visibility .25s; }
+.welcome .open .welcome-text { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.welcome-text > div { min-height: 0; padding: 0 8px 0 32px; overflow: hidden; }
+.welcome-text > div::after { content: ""; display: block; height: 12px; }
 .welcome-text p { margin: 0; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .welcome-text, .welcome-head .icon { transition: none; } }
 .welcome-text .button { margin-top: 8px; }
 
 /* Pomodoro */
