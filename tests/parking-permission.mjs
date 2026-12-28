@@ -5,7 +5,7 @@ const widget = p.locator('.type-parking');
 
 await step('without access', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Tab-Parkplatz').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Tab-Parkplatz', exact: true }).click();
   await p.waitForTimeout(300);
   ok(await widget.getByText('braucht CubbyDeck Zugriff').isVisible(), 'explains what it is for');
   ok((await widget.locator('.parking-top button').count()) === 1, 'nothing can be parked yet');

@@ -25,7 +25,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 await step('tabs', async () => {
   await open();
-  ok(await dialog.getByLabel('Farbschema').isVisible() && !(await dialog.getByLabel('Deckkraft').isVisible()), 'starts with the first');
+  ok(await dialog.getByLabel('Farbschema').isVisible() && !(await dialog.getByRole('slider', { name: /^Deckkraft/ }).isVisible()), 'starts with the first');
   const heights = [];
   for (const name of ['Widgets', 'Hintergrund', 'Sicherung', 'Allgemein']) {
     await settingsTab(p, name);
@@ -105,7 +105,7 @@ await step('picture', async () => {
   ok((await look()).image.startsWith('url("data:image'), 'shown before saving');
   await press('Abbrechen');
   const kept = await p.evaluate(async () => (await chrome.storage.local.get('backgroundImage')).backgroundImage);
-  ok((await look()).image === 'none' && kept === undefined, 'gone after cancelling');
+  ok((await look()).image.startsWith('radial-gradient') && kept === undefined, 'gone after cancelling');
   await open('Hintergrund');
   await dialog.getByLabel('Hintergrund der Seite').selectOption('image');
   await dialog.locator('input[type=file][accept="image/*"]').setInputFiles(ICON);
@@ -114,6 +114,13 @@ await step('picture', async () => {
   await p.waitForSelector('.widget');
   await p.waitForTimeout(300);
   ok((await look()).image.startsWith('url("data:image'), 'stays after saving');
+});
+
+await step('version', async () => {
+  await open('Allgemein');
+  const version = await p.evaluate(() => chrome.runtime.getManifest().version);
+  ok(await dialog.locator('footer small').textContent() === `Version ${version}`, 'shown at the bottom');
+  await press('Abbrechen');
 });
 
 ok(!errors.length, 'no errors', JSON.stringify(errors));

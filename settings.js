@@ -42,12 +42,14 @@ async function importFile(file) {
   if (done) toast(t('importDone'));
 }
 
-// Suggestions for the page background, dark ones first
+// Suggestions for the page background: dark ones, light ones, then warm ones
 const PAGE_COLORS = [
   ['pageFir', '#2f4a46'], ['pagePetrol', '#1f6f78'], ['pageNight', '#24405e'],
   ['pagePlum', '#4b3a63'], ['pageBerry', '#5f3b50'], ['pageSlate', '#3b444d'],
   ['pageSage', '#cfe3df'], ['pageSky', '#cfdfee'], ['pageLilac', '#ddd5ea'],
   ['pageRose', '#f0d6d6'], ['pageSand', '#ece0cc'], ['pageMist', '#e3e6e8'],
+  ['pageCocoa', '#241b15'], ['pagePine', '#1f2a24'], ['pageFig', '#33262f'],
+  ['pageTerracotta', '#d9a78c'], ['pageOlive', '#c3cbb0'], ['pageHoney', '#e6cf9f'],
 ];
 
 /** Suggested colors and a picker for any other. gradient: checkbox, the suggestions show its effect. */
@@ -165,14 +167,13 @@ export async function openBoardSettings(tab) {
   const widthField = field(t('columnWidth'), width);
   const theme = select([['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]], settings.theme);
   const look = select([['quiet', t('lookQuiet')], ['muted', t('lookMuted')], ['strong', t('lookStrong')]], settings.look);
-  const surface = select([['solid', t('surfaceSolid')], ['acrylic', t('surfaceAcrylic')],  ['mica', t('surfaceMica')]], settings.surface);
+  const surface = select([['smooth', t('surfaceSmooth')],['mica', t('surfaceMica')], ['paper', t('surfacePaper')]], settings.surface);
   const opacity = h('input', { type: 'range', min: store.OPACITY.min, max: store.OPACITY.max, step: 5, value: settings.opacity });
   const percent = h('output', {});
   const showPercent = () => { percent.textContent = `${opacity.value} %`; };
   opacity.addEventListener('input', showPercent);
   const opacityField = field(t('opacity'), h('span', { class: 'range' }, opacity, percent));
   const outline = checkbox(t('outline'), settings.outline);
-  const shadow = checkbox(t('shadow'), settings.shadow);
   const background = select([['default', t('bgDefault')], ['color', t('bgColor')], ['image', t('bgImage')]], settings.background);
   const image = h('input', { type: 'file', accept: 'image/*' });
   const gradient = checkbox(t('gradient'), settings.gradient);
@@ -181,7 +182,7 @@ export async function openBoardSettings(tab) {
   const imageField = field(t('bgChoose'), image);
   const showFields = () => {
     widthField.hidden = columns.value !== 'auto';
-    opacityField.hidden = surface.value !== 'acrylic';
+    opacityField.hidden = surface.value !== 'smooth';
     colorField.hidden = background.value !== 'color';
     imageField.hidden = background.value !== 'image';
   };
@@ -196,7 +197,6 @@ export async function openBoardSettings(tab) {
     surface.value = s.surface;
     opacity.value = s.opacity;
     outline.input.checked = s.outline;
-    shadow.input.checked = s.shadow;
     background.value = s.background;
     gradient.input.checked = s.gradient;
     color.set(s.backgroundColor);
@@ -240,7 +240,7 @@ export async function openBoardSettings(tab) {
   const tabs = tabbed([
     ['general', t('tabGeneral'), [field(t('theme'), theme), scopes[0], field(t('columns'), columns), widthField]],
     ['widgets', t('tabWidgets'), [
-      field(t('look'), look), field(t('surface'), surface), opacityField, h('div', { class: 'checks' }, outline.el, shadow.el), scopes[1]]],
+      field(t('look'), look), field(t('surface'), surface), opacityField, outline.el, scopes[1]]],
     ['page', t('tabPage'), [field(t('background'), background), colorField, imageField, scopes[2]]],
     ['profiles', t('tabProfiles'), [h('p', {}, t('profileIntro')), profiles.list, profiles.add, ownLookField]],
     ['backup', t('backup'), [
@@ -261,7 +261,6 @@ export async function openBoardSettings(tab) {
     surface: surface.value,
     opacity: opacity.valueAsNumber,
     outline: outline.input.checked,
-    shadow: shadow.input.checked,
     background: background.value,
     backgroundColor: color.input.value,
     gradient: gradient.input.checked,
@@ -282,6 +281,7 @@ export async function openBoardSettings(tab) {
 
   const closed = formDialog({
     title: t('boardSettings'),
+    note: t('version', chrome.runtime.getManifest().version),
     className: 'board-settings',
     content: tabs.el,
     submit: t('save'),

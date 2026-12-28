@@ -2,7 +2,7 @@
 
 *Deutsche Fassung weiter unten.*
 
-Last updated: 27 December 2026
+Last updated: 28 December 2026
 Contact: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck is a browser extension that replaces the new tab page with a board of widgets. It has no user accounts, no advertising and no analytics. The developer runs no server and receives none of your data.
@@ -12,7 +12,8 @@ CubbyDeck is a browser extension that replaces the new tab page with a board of 
 Everything is stored in your browser profile and stays there:
 
 - **Layout and settings** of the board, the names of profiles, the titles of widgets and your background images
-- **Contents of widgets:** notes, parked tabs (title, address, group), addresses of your feeds and which entries you opened
+- **Contents of widgets:** notes, snippets, parked tabs (title, address, group), addresses of your feeds and which entries you opened
+- **Habits**, if you use that widget: their names, how often you want to do them and the days you ticked off in the last year. Depending on what you enter, this can say something about your health.
 - **Place for the weather**, if you choose one
 - **Medication data**, if you use that widget: medications, intake times, stock and the intakes you ticked off in the last 90 days. This is health data. The widget asks for your consent before you can enter anything.
 
@@ -46,7 +47,7 @@ Removing a widget deletes its contents. Uninstalling the extension deletes every
 
 # CubbyDeck: Datenschutzerklärung
 
-Stand: 27. Dezember 2026
+Stand: 28. Dezember 2026
 Kontakt: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck ist eine Browser-Erweiterung, die die Seite „Neuer Tab“ durch ein Board mit Widgets ersetzt. Es gibt keine Benutzerkonten, keine Werbung und keine Statistik. Der Entwickler betreibt keinen Server und erhält keine deiner Daten.
@@ -56,7 +57,8 @@ CubbyDeck ist eine Browser-Erweiterung, die die Seite „Neuer Tab“ durch ein 
 Alles liegt in deinem Browserprofil und bleibt dort:
 
 - **Layout und Einstellungen** des Boards, die Namen der Profile, die Titel der Widgets und deine Hintergrundbilder
-- **Inhalte der Widgets:** Notizen, geparkte Tabs (Titel, Adresse, Gruppe), Adressen deiner Feeds und welche Einträge du geöffnet hast
+- **Inhalte der Widgets:** Notizen, Textbausteine, geparkte Tabs (Titel, Adresse, Gruppe), Adressen deiner Feeds und welche Einträge du geöffnet hast
+- **Gewohnheiten**, falls du dieses Widget nutzt: ihre Namen, wie oft du sie dir vornimmst und die abgehakten Tage des letzten Jahres. Je nachdem, was du einträgst, kann das etwas über deine Gesundheit aussagen.
 - **Ort für das Wetter**, falls du einen auswählst
 - **Medikamentendaten**, falls du dieses Widget nutzt: Medikamente, Einnahmezeiten, Vorrat und abgehakte Einnahmen der letzten 90 Tage. Das sind Gesundheitsdaten. Das Widget bittet um deine Zustimmung, bevor du etwas eintragen kannst.
 

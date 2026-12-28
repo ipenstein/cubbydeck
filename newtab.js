@@ -4,6 +4,7 @@ import { placePicker } from './lib/place-picker.js';
 import { formDialog, FormError, guard, toast } from './lib/ui.js';
 import { initTooltips } from './lib/tooltip.js';
 import { openBoardSettings } from './settings.js';
+import { imageTone } from './lib/tone.js';
 import { WIDGETS } from './widgets/index.js';
 import * as store from './lib/store.js';
 import { LockedError } from './lib/vault.js';
@@ -208,8 +209,8 @@ function sync() {
   if (!store.isTrial() && store.isLatest()) localStorage.setItem('theme', settings.theme);
   board.dataset.look = settings.look;
   document.body.dataset.surface = settings.surface;
+  document.body.classList.toggle('glass', settings.surface === 'mica' || (settings.surface === 'smooth' && settings.opacity < 100));
   document.body.classList.toggle('outlined', settings.outline);
-  document.body.classList.toggle('shadowed', settings.shadow);
   document.body.style.setProperty('--opacity', `${settings.opacity}%`);
 
   for (const [id, entry] of mounted) {
@@ -277,16 +278,26 @@ document.addEventListener('keydown', (event) => {
 });
 
 async function applyBackground() {
-  const { background, backgroundColor, gradient } = store.getState().settings;
+  const { background, backgroundColor, gradient, surface } = store.getState().settings;
   const turn = applyBackground.turn = (applyBackground.turn ?? 0) + 1;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
   if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
   const { style } = document.body;
   style.backgroundColor = background === 'color' ? backgroundColor : '';
-  style.setProperty('--page-color', backgroundColor);
-  document.body.classList.toggle('mesh', background === 'color' && gradient);
+  document.body.dataset.background = background;
+  if (background === 'color') style.setProperty('--page-color', backgroundColor);
+  else style.removeProperty('--page-color');
+  // The default background has colors of its own (newtab.css), only paper is plain.
+  document.body.classList.toggle('mesh', background === 'color' ? gradient : background === 'default' && surface !== 'paper');
   const value = image ? `url("${image}")` : '';
   if (applyBackground.last !== value) style.backgroundImage = applyBackground.last = value;
+
+  // Paper takes on a little of the color behind it.
+  let tone = background === 'color' ? backgroundColor : '';
+  if (image && surface === 'paper') tone = await imageTone(image);
+  if (turn !== applyBackground.turn) return;
+  style.setProperty('--tone', tone);
+  document.body.classList.toggle('toned', Boolean(tone));
 }
 
 /* ---------- Moving and resizing widgets ---------- */
@@ -529,7 +540,7 @@ async function openWidgetSettings(id) {
   const span = select(Array.from({ length: count }, (_, i) => [i + 1, i + 1]), item.span);
   await formDialog({
     title: t('widgetSettings'),
-    content: [...form.content, count > 1 && field(t('span'), span)].filter(Boolean),
+    content: [h('p', { class: 'hint' }, t(`${WIDGETS[widget.type].label}Long`)), ...form.content, count > 1 && field(t('span'), span)].filter(Boolean),
     submit: t('save'),
     onSubmit: async () => {
       const values = await form.values();
@@ -596,11 +607,23 @@ async function addWidget(type, point = null) {
 
 /* ---------- Start ---------- */
 
-const widgetButtons = (onPick) => Object.values(WIDGETS).map((def) =>
-  h('button', { type: 'button', onclick: () => onPick(def.type) }, icon(def.icon), t(def.label)));
+const widgetButtons = (onPick) => h('div', { class: 'widget-list' }, Object.values(WIDGETS).map((def) => {
+  const about = t(`${def.label}Short`);
+  return h('button', { type: 'button', onclick: () => onPick(def.type), 'aria-label': t(def.label), 'aria-description': about },
+    icon(def.icon), h('span', {}, t(def.label), h('small', {}, about)));
+}));
 
-/** Arrow keys walk through the buttons of a menu. */
+/** Arrow keys walk through the buttons of a menu, left and right switch between its columns. */
 function moveInMenu(event) {
+  if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    const from = document.activeElement;
+    const beside = [...from.parentElement.children].find((el) => el.offsetTop === from.offsetTop
+      && (event.key === 'ArrowRight' ? el.offsetLeft > from.offsetLeft : el.offsetLeft < from.offsetLeft));
+    if (!beside || !from.closest('.widget-list')) return;
+    event.preventDefault();
+    beside.focus();
+    return;
+  }
   const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
   if (!step) return;
   event.preventDefault();

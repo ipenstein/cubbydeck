@@ -27,7 +27,7 @@ await step('Chrome accepts the question', async () => {
 
 await step('refusal', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Feeds').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Feeds', exact: true }).click();
   await p.waitForTimeout(300);
   await p.evaluate(() => {
     chrome.permissions.request = (wanted) => {

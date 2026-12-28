@@ -67,23 +67,20 @@
   "surface": {
     "message": "Widget background"
   },
-  "surfaceSolid": {
-    "message": "Solid"
-  },
-  "surfaceAcrylic": {
-    "message": "Acrylic (translucent and blurred)"
+  "surfaceSmooth": {
+    "message": "Smooth (adjustable opacity)"
   },
   "surfaceMica": {
     "message": "Mica (nearly opaque, slightly tinted)"
+  },
+  "surfacePaper": {
+    "message": "Paper (warm colors, fine grain)"
   },
   "opacity": {
     "message": "Opacity"
   },
   "outline": {
     "message": "Outline around widgets"
-  },
-  "shadow": {
-    "message": "Shadow below widgets"
   },
   "background": {
     "message": "Page background"
@@ -201,14 +198,38 @@
   "widgetBookmarks": {
     "message": "Bookmarks"
   },
+  "widgetBookmarksShort": {
+    "message": "A folder of your bookmarks as a list, tiles or icons."
+  },
+  "widgetBookmarksLong": {
+    "message": "Shows a folder from the bookmarks of your browser. What you change here changes there too, and the other way round."
+  },
   "widgetSearch": {
     "message": "Search"
+  },
+  "widgetSearchShort": {
+    "message": "Search the web and your bookmarks."
+  },
+  "widgetSearchLong": {
+    "message": "Matching bookmarks appear while you type. Enter searches the web with the search engine set in your browser."
   },
   "widgetClock": {
     "message": "Clock"
   },
+  "widgetClockShort": {
+    "message": "Time and date, with the weather if you like."
+  },
+  "widgetClockLong": {
+    "message": "Shows the time and date. Enter a place to add the current weather."
+  },
   "widgetNotes": {
     "message": "Notes"
+  },
+  "widgetNotesShort": {
+    "message": "Write down thoughts and lists, with Markdown too."
+  },
+  "widgetNotesLong": {
+    "message": "Click into the note and start writing, it is saved by itself. Markdown turns it into headings, lists and tasks to check off."
   },
   "folder": {
     "message": "Folder"
@@ -350,6 +371,12 @@
   },
   "widgetMedication": {
     "message": "Medication"
+  },
+  "widgetMedicationShort": {
+    "message": "Check off doses and keep an eye on your stock."
+  },
+  "widgetMedicationLong": {
+    "message": "Shows what to take today and when, and works out how long your stock will last. The widget does not remind you by itself and does not replace medical advice."
   },
   "medicationRemove": {
     "message": "This deletes all medications, stocks and intakes in this widget."
@@ -748,6 +775,12 @@
   "widgetWelcome": {
     "message": "Welcome"
   },
+  "widgetWelcomeShort": {
+    "message": "The first steps to set things up."
+  },
+  "widgetWelcomeLong": {
+    "message": "Guides you through setting up CubbyDeck. Once everything is checked off you can remove the widget and add it again at any time."
+  },
   "welcomeIntro": {
     "message": "How to set up CubbyDeck. Check off what is done."
   },
@@ -792,6 +825,12 @@
   },
   "widgetPomodoro": {
     "message": "Pomodoro"
+  },
+  "widgetPomodoroShort": {
+    "message": "Focus with regular breaks and calm sounds."
+  },
+  "widgetPomodoroLong": {
+    "message": "You work on one thing for a set time, then take a short break, and a long one after several rounds. Rain, the sea or white noise can play meanwhile."
   },
   "numberInvalid": {
     "message": "“$P1$” must be between $P2$ and $P3$.",
@@ -904,6 +943,12 @@
   },
   "widgetParking": {
     "message": "Tab parking"
+  },
+  "widgetParkingShort": {
+    "message": "Save and close open tabs, reopen them later."
+  },
+  "widgetParkingLong": {
+    "message": "Tidies up the tab bar and frees memory: parked tabs are closed and listed here. Bring them back one by one or all together, including their tab groups."
   },
   "parkingRemove": {
     "message": "This deletes all parked tabs in this widget."
@@ -1031,6 +1076,12 @@
   },
   "widgetTools": {
     "message": "Tools"
+  },
+  "widgetToolsShort": {
+    "message": "Small helpers for web development, such as JSON and colors."
+  },
+  "widgetToolsLong": {
+    "message": "For formatting, converting and checking, for example JSON, timestamps or color contrast. Everything is worked out on your computer and nothing is saved."
   },
   "copy": {
     "message": "Copy"
@@ -1281,6 +1332,12 @@
   "widgetFeeds": {
     "message": "Feeds"
   },
+  "widgetFeedsShort": {
+    "message": "New posts from blogs and news sites."
+  },
+  "widgetFeedsLong": {
+    "message": "Collects new posts from the sites you choose, with no recommendations in between. The address of the website is usually enough to add one."
+  },
   "feedOrder": {
     "message": "Order"
   },
@@ -1426,6 +1483,24 @@
   },
   "pageMist": {
     "message": "Mist"
+  },
+  "pageCocoa": {
+    "message": "Cocoa"
+  },
+  "pagePine": {
+    "message": "Pine"
+  },
+  "pageFig": {
+    "message": "Fig"
+  },
+  "pageTerracotta": {
+    "message": "Terracotta"
+  },
+  "pageOlive": {
+    "message": "Olive"
+  },
+  "pageHoney": {
+    "message": "Honey"
   },
   "tabGeneral": {
     "message": "General"
@@ -1595,5 +1670,116 @@
   },
   "shareNew": {
     "message": "Start anew"
+  },
+  "widgetHabits": {
+    "message": "Habits"
+  },
+  "widgetHabitsShort": {
+    "message": "Check off routines and see your week at a glance."
+  },
+  "widgetHabitsLong": {
+    "message": "For everything you want to do regularly: daily, on certain weekdays or several times a week. Click the dot of a day you forgot to fill it in."
+  },
+  "habitsRemove": {
+    "message": "All habits in this widget and their history will be deleted."
+  },
+  "habitsEmpty": {
+    "message": "No habits yet. Add what you want to do regularly, for example reading or exercise."
+  },
+  "habitAdd": {
+    "message": "Add habit"
+  },
+  "habitEdit": {
+    "message": "Edit habit"
+  },
+  "habitRhythm_daily": {
+    "message": "Daily"
+  },
+  "habitRhythm_weekdays": {
+    "message": "On certain weekdays"
+  },
+  "habitRhythm_weekly": {
+    "message": "Several times a week, on any day"
+  },
+  "habitTimes": {
+    "message": "Times per week"
+  },
+  "habitCount": {
+    "message": "$P1$ of $P2$ done",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "thisWeek": {
+    "message": "This week"
+  },
+  "previousWeek": {
+    "message": "Previous week"
+  },
+  "nextWeek": {
+    "message": "Next week"
+  },
+  "widgetSnippets": {
+    "message": "Snippets"
+  },
+  "widgetSnippetsShort": {
+    "message": "Copy texts you often need with one click."
+  },
+  "widgetSnippetsLong": {
+    "message": "For replies, addresses or code you need again and again. Click an entry to copy its text, then paste it wherever you like."
+  },
+  "snippetsRemove": {
+    "message": "All snippets in this widget will be deleted."
+  },
+  "snippetsEmpty": {
+    "message": "No snippets yet. Add texts you often need, for example replies, addresses or code."
+  },
+  "snippetAdd": {
+    "message": "Add snippet"
+  },
+  "snippetEdit": {
+    "message": "Edit snippet"
+  },
+  "snippetText": {
+    "message": "Text"
+  },
+  "snippetTextMissing": {
+    "message": "Enter a text."
+  },
+  "snippetTitleMissing": {
+    "message": "Enter a title so you can find the hidden text again."
+  },
+  "snippetHide": {
+    "message": "Hide the text on the board"
+  },
+  "snippetHint": {
+    "message": "Keep passwords in a password manager: exported backups contain all texts in readable form."
+  },
+  "snippetSearch": {
+    "message": "Search snippets"
+  },
+  "snippetNothing": {
+    "message": "Nothing found"
+  },
+  "snippetCopied": {
+    "message": "“$P1$” copied",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "version": {
+    "message": "Version $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

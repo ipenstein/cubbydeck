@@ -1,6 +1,6 @@
 # CubbyDeck
 
-A new tab page for Chromium browsers (version 123 and later): a board of widgets with bookmarks, search, clock and weather, notes, RSS feeds, medication, a pomodoro timer, tab parking and small developer tools. Available in English and German.
+A new tab page for Chromium browsers (version 123 and later): a board of widgets with bookmarks, search, clock and weather, notes, snippets, RSS feeds, medication, habits, a pomodoro timer, tab parking and small developer tools. Available in English and German.
 
 No account, no ads, no tracking, no server. Everything you enter stays in your browser profile, see the [privacy policy](https://ipenstein.github.io/cubbytab-privacy/).
 
@@ -24,7 +24,7 @@ After changing the code, click the reload button of the extension on `chrome://e
 - Bookmarks stay in the browser. A bookmark widget shows a folder.
 - The number of columns follows the width of the window or is fixed. Each profile remembers an arrangement per number of columns. Widgets can span several columns (`lib/layout.js`).
 - Everything is stored in `chrome.storage.local` (structure: `lib/store.js`). The contents of widgets, the place for the weather, weather data and cached feeds are encrypted with AES-GCM (`lib/vault.js`). The key can't be extracted and is kept in IndexedDB of the same browser profile, so this doesn't protect against someone with full access to your user account. Layout, settings, names of profiles and background images are not encrypted. Exported boards are readable.
-- Profiles share one pool of widgets, their arrangements tell which belong to them (`lib/board.js`). `getState()` and `update()` in `lib/store.js` only show the current profile. Copying a profile copies its widgets with their contents, except those marked as `shareable` (medication, parked tabs, feeds), which both profiles then use.
+- Profiles share one pool of widgets, their arrangements tell which belong to them (`lib/board.js`). `getState()` and `update()` in `lib/store.js` only show the current profile. Copying a profile copies its widgets with their contents, except those marked as `shareable` (medication, habits, snippets, parked tabs, feeds), which both profiles then use.
 - To add a type of widget, create a module in `widgets/` and list it in `widgets/index.js`, which describes the interface.
 - The pomodoro timer runs in `background.js`. The sounds are computed in `lib/sounds.js` and played by `audio.html`, there are no audio files.
 - Texts are in `_locales/en` and `_locales/de`.

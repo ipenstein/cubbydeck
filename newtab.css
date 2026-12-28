@@ -8,6 +8,9 @@ html { overflow-x: clip; }
    scrollbar-gutter would do the same, but leaves a blank strip next to a background image. */
 body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: flex; flex-direction: column; padding: 14px 20px var(--board-bottom); background: var(--page) center / cover fixed no-repeat; }
 
+/* Default background: a gradient that follows the color scheme */
+[data-background="default"]:not([data-surface="paper"]) { --page-color: light-dark(#bcd9d6, #17383d); --page: var(--page-color); }
+
 /* Mesh gradient: soft patches of neighbouring hues, derived from the chosen color */
 .mesh, .with-mesh input {
   background-image:
@@ -22,12 +25,17 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 #toolbar > .button, #toolbar > .icon-button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 #toolbar > .icon-button { width: 34px; height: 34px; }
 #toolbar > :hover { border-color: var(--control-line); }
-.menu { position: fixed; min-width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
+.menu { position: fixed; min-width: 200px; max-height: calc(100dvh - 16px); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
 .menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; text-align: left; cursor: pointer; }
 .menu button:is(:hover, :focus-visible) { background: var(--raised); }
 .menu p { margin: 0; padding: 6px 10px 4px; color: var(--muted); font-size: 13px; }
 .menu hr { margin: 6px 4px; border: 0; border-top: 1px solid var(--line); }
-#add-menu { inset: 54px 20px auto auto; }
+/* Descriptions read down the first column, then the second */
+.widget-list { display: grid; grid-template: repeat(6, auto) / repeat(2, 280px); grid-auto-flow: column; }
+.widget-list button { align-items: flex-start; }
+.widget-list small { display: block; margin-top: 1px; color: var(--muted); font-size: 12.5px; line-height: 1.35; text-wrap: pretty; }
+@media (max-width: 640px) { .widget-list { display: block; max-width: 300px; } }
+#add-menu { inset: 54px 20px auto auto; max-height: calc(100dvh - 62px); }
 #context-menu { inset: auto; margin: 0; }
 #profile-menu { inset: auto; margin: 0; max-width: min(320px, calc(100vw - 40px)); }
 #profile-button { gap: 8px; max-width: 220px; }
@@ -44,16 +52,16 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .is-empty #board::before { content: attr(data-empty); position: absolute; inset: 40vh 0 auto; text-align: center; color: var(--muted); pointer-events: none; }
 
 /* Widget */
-.widget { --inner-radius: 12px; position: absolute; border-radius: 12px; background: var(--panel); }
+.widget { position: absolute; border-radius: 12px; background: var(--panel); }
 .widget:focus-within { z-index: 1; }
 .widget.dragging { opacity: .45; }
 .widget.added { animation: added 1.4s ease-out; }
 @keyframes added { from { box-shadow: 0 0 0 4px var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .widget.added { animation: none; } .collapse .icon { transition: none; } }
 
-.widget > header { display: flex; align-items: center; gap: 2px; min-height: 46px; padding: 0 10px 0 8px; border-radius: var(--inner-radius) var(--inner-radius) 0 0; background: var(--tint); color: #fff; cursor: grab; }
+.widget > header { display: flex; align-items: center; gap: 2px; min-height: 46px; padding: 0 10px 0 8px; border-radius: 12px 12px 0 0; background: var(--tint); color: #fff; cursor: grab; }
 .widget > header:active { cursor: grabbing; }
-.widget.collapsed:not(.folding) > header { border-radius: var(--inner-radius); }
+.widget.collapsed:not(.folding) > header { border-radius: 12px; }
 .folding > .widget-body { overflow: hidden; }
 .widget > header :focus-visible { outline-color: currentColor; outline-offset: -2px; }
 .widget h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
@@ -69,7 +77,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .sized { display: flex; flex-direction: column; }
 .window-height { max-height: var(--max-height); }
 .sized > header { flex: none; }
-.sized > .widget-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 0 0 var(--inner-radius) var(--inner-radius); scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
+.sized > .widget-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 0 0 12px 12px; scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
 .sized .crumb { position: sticky; z-index: 1; top: calc(-1 * var(--body-top, 16px)); } /* offsets the padding of the body */
 .sized .crumb:not(:hover) { background: var(--panel); }
 .sized :is(.notes, .note-view) { max-height: none; }
@@ -118,13 +126,14 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
   & .grip { color: light-dark(var(--tint), color-mix(in srgb, var(--tint) 60%, white)); }
 }
 
-/* Acrylic: lets the blurred background shine through. Less contrast and another brightness move it towards
-   the color of the panels, so that text stays readable on any image (checked in tests/acrylic.mjs). */
+/* Glass: mica, and "smooth" unless it is fully opaque. Lets the blurred background shine through. Less contrast and
+   another brightness move it towards the color of the panels, so that text stays readable on any image (checked in
+   tests/surfaces.mjs). */
 :root { --backdrop: blur(26px) saturate(1.8) contrast(.5) brightness(1.6); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --backdrop: blur(26px) saturate(1.8) contrast(.65) brightness(.55); } }
 :root[data-theme="dark"] { --backdrop: blur(26px) saturate(1.8) contrast(.65) brightness(.55); }
 
-[data-surface="acrylic"], [data-surface="mica"] {
+.glass {
   & .widget, & #toolbar > .button, & #toolbar > .icon-button {
     --glass: color-mix(in srgb, var(--panel) var(--opacity), transparent);
     background: var(--glass);
@@ -147,13 +156,47 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
   }
 }
 
-/* Optional for all surfaces */
+/* Paper: warm colors and a fine grain, which grain.webp holds as black and white specks of different opacity.
+   The panels take on a little of the hue of a page color or an image (lib/tone.js). Their lightness stays, so text remains readable. */
+[data-surface="paper"] {
+  --page: light-dark(#eadfcb, #1d1815);
+  --panel: light-dark(#fdf8ee, #2b2521);
+  --raised: light-dark(#f4ecdd, #372f2a);
+  --line: light-dark(#e2d6c2, #463c35);
+  --control-line: light-dark(#8c7d6b, #8d7d70);
+  --text: light-dark(#2e2620, #f0e7dc);
+  --muted: light-dark(#6b5d50, #b9aa9b);
+  --accent: light-dark(#9a4f2a, #e0a676);
+  --on-accent: light-dark(#ffffff, #2a1a0e);
+  color: var(--text);
+  &.toned {
+    --panel: light-dark(
+      color-mix(in oklab, #fdf8ee 60%, oklch(from var(--tone) .975 min(c, .03) h)),
+      color-mix(in oklab, #2b2521 45%, oklch(from var(--tone) .27 min(c, .04) h)));
+    --raised: color-mix(in oklab, var(--text) 7%, var(--panel));
+    --line: color-mix(in oklab, var(--text) 17%, var(--panel));
+  }
+  & [data-color="slate"] { --tint: #5d5650; }
+  & [data-color="orange"] { --tint: #a95d26; }
+  & [data-color="green"] { --tint: #5f7239; }
+  & [data-color="teal"] { --tint: #3a746c; }
+  & [data-color="blue"] { --tint: #4a6f92; }
+  & [data-color="violet"] { --tint: #7f5c8c; }
+  & .widget { background-image: url("grain.webp"); background-size: 240px; }
+  &:not([data-background="image"])::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("grain.webp") 0 0 / 240px; opacity: .8; pointer-events: none; }
+}
+
+/* Outline, optional for all surfaces, and shadow */
 .outlined {
   --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
-  & .widget { --inner-radius: 11px; border: 1px solid var(--edge); }
+  & .widget { outline: 1px solid var(--edge); outline-offset: -1px; } /* a border would change the size */
   & #toolbar > :is(.button, .icon-button):not(:hover) { border-color: var(--edge); }
 }
-.shadowed .widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }
+.widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }
+[data-surface="paper"] {
+  &.outlined { --edge: light-dark(rgb(110 80 40 / .2), rgb(255 235 210 / .16)); }
+  & .widget { box-shadow: 0 0 0 1px light-dark(rgb(110 80 40 / .1), rgb(255 235 210 / .06)), 0 6px 18px light-dark(rgb(110 75 35 / .13), rgb(0 0 0 / .28)); }
+}
 
 /* Bookmarks */
 .bookmarks { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -237,7 +280,8 @@ dialog header { display: flex; align-items: center; justify-content: space-betwe
 dialog h2 { margin: 0; font-size: 17px; font-weight: 600; }
 .dialog-body { display: grid; gap: 14px; padding: 16px 20px; }
 .dialog-body p { margin: 0; }
-dialog footer { display: flex; gap: 8px; padding: 12px 20px 18px; }
+dialog footer { display: flex; align-items: center; gap: 8px; padding: 12px 20px 18px; }
+dialog footer small { color: var(--muted); font-size: 12.5px; }
 .spacer { flex: 1; }
 fieldset { margin: 0; padding: 0; border: 0; }
 legend { margin-bottom: 6px; padding: 0; }
@@ -289,6 +333,43 @@ legend { margin-bottom: 6px; padding: 0; }
 .all-meds { margin-top: 12px; }
 .all-meds summary { padding: 6px 8px; border-radius: 5px; color: var(--muted); cursor: pointer; }
 .all-meds summary:hover { background: var(--raised); }
+
+/* Habits: the week moves below the name if there is little space */
+.type-habits ul { margin: 0; padding: 0; list-style: none; }
+.type-habits li { display: flex; flex-wrap: wrap; align-items: center; min-height: 38px; padding: 2px 4px 2px 8px; border-radius: 5px; }
+.type-habits li:hover { background: var(--raised); }
+.habit { position: relative; display: flex; flex: 1 1 130px; min-width: 0; }
+.habit .check { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; min-height: 34px; }
+.habit label { cursor: pointer; }
+.habit .check input { flex: none; width: 18px; height: 18px; }
+.habit .count { margin-right: 8px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.habit .edit { right: 2px; }
+.type-habits li:hover .edit { opacity: 1; }
+.type-habits li:hover .check, .habit:focus-within .check { padding-right: 34px; }
+.week { display: flex; flex: none; margin-left: auto; }
+.week > * { display: grid; place-items: center; width: 24px; height: 28px; padding: 0; border: 0; border-radius: 5px; background: none; }
+.week button { cursor: pointer; }
+.week button::before { content: ""; width: 12px; height: 12px; border: 1.5px solid var(--control-line); border-radius: 50%; }
+.week .off::before { width: 6px; height: 6px; }
+.week button:hover:enabled::before { border-color: var(--accent); }
+.week [aria-pressed="true"]::before { width: 12px; height: 12px; border-color: var(--accent); background: var(--accent); }
+.week button:disabled { cursor: default; opacity: .35; }
+.weekday-names { justify-content: flex-end; padding-right: 4px; color: var(--muted); font-size: 12px; }
+.weekday-names > * { height: 20px; }
+.weekday-names .today { color: var(--text); font-weight: 700; }
+
+/* Snippets */
+.snippets { display: grid; margin: 0; padding: 0; list-style: none; }
+.snippets li { position: relative; min-width: 0; }
+.snippets .entry { min-height: 36px; }
+.snippets .icon-copy { flex: none; width: 16px; height: 16px; color: var(--muted); }
+.snippets .entry:is(:hover, :focus-visible) .icon-copy { color: var(--accent); }
+.snippet { display: grid; min-width: 0; }
+.preview { overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.snippet-search { margin-bottom: 8px; }
+.snippet-search input { height: 36px; }
+.snippet-text { display: block; width: 100%; max-height: 50vh; padding: 8px 10px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--panel); resize: vertical; }
+
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; align-items: end; }
 .weekdays { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .doses { display: grid; gap: 6px; }
@@ -323,12 +404,21 @@ legend { margin-bottom: 6px; padding: 0; }
 /* Welcome */
 .welcome-intro { margin: 2px 8px 8px; color: var(--muted); }
 .welcome { margin: 0; padding: 0; list-style: none; }
-.welcome li { padding: 8px; border-top: 1px solid var(--line); }
-.welcome .check { font-weight: 600; cursor: pointer; }
-.welcome .check input { flex: none; }
-.welcome .done .check { color: var(--muted); font-weight: 400; }
-.welcome-text { padding: 4px 0 2px 24px; }
+.welcome li { border-top: 1px solid var(--line); }
+.welcome-row { display: flex; align-items: center; padding-left: 8px; }
+.welcome-row input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.welcome-head { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; padding: 10px 8px; border: 0; border-radius: 5px; background: none; font-weight: 600; text-align: left; cursor: pointer; }
+.welcome-head span { flex: 1; }
+.welcome-head .icon { width: 16px; height: 16px; color: var(--muted); transition: rotate .25s; }
+.welcome-head:hover .icon { color: inherit; }
+.welcome .open .welcome-head .icon { rotate: 180deg; }
+.welcome .done .welcome-head { color: var(--muted); font-weight: 400; }
+.welcome-text { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .25s ease, opacity .25s, visibility .25s; }
+.welcome .open .welcome-text { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.welcome-text > div { min-height: 0; padding: 0 8px 0 32px; overflow: hidden; }
+.welcome-text > div::after { content: ""; display: block; height: 12px; }
 .welcome-text p { margin: 0; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .welcome-text, .welcome-head .icon { transition: none; } }
 .welcome-text .button { margin-top: 8px; }
 
 /* Pomodoro */

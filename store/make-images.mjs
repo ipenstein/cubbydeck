@@ -99,6 +99,7 @@ if (what === 'art') {
   }));
 
   const place = { name: L('Freiburg', 'Oxford'), lat: 48, lon: 7.85 };
+  const photo = (name) => `data:image/jpeg;base64,${readFileSync(path.join(import.meta.dirname, `wallpapers/${name}.jpg`), 'base64')}`;
   let opened = [];
   /** columns: lists of [type, color, config, content, title] */
   const show = async (number, settings, columns, scheme, then = async () => {}, extra = {}) => {
@@ -119,10 +120,11 @@ if (what === 'art') {
       await store.importBoard({ app: 'cubbydeck', version: 2, board: { settings: s, widgets, profiles: [
         { id: 'one', name: more.names[0], icon: 'home', layouts: { [cols.length]: items }, base: cols.length },
         { id: 'two', name: more.names[1], icon: 'briefcase', layouts: {} }] }, data, folderPaths: more.folderPaths });
+      if (more.photo) await chrome.storage.local.set({ backgroundImage: more.photo });
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
       else await chrome.storage.local.remove('pomodoro');
-    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', shadow: true, ...settings }, columns, { ...extra, names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
+    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', ...settings }, columns, { ...extra, photo: extra.wallpaper && photo(extra.wallpaper), names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
     if (extra.tabs) {
       opened = await Promise.all(['garten', 'rezepte', 'musik'].map(async (host) => {
         const page = await ctx.newPage();
@@ -172,12 +174,24 @@ if (what === 'art') {
       { id: 'm3', name: L('Eisen', 'Iron'), unit: 'tablet', rhythm: 'daily', doses: { morning: 0.5 }, start: day, since: day, track: false }],
     log: { [day]: { 'm1|morning': { dose: 1, used: 1 } } } };
 
-  await show(1, { surface: 'mica', outline: true, backgroundColor: '#1f6f78' }, [
+  const week = (n) => new Date(NOW - (2 - n) * 24 * hour).toLocaleDateString('sv'); // 0 is Monday, today is Wednesday
+  const habits = { habits: [
+    { id: 'h1', name: L('Lesen', 'Reading'), rhythm: 'daily' },
+    { id: 'h2', name: L('Spaziergang', 'Walk'), rhythm: 'daily' },
+    { id: 'h3', name: L('Yoga', 'Yoga'), rhythm: 'weekdays', weekdays: [1, 3, 5] },
+    { id: 'h4', name: L('Gitarre üben', 'Guitar practice'), rhythm: 'weekly', times: 3 }],
+    log: { [week(0)]: ['h1', 'h2', 'h3', 'h4'], [week(1)]: ['h1', 'h4'], [week(2)]: ['h2'] } };
+  const snippets = { snippets: [
+    { id: 's1', title: L('Antwort: Termin bestätigen', 'Reply: confirm a date'), text: L('Vielen Dank, der Termin passt gut. Bis dann!', 'Thank you, that date works well. See you then!') },
+    { id: 's2', title: L('Gruß', 'Sign-off'), text: L('Viele Grüße und einen schönen Tag', 'Kind regards and have a nice day') },
+    { id: 's3', title: L('Kundennummer', 'Customer number'), text: '0000', hidden: true }] };
+
+  await show(1, { surface: 'mica', outline: true, background: 'image' }, [
     [clock, ['search', 'slate', {}], ['notes', 'orange', { markdown: true }, shopping]],
     [bar, ['feeds', 'green', { count: 4 }, feedData]],
     [folder(0, 'violet'), folder(1, 'orange'), folder(2, 'blue')]], 'dark', async () => {
     await p.locator('#profile-button').click();
-  }, { folderPaths, feeds });
+  }, { folderPaths, feeds, wallpaper: 'mountains' });
   await show(2, { surface: 'mica', outline: true, backgroundColor: '#5b4a8a' }, [
     [['feeds', 'orange', { count: 10 }, feedData]],
     [['parking', 'blue', {}, parked]],
@@ -185,10 +199,10 @@ if (what === 'art') {
     await p.bringToFront();
     await p.waitForTimeout(500);
   }, { folderPaths, feeds, tabs: true });
-  await show(3, { surface: 'solid', backgroundColor: '#cfe3df' }, [
+  await show(3, { surface: 'mica', outline: true, background: 'image' }, [
     [['medication', 'pink', {}, meds], ['search', 'slate', {}]],
     [['pomodoro', 'red', {}], folder(0, 'violet'), folder(1, 'green')],
-    [clock, ['notes', 'teal', { markdown: true }, shopping], folder(2, 'blue')]], 'light', undefined, { folderPaths, pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
+    [clock, ['notes', 'teal', { markdown: true }, shopping], folder(2, 'blue')]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
   await show(4, { surface: 'mica', outline: true, backgroundColor: '#24506e' }, [
     [['tools', 'teal', { }]], [['tools', 'violet', {}]], [['tools', 'orange', {}]]], 'dark', async () => {
     const tools = p.locator('.type-tools');
@@ -201,12 +215,10 @@ if (what === 'art') {
     await p.mouse.move(640, 3);
     await p.evaluate(() => document.activeElement.blur());
   }, { folderPaths });
-  await show(5, { surface: 'acrylic', opacity: 60, look: 'muted', backgroundColor: '#e2b48c' }, [
-    [clock, ['notes', 'orange', { markdown: true }, shopping]],
-    [bar, ['feeds', 'pink', { count: 4 }, feedData]],
-    [folder(1, 'green'), folder(2, 'blue'), folder(0, 'violet')]], 'light', async () => {
-    await p.getByRole('button', { name: L('Widget hinzufügen', 'Add widget'), exact: true }).click();
-  }, { folderPaths, feeds });
+  await show(5, { surface: 'paper', background: 'image' }, [
+    [clock, ['snippets', 'blue', {}, snippets], folder(0, 'violet')],
+    [bar, ['notes', 'orange', { markdown: true }, shopping]],
+    [['habits', 'green', {}, habits], folder(1, 'orange')]], 'light', undefined, { folderPaths, wallpaper: 'fog' });
 }
 await ctx.close();
 web.closeAllConnections();

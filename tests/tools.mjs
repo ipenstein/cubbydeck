@@ -16,7 +16,7 @@ const seen = (text) => widget.getByText(text).first().isVisible();
 
 await step('JSON', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Werkzeuge').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Werkzeuge', exact: true }).click();
   await p.waitForTimeout(300);
   await label('JSON').fill('{"a":[1,2],"id":12345678901234567890}');
   await press('Formatieren');

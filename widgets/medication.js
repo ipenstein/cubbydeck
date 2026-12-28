@@ -1,11 +1,12 @@
 import { h, t, icon, iconButton, field, checkbox, select } from '../lib/dom.js';
 import { formDialog, FormError, guard, toast } from '../lib/ui.js';
+import { addDays, toDate, toDay } from '../lib/days.js';
 import * as med from '../lib/medication.js';
 
 const lang = chrome.i18n.getUILanguage();
-const today = () => med.toDay(new Date());
-const dayText = (day) => new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'numeric' }).format(med.toDate(day));
-const fullDay = (day) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(med.toDate(day));
+const today = () => toDay(new Date());
+const dayText = (day) => new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'numeric' }).format(toDate(day));
+const fullDay = (day) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(toDate(day));
 const weekdayName = (n) => new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(new Date(2024, 0, 7 + n)); // a Sunday
 const number = (n) => med.formatAmount(n, lang);
 const quantity = (n, unit) => `${number(n)} ${t(`unit_${unit}_${n > 0 && n <= 1 ? 'one' : 'many'}`)}`;
@@ -272,7 +273,7 @@ export default {
 
     function paint() {
       const now = new Date();
-      const current = med.toDay(now);
+      const current = toDay(now);
       const day = chosenDay ?? current;
       const isToday = day === current;
       const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -295,9 +296,9 @@ export default {
 
       const show = (target) => { chosenDay = target >= today() ? null : target; paint(); };
       const parts = [h('div', { class: 'day-bar' },
-        iconButton('back', t('previousDay'), () => show(med.addDays(day, -1)), { dataset: { key: 'previous' } }),
+        iconButton('back', t('previousDay'), () => show(addDays(day, -1)), { dataset: { key: 'previous' } }),
         h('strong', {}, isToday ? t('todayIs', dayText(day)) : dayText(day)),
-        iconButton('next', t('nextDay'), () => show(med.addDays(day, 1)), { disabled: isToday, dataset: { key: 'next' } }))];
+        iconButton('next', t('nextDay'), () => show(addDays(day, 1)), { disabled: isToday, dataset: { key: 'next' } }))];
 
       const past = isToday && med.openPastDay(data, current);
       if (past) {

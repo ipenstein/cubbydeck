@@ -117,7 +117,7 @@ await step('settings', async () => {
 });
 await step('add widget', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Lesezeichen').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Lesezeichen', exact: true }).click();
   const d = p.locator('dialog');
   await d.getByRole('combobox', { name: /^Ordner/ }).selectOption('new');
   await d.getByRole('button', { name: 'Hinzufügen' }).click();

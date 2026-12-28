@@ -54,7 +54,7 @@ const same = async (expected, name) => ok(JSON.stringify(await titles()) === JSO
 
 await step('add', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Feeds').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Feeds', exact: true }).click();
   await p.waitForTimeout(300);
   await add(`${base}/leer`);
   ok(await dialog.getByText('kein RSS- oder Atom-Feed').isVisible(), 'page without a feed');
