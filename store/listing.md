@@ -8,19 +8,29 @@ Zum Übertragen ins [Entwickler-Dashboard](https://chrome.google.com/webstore/de
 
 ## Beschreibung (Deutsch)
 
+```text
 Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet ruhige, kontraststarke Oberflächen mit durchdachten Werkzeugen für deinen Alltag und deine Entwicklung – frei konfigurierbar per Drag-and-Drop und mit Fokus auf maximale Lesbarkeit.
 
 ✨ Highlights & Widgets im Überblick:
 
 • Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl und drei wählbaren Oberflächen, vom durchscheinenden Mica bis zum warmen Papier.
-• Profile: Lege getrennte Boards an, zum Beispiel für Arbeit und Privates, und wechsle oben rechts mit einem Klick zwischen ihnen.
-• Medikamente & Einnahmeplan: Behalte deine täglichen Einnahmen nach Tageszeit sortiert im Blick, hake einzelne Dosen oder ganze Zeitblöcke ab und verwalte deinen Bestand.
-• Gewohnheiten: Hake ab, was du regelmäßig tun möchtest, und sieh auf einen Blick, wie deine Woche läuft.
-• Kleine Entwicklerwerkzeuge: Formatiere JSON, teste einen regulären Ausdruck oder prüfe den Kontrast zweier Farben, ohne dafür eine andere Seite zu öffnen.
-• Tab-Parkplatz: Räume deine Tableiste auf, indem du offene Tabs samt Tab-Gruppen zwischenparkst und bei Bedarf wiederherstellst.
-• Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
-• Textbausteine: Bewahre häufig gebrauchte Texte auf und kopiere sie mit einem Klick.
+
 • Lesezeichen & App-Launcher: Organisiere deine wichtigsten Links übersichtlich als Liste, Kacheln oder kompaktes App-Raster.
+
+• Tab-Parkplatz: Räume deine Tableiste auf, indem du offene Tabs samt Tab-Gruppen zwischenparkst und bei Bedarf wiederherstellst.
+
+• Kleine Entwicklerwerkzeuge: Formatiere JSON, teste einen regulären Ausdruck oder prüfe den Kontrast zweier Farben, ohne dafür eine andere Seite zu öffnen.
+
+• Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
+
+• Textbausteine: Bewahre häufig gebrauchte Texte auf und kopiere sie mit einem Klick.
+
+• Profile: Lege getrennte Boards an, zum Beispiel für Arbeit und Privates, und wechsle oben rechts mit einem Klick zwischen ihnen.
+
+• Medikamente & Einnahmeplan: Behalte deine täglichen Einnahmen nach Tageszeit sortiert im Blick, hake einzelne Dosen oder ganze Zeitblöcke ab und verwalte deinen Bestand.
+
+• Gewohnheiten: Hake ab, was du regelmäßig tun möchtest, und sieh auf einen Blick, wie deine Woche läuft.
+
 • Pomodoro, Feeds & Wetter: Bleib fokussiert mit dem integrierten Pomodoro-Timer (inkl. Hintergrundgeräuschen), lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Wetter (Open-Meteo) und Suche im Blick.
 
 🔒 Fokus auf Geschwindigkeit & Privatsphäre:
@@ -28,22 +38,33 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 CubbyDeck arbeitet ohne Account, Werbung, Tracking oder eigenen Server. Deine Widget-Inhalte werden verschlüsselt lokal in deinem Browser-Profil gespeichert und lassen sich jederzeit als Datei exportieren.
 
 Hinweis: Das Medikamenten-Widget dient ausschließlich als persönliche Gedächtnisstütze. Es sendet keine aktiven Erinnerungen, prüft keine Dosierungen oder Wechselwirkungen und ersetzt keine ärztliche Beratung.
+```
 
 ## Beschreibung (Englisch)
 
+```text
 Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-contrast surfaces with practical everyday and developer utilities—built for effortless readability and fully customizable via drag-and-drop.
 
 ✨ Key Features & Widgets:
 
 • Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count and three surface styles, from translucent mica to warm paper.
-• Profiles: Set up separate boards, for example for work and private life, and switch between them with one click at the top right.
-• Medication Tracker: Keep track of your daily schedule organized by time of day, check off individual doses or entire time slots at once, and monitor your stock.
-• Habits: Tick off what you want to do regularly and see at a glance how your week is going.
-• Small Developer Tools: Format JSON, test a regular expression, or check the contrast of two colors without opening another site.
-• Tab Parking: Declutter your browser by parking open tabs along with their tab groups and restoring them whenever you need them.
-• Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
-• Snippets: Keep texts you often need and copy them with one click.
+
 • Bookmarks & App Launcher: Keep your favorite sites organized as a list, tiles, or a compact icon grid.
+
+• Tab Parking: Declutter your browser by parking open tabs along with their tab groups and restoring them whenever you need them.
+
+• Small Developer Tools: Format JSON, test a regular expression, or check the contrast of two colors without opening another site.
+
+• Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
+
+• Snippets: Keep texts you often need and copy them with one click.
+
+• Profiles: Set up separate boards, for example for work and private life, and switch between them with one click at the top right.
+
+• Medication Tracker: Keep track of your daily schedule organized by time of day, check off individual doses or entire time slots at once, and monitor your stock.
+
+• Habits: Tick off what you want to do regularly and see at a glance how your week is going.
+
 • Pomodoro, Feeds & Weather: Stay focused with a built-in Pomodoro timer (with ambient sounds), follow RSS/Atom feeds chronologically, and keep the time, current weather (Open-Meteo), and search at hand.
 
 🔒 Fast & Privacy-First:
@@ -51,6 +72,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 CubbyDeck runs without accounts, ads, analytics, or a server of our own. Your widget contents are stored encrypted inside your browser profile and can be exported or imported as a file anytime.
 
 Disclaimer: The medication widget is strictly a personal memory aid. It does not send active reminders, check dosages or interactions, and does not replace professional medical advice.
+```
 
 ## Datenschutz-Tab (auf Englisch eintragen)
 
