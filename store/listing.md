@@ -84,7 +84,7 @@ CubbyDeck replaces the new tab page with a personal start page on which users ar
 
 | Permission | Justification |
 | --- | --- |
-| `bookmarks` | The board shows the bookmark folders the user chooses. The user can add, edit and delete bookmarks there. |
+| `bookmarks` | The board shows the bookmark folders the user chooses. The user can add, edit, move and delete bookmarks and folders there. |
 | `storage` | Stores the board, its settings and the contents of the widgets on the device. |
 | `unlimitedStorage` | Keeps Chrome from evicting the encryption key and the user's contents when disk space runs low, and leaves room for a background image. |
 | `favicon` | Shows the icons of bookmarks from the browser's own cache instead of requesting them from the web. |

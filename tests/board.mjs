@@ -77,7 +77,8 @@ await step('external change', async () => {
   ok(await W('Home').getByText('Von außen').isVisible(), 'bookmark saved in folder appears');
 });
 await step('add bookmark', async () => {
-  await W('Home').getByRole('button', { name: 'Lesezeichen hinzufügen' }).click();
+  await W('Home').getByRole('button', { name: 'Lesezeichen oder Ordner hinzufügen' }).click();
+  await p.locator('.menu.popup:popover-open').getByRole('button', { name: 'Lesezeichen' }).click();
   const d = p.locator('dialog');
   await d.getByLabel('Adresse').fill('not a url');
   await d.getByRole('button', { name: 'Hinzufügen' }).click();

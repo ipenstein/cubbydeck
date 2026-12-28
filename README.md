@@ -21,7 +21,7 @@ After changing the code, click the reload button of the extension on `chrome://e
 ## How it works
 
 - There is no build step and no dependency, only the tests need Playwright.
-- Bookmarks stay in the browser. A bookmark widget shows a folder.
+- Bookmarks stay in the browser. A bookmark widget shows a folder, sorts it by drag and drop and manages its subfolders.
 - The number of columns follows the width of the window or is fixed. Each profile remembers an arrangement per number of columns. Widgets can span several columns (`lib/layout.js`).
 - Everything is stored in `chrome.storage.local` (structure: `lib/store.js`). The contents of widgets, the place for the weather, weather data and cached feeds are encrypted with AES-GCM (`lib/vault.js`). The key can't be extracted and is kept in IndexedDB of the same browser profile, so this doesn't protect against someone with full access to your user account. Layout, settings, names of profiles and background images are not encrypted. Exported boards are readable.
 - Profiles share one pool of widgets, their arrangements tell which belong to them (`lib/board.js`). `getState()` and `update()` in `lib/store.js` only show the current profile. Copying a profile copies its widgets with their contents, except those marked as `shareable` (medication, habits, snippets, parked tabs, feeds), which both profiles then use.
@@ -51,7 +51,7 @@ Weather service and search engine are simulated. `node weather.mjs real` asks th
 
 | Permission | Used for |
 | --- | --- |
-| `bookmarks` | Show folders, add, change and delete bookmarks |
+| `bookmarks` | Show folders, add, change, move and delete bookmarks and folders |
 | `storage` | Save the board and the contents of widgets |
 | `unlimitedStorage` | Keeps Chrome from deleting the key and the data when disk space is low |
 | `favicon` | Icons of bookmarks from the browser cache |

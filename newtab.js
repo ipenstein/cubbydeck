@@ -1,7 +1,7 @@
 import { h, t, icon, iconButton, field, checkbox, select, translatePage } from './lib/dom.js';
 import { folderPicker } from './lib/bookmarks.js';
 import { placePicker } from './lib/place-picker.js';
-import { formDialog, FormError, guard, toast } from './lib/ui.js';
+import { formDialog, FormError, guard, moveInMenu, toast } from './lib/ui.js';
 import { initTooltips } from './lib/tooltip.js';
 import { openBoardSettings } from './settings.js';
 import { imageTone } from './lib/tone.js';
@@ -80,6 +80,7 @@ function mount(widget) {
       title.textContent = text;
       el.setAttribute('aria-label', text);
     },
+    replaceFolders: store.replaceFolders,
     setActions: (...els) => actions.replaceChildren(...els),
     openSettings: () => openWidgetSettings(id),
   };
@@ -612,25 +613,6 @@ const widgetButtons = (onPick) => h('div', { class: 'widget-list' }, Object.valu
   return h('button', { type: 'button', onclick: () => onPick(def.type), 'aria-label': t(def.label), 'aria-description': about },
     icon(def.icon), h('span', {}, t(def.label), h('small', {}, about)));
 }));
-
-/** Arrow keys walk through the buttons of a menu, left and right switch between its columns. */
-function moveInMenu(event) {
-  if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
-    const from = document.activeElement;
-    const beside = [...from.parentElement.children].find((el) => el.offsetTop === from.offsetTop
-      && (event.key === 'ArrowRight' ? el.offsetLeft > from.offsetLeft : el.offsetLeft < from.offsetLeft));
-    if (!beside || !from.closest('.widget-list')) return;
-    event.preventDefault();
-    beside.focus();
-    return;
-  }
-  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-  if (!step) return;
-  event.preventDefault();
-  const buttons = [...event.currentTarget.querySelectorAll('button')];
-  const from = buttons.indexOf(document.activeElement);
-  buttons.at((from < 0 && step < 0 ? -1 : from + step) % buttons.length).focus();
-}
 
 /** Right-clicking the background offers new widgets, which land where the click was. */
 function buildContextMenu() {

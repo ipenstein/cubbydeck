@@ -21,7 +21,7 @@ const shows = async (l, t) => {
 await step('header', async () => {
   for (const n of [
     'Verschieben (Pfeiltasten möglich)',
-    'Lesezeichen hinzufügen',
+    'Lesezeichen oder Ordner hinzufügen',
     'Widget einstellen',
     'Einklappen',
     'Widget entfernen',

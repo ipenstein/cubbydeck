@@ -1,51 +1,9 @@
-import { h, t, icon, iconButton, field } from '../lib/dom.js';
-import { getFolder, nameOf, onBookmarksChanged, parseUrl } from '../lib/bookmarks.js';
+import { h, t, icon, iconButton } from '../lib/dom.js';
+import { getFolder, nameOf, onBookmarksChanged } from '../lib/bookmarks.js';
+import { acceptDrops, makeDraggable } from '../lib/bookmark-drag.js';
+import { addEntry, editEntry } from '../lib/bookmark-edit.js';
 import { bookmarkLink } from '../lib/links.js';
-import { formDialog, guard, toast } from '../lib/ui.js';
-
-function bookmarkForm(node) {
-  const title = h('input', { type: 'text', value: node?.title ?? '' });
-  const url = h('input', { type: 'url', value: node?.url ?? '', placeholder: 'https://' });
-  return {
-    content: [field(t('address'), url), field(t('title'), title)],
-    values: () => {
-      const href = parseUrl(url.value);
-      return { url: href, title: title.value.trim() || new URL(href).hostname || href };
-    },
-  };
-}
-
-function addBookmark(parentId) {
-  const form = bookmarkForm();
-  formDialog({
-    title: t('addBookmark'),
-    content: form.content,
-    submit: t('add'),
-    onSubmit: () => chrome.bookmarks.create({ parentId, ...form.values() }),
-  });
-}
-
-function editBookmark(node) {
-  const form = bookmarkForm(node);
-  formDialog({
-    title: t('editBookmark'),
-    content: form.content,
-    submit: t('save'),
-    onSubmit: () => chrome.bookmarks.update(node.id, form.values()),
-    extra: { label: t('delete'), run: async () => {
-      const [{ parentId, index, title, url }] = await chrome.bookmarks.get(node.id);
-      await chrome.bookmarks.remove(node.id);
-      toast(t('bookmarkDeleted', nameOf(node)), {
-        label: t('undo'),
-        run: async () => {
-          // The folder may have become shorter in the meantime.
-          const { length } = await chrome.bookmarks.getChildren(parentId);
-          await chrome.bookmarks.create({ parentId, index: Math.min(index, length), title, url });
-        },
-      });
-    } },
-  });
-}
+import { guard, popupMenu } from '../lib/ui.js';
 
 export default {
   type: 'bookmarks',
@@ -60,19 +18,27 @@ export default {
       options: [['list', 'viewList'], ['tiles', 'viewTiles'], ['icons', 'viewIcons']] },
     { key: 'newTab', type: 'checkbox', label: 'openNewTab', default: false },
   ],
-  async render({ body, config, setTitle, setActions, openSettings }) {
+  async render({ body, config, setTitle, setActions, openSettings, replaceFolders }) {
     let currentId = config.folderId;
+    let shown = null; // folder on display, with its children
     let run = 0;
+
+    const menu = popupMenu(t('addEntry'), [
+      ['bookmark', t('bookmark'), () => addEntry(currentId, false)],
+      ['folder', t('folder'), () => addEntry(currentId, true)],
+    ]);
 
     const item = (node) => {
       const label = h('span', { class: 'label' }, nameOf(node));
-      if (!node.url) {
-        return h('li', {}, h('button', { type: 'button', class: 'entry', 'data-tip': true, onclick: () => open(node.id) },
-          icon('folder'), label));
-      }
-      const link = bookmarkLink(node, config.newTab, label);
-      link.classList.add('entry');
-      return h('li', {}, link, iconButton('edit', t('editNamed', nameOf(node)), () => editBookmark(node), { class: 'icon-button edit' }));
+      const entry = node.url
+        ? bookmarkLink(node, config.newTab, label)
+        : h('button', { type: 'button', 'data-tip': true, onclick: () => open(node.id) }, icon('folder'), label);
+      entry.classList.add('entry');
+      if (node.unmodifiable) return h('li', {}, entry);
+      const li = h('li', {}, entry, iconButton('edit', t('editNamed', nameOf(node)),
+        () => guard(() => editEntry(node, replaceFolders)), { class: 'icon-button edit' }));
+      makeDraggable(li, node);
+      return li;
     };
 
     async function open(id) {
@@ -91,6 +57,7 @@ export default {
         folder = root;
         currentId = config.folderId;
       }
+      shown = folder;
       if (!root) {
         setActions();
         body.replaceChildren(h('div', { class: 'empty' }, h('p', {}, t('folderMissing')),
@@ -98,7 +65,9 @@ export default {
         return;
       }
       setTitle(nameOf(root));
-      setActions(iconButton('plus', t('addBookmark'), () => addBookmark(currentId)));
+      const add = iconButton('plus', t('addEntry'));
+      menu.attach(add);
+      setActions(add);
       const parts = [];
       if (folder.id !== root.id) {
         const [parent] = await chrome.bookmarks.get(folder.parentId);
@@ -112,7 +81,9 @@ export default {
       body.replaceChildren(...parts);
     }
 
+    acceptDrops(body, () => shown);
     await refresh();
-    return onBookmarksChanged(() => guard(refresh));
+    const unsubscribe = onBookmarksChanged(() => guard(refresh));
+    return () => { unsubscribe(); menu.remove(); };
   },
 };

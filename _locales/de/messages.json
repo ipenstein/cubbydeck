@@ -202,7 +202,7 @@
     "message": "Ein Ordner deiner Lesezeichen als Liste, Kacheln oder Icons."
   },
   "widgetBookmarksLong": {
-    "message": "Zeigt einen Ordner aus den Lesezeichen deines Browsers. Was du hier änderst, ändert sich auch dort und umgekehrt."
+    "message": "Zeigt einen Ordner aus den Lesezeichen deines Browsers. Was du hier änderst, ändert sich auch dort und umgekehrt. Einträge sortierst du mit der Maus. Ziehst du sie auf einen Ordner oder in ein anderes Lesezeichen-Widget, wandern sie dorthin."
   },
   "widgetSearch": {
     "message": "Suche"
@@ -1779,6 +1779,66 @@
     "placeholders": {
       "p1": {
         "content": "$1"
+      }
+    }
+  },
+  "addEntry": {
+    "message": "Lesezeichen oder Ordner hinzufügen"
+  },
+  "bookmark": {
+    "message": "Lesezeichen"
+  },
+  "addFolder": {
+    "message": "Ordner hinzufügen"
+  },
+  "editFolder": {
+    "message": "Ordner bearbeiten"
+  },
+  "folderName": {
+    "message": "Name des Ordners"
+  },
+  "deleteFolder": {
+    "message": "Ordner löschen"
+  },
+  "position": {
+    "message": "Position"
+  },
+  "moveForward": {
+    "message": "Nach vorne"
+  },
+  "moveBack": {
+    "message": "Nach hinten"
+  },
+  "positionOf": {
+    "message": "$n$ von $count$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "deleteFolderText": {
+    "message": "„$name$“ wird mit seinem ganzen Inhalt aus deinem Browser gelöscht. Einträge darin: $count$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkMoved": {
+    "message": "„$name$“ nach „$folder$“ verschoben",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
       }
     }
   }

@@ -202,7 +202,7 @@
     "message": "A folder of your bookmarks as a list, tiles or icons."
   },
   "widgetBookmarksLong": {
-    "message": "Shows a folder from the bookmarks of your browser. What you change here changes there too, and the other way round."
+    "message": "Shows a folder from the bookmarks of your browser. What you change here changes there too, and the other way round. Drag entries to sort them. Dropped on a folder or in another bookmark widget, they move there."
   },
   "widgetSearch": {
     "message": "Search"
@@ -1779,6 +1779,66 @@
     "placeholders": {
       "p1": {
         "content": "$1"
+      }
+    }
+  },
+  "addEntry": {
+    "message": "Add bookmark or folder"
+  },
+  "bookmark": {
+    "message": "Bookmark"
+  },
+  "addFolder": {
+    "message": "Add folder"
+  },
+  "editFolder": {
+    "message": "Edit folder"
+  },
+  "folderName": {
+    "message": "Folder name"
+  },
+  "deleteFolder": {
+    "message": "Delete folder"
+  },
+  "position": {
+    "message": "Position"
+  },
+  "moveForward": {
+    "message": "Move forward"
+  },
+  "moveBack": {
+    "message": "Move back"
+  },
+  "positionOf": {
+    "message": "$n$ of $count$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "deleteFolderText": {
+    "message": "“$name$” will be deleted from your browser with everything in it. Entries inside: $count$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkMoved": {
+    "message": "“$name$” moved to “$folder$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
       }
     }
   }
