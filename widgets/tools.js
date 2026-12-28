@@ -61,6 +61,72 @@ function base64() {
   return { elements: [block(plain), block(encoded), info] };
 }
 
+/** Time from now in words, such as "in 3 hours". */
+const fromNow = (date) => new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(...tools.distance(date.getTime() - Date.now()));
+
+function jwt() {
+  const text = area(t('jwtInput'), 5);
+  const info = status();
+  const output = h('div', { class: 'tool-panel' });
+  const block = (label, json) => h('div', {}, h('p', { class: 'tool-status' }, label),
+    h('div', { class: 'tool-copy' }, h('pre', { class: 'tool-code' }, json), iconButton('copy', t('copyNamed', label), () => copy(json))));
+  const update = () => {
+    const token = tools.parseJwt(text.value);
+    output.replaceChildren();
+    const say = (message, bad = false) => {
+      info.textContent = message;
+      info.classList.toggle('bad', bad);
+    };
+    if (!token) return say(text.value.trim() ? t('jwtInvalid') : '', true);
+    if (token.encrypted) return say(t('jwtEncrypted'), true);
+    const [expires, starts, issued] = ['exp', 'nbf', 'iat'].map((name) => tools.claimDate(token.claims[name]));
+    if (expires && expires <= Date.now()) say(t('jwtExpired', fromNow(expires)), true);
+    else if (starts && starts > Date.now()) say(t('jwtNotYet', fromNow(starts)), true);
+    else say(expires ? t('jwtExpires', fromNow(expires)) : t('jwtNoExpiry'));
+    const format = (date) => new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'medium' }).format(date);
+    const times = [[t('jwtIssued'), issued], [t('jwtFrom'), starts], [t('jwtUntil'), expires]].filter(([, date]) => date);
+    if (times.length) output.append(results(times.map(([label, date]) => [label, format(date)])));
+    output.append(block('Header', token.header), block('Payload', token.payload), h('p', { class: 'tool-status' }, t('jwtUnchecked')));
+  };
+  text.addEventListener('input', update);
+  return { elements: [text, info, output] };
+}
+
+function generator() {
+  const check = (label, checked) => {
+    const input = h('input', { type: 'checkbox', checked, onchange: () => newPassword() });
+    return { input, el: h('label', { class: 'check' }, input, label) };
+  };
+  const length = h('input', { type: 'range', min: 8, max: 64, value: 20, 'aria-label': t('passwordLength') });
+  const shown = h('output', {});
+  const upper = check(t('passwordUpper'), true);
+  const digits = check(t('passwordDigits'), true);
+  const symbols = check(t('passwordSymbols'), true);
+  const unambiguous = check(t('passwordUnambiguous'), false);
+  const password = h('output', { class: 'tool-text tool-password', 'aria-label': t('password') });
+  const strength = status();
+  const uuids = h('div', {});
+  function newPassword() {
+    const { text, bits } = tools.password({ length: Number(length.value), upper: upper.input.checked, digits: digits.input.checked, symbols: symbols.input.checked, unambiguous: unambiguous.input.checked });
+    password.textContent = text;
+    shown.textContent = length.value;
+    strength.textContent = t(bits < 60 ? 'passwordWeak' : bits < 80 ? 'passwordGood' : 'passwordStrong', bits);
+  }
+  const newUuids = () => uuids.replaceChildren(results([['UUID v4', crypto.randomUUID()], ['UUID v7', tools.uuid7()]]));
+  length.addEventListener('input', newPassword);
+  newPassword();
+  newUuids();
+  return { elements: [
+    h('div', { class: 'tool-copy' }, password, iconButton('copy', t('copyNamed', t('password')), () => copy(password.textContent))),
+    strength,
+    h('div', { class: 'field' }, h('span', {}, t('passwordLength')), h('div', { class: 'range' }, length, shown)),
+    h('div', { class: 'password-options' }, upper.el, digits.el, symbols.el, unambiguous.el),
+    h('div', { class: 'tool-buttons' }, button(t('passwordNew'), newPassword)),
+    h('p', { class: 'tool-status size-title' }, 'UUID'),
+    uuids, h('p', { class: 'tool-status' }, t('uuidHint')),
+    h('div', { class: 'tool-buttons' }, button(t('uuidNew'), newUuids))] };
+}
+
 function url() {
   const text = area(t('urlInput'));
   const info = status();
@@ -340,7 +406,7 @@ function time() {
     output.replaceChildren(results([
       [t('timeLocal'), format()], ['UTC', format('UTC')], ['ISO', date.toISOString()],
       ['Unix (s)', String(Math.floor(date.getTime() / 1000))], ['Unix (ms)', String(date.getTime())],
-      [t('timeDistance'), new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(...tools.distance(date.getTime() - Date.now()))],
+      [t('timeDistance'), fromNow(date)],
     ]));
   };
   const now = () => {
@@ -352,7 +418,7 @@ function time() {
   return { elements: [h('div', { class: 'color-line' }, text, button(t('now'), now)), info, output] };
 }
 
-const TOOLS = { json: ['JSON', json], base64: ['Base64', base64], url: ['URL', url], regex: ['Regex', regex], size: ['px/rem', size], color: [t('color'), color], contrast: [t('contrastTool'), contrast], time: [t('timeTool'), time] };
+const TOOLS = { json: ['JSON', json], base64: ['Base64', base64], jwt: ['JWT', jwt], url: ['URL', url], regex: ['Regex', regex], generator: [t('generatorTool'), generator], size: ['px/rem', size], color: [t('color'), color], contrast: [t('contrastTool'), contrast], time: [t('timeTool'), time] };
 
 export default {
   type: 'tools',

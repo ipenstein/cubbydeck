@@ -1081,7 +1081,7 @@
     "message": "Kleine Helfer für Webentwicklung, etwa JSON und Farben."
   },
   "widgetToolsLong": {
-    "message": "Zum Formatieren, Umrechnen und Prüfen, zum Beispiel von JSON, Zeitstempeln oder Farbkontrasten. Alles wird auf deinem Rechner berechnet und nicht gespeichert."
+    "message": "Zum Formatieren, Umrechnen, Prüfen und Erzeugen, zum Beispiel von JSON, Farbkontrasten oder Passwörtern. Alles wird auf deinem Rechner berechnet und nicht gespeichert."
   },
   "copy": {
     "message": "Kopieren"
@@ -1841,5 +1841,107 @@
         "content": "$2"
       }
     }
+  },
+  "generatorTool": {
+    "message": "Generator"
+  },
+  "password": {
+    "message": "Passwort"
+  },
+  "passwordLength": {
+    "message": "Länge"
+  },
+  "passwordUpper": {
+    "message": "Großbuchstaben"
+  },
+  "passwordDigits": {
+    "message": "Ziffern"
+  },
+  "passwordSymbols": {
+    "message": "Sonderzeichen"
+  },
+  "passwordUnambiguous": {
+    "message": "Ohne I, l, 1, O und 0"
+  },
+  "passwordWeak": {
+    "message": "Eher schwach, rund $P1$ Bit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordGood": {
+    "message": "Gut, rund $P1$ Bit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordStrong": {
+    "message": "Sehr stark, rund $P1$ Bit",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordNew": {
+    "message": "Neues Passwort"
+  },
+  "uuidNew": {
+    "message": "Neue UUIDs"
+  },
+  "uuidHint": {
+    "message": "v4 ist rein zufällig. v7 beginnt mit der Uhrzeit und lässt sich dadurch zeitlich sortieren."
+  },
+  "jwtInput": {
+    "message": "JSON Web Token"
+  },
+  "jwtInvalid": {
+    "message": "Das ist kein lesbares JWT."
+  },
+  "jwtEncrypted": {
+    "message": "Dieses Token ist verschlüsselt und lässt sich ohne Schlüssel nicht lesen."
+  },
+  "jwtExpired": {
+    "message": "Abgelaufen: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jwtExpires": {
+    "message": "Läuft ab: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jwtNotYet": {
+    "message": "Gilt noch nicht, erst $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jwtNoExpiry": {
+    "message": "Ohne Ablaufzeit"
+  },
+  "jwtIssued": {
+    "message": "Ausgestellt"
+  },
+  "jwtFrom": {
+    "message": "Gültig ab"
+  },
+  "jwtUntil": {
+    "message": "Gültig bis"
+  },
+  "jwtUnchecked": {
+    "message": "Die Signatur wird nicht geprüft. Ob das Token echt ist, zeigt das Werkzeug also nicht."
   }
 }

@@ -40,6 +40,58 @@ await step('Base64', async () => {
   ok(await seen('enthält Binärdaten'), 'says if it is no text');
 });
 
+await step('JWT', async () => {
+  await tab('JWT');
+  const field = label('JSON Web Token');
+  const token = (claims) => [{ alg: 'HS256', typ: 'JWT' }, claims].map((x) => Buffer.from(JSON.stringify(x)).toString('base64url')).join('.') + '.c2ln';
+  const now = Math.floor(Date.now() / 1000);
+  await field.fill(token({ sub: 'jwt-geheim', name: '<b>Jörg</b>', iat: now - 60, exp: now + 7230 }));
+  ok(await seen('Läuft ab: in 2 Stunden'), 'time left', await widget.locator('.tool-status').first().textContent());
+  ok((await widget.locator('.tool-code').last().textContent()).includes('"name": "<b>Jörg</b>"'), 'shows the payload as text');
+  ok(await seen('Die Signatur wird nicht geprüft'), 'says that the signature is not checked');
+  await press('Header kopieren');
+  ok((await clipboard()) === '{\n  "alg": "HS256",\n  "typ": "JWT"\n}', 'copies the header');
+  await field.fill(token({ exp: now - 7230 }));
+  ok((await seen('Abgelaufen: vor 2 Stunden')) && (await widget.locator('.tool-status.bad').count()) === 1, 'expired');
+  await field.fill(token({ nbf: now + 7230 }));
+  ok(await seen('Gilt noch nicht, erst in 2 Stunden'), 'not valid yet');
+  await field.fill(token({}));
+  ok((await seen('Ohne Ablaufzeit')) && (await widget.locator('dd').count()) === 0, 'no times');
+  await field.fill('kein.token.hier');
+  ok((await seen('Das ist kein lesbares JWT')) && (await widget.locator('.tool-code').count()) === 0, 'no token');
+  await field.fill('');
+  ok(!(await widget.locator('.tool-status').first().isVisible()), 'empty is no error');
+  await field.fill(token({ sub: 'jwt-geheim' }));
+});
+
+let password;
+await step('generator', async () => {
+  await tab('Generator');
+  const shown = () => label('Passwort').textContent();
+  password = await shown();
+  ok(password.length === 20 && (await seen(/Sehr stark, rund 12\d Bit/)), 'starts with a strong one', await widget.locator('.tool-status').first().textContent());
+  await press('Passwort kopieren');
+  ok((await clipboard()) === password, 'copies');
+  await press('Neues Passwort');
+  ok((await shown()) !== password, 'makes a new one');
+  await label('Länge').fill('8');
+  ok((await shown()).length === 8 && (await seen('Eher schwach')), 'short is weak');
+  await label('Großbuchstaben').uncheck();
+  await label('Sonderzeichen').uncheck();
+  ok(/^[a-z\d]{8}$/.test(await shown()), 'only the chosen kinds', await shown());
+  const uuids = () => widget.locator('dd').allTextContents();
+  const [v4, v7] = await uuids();
+  ok(/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab]/.test(v4) && /^[\da-f]{8}-[\da-f]{4}-7[\da-f]{3}-[89ab]/.test(v7), 'both versions', `${v4} ${v7}`);
+  await press('Neue UUIDs');
+  const next = await uuids();
+  ok(next[0] !== v4 && next[1] > v7, 'v7 sorts by time');
+  await press('UUID v4 kopieren');
+  ok((await clipboard()) === next[0], 'copies a UUID');
+  await press('Werkzeug zurücksetzen');
+  ok((await shown()).length === 20 && (await label('Großbuchstaben').isChecked()), 'reset');
+  password = await shown();
+});
+
 await step('URL', async () => {
   await tab('URL');
   const field = label('Adresse, Parameter oder Text');
@@ -200,7 +252,7 @@ await step('switching', async () => {
   ok((await label('JSON').inputValue()) === '{"a": 1,}', 'input is kept while switching');
   await tab('Farbe');
   const stored = await p.evaluate(async () => JSON.stringify(await chrome.storage.local.get(null)));
-  ok(!stored.includes('rebecca') && !stored.includes('SGFsbG8') && !stored.includes('12345678901234567890'), 'nothing typed in is stored');
+  ok(!stored.includes('rebecca') && !stored.includes(password) && !stored.includes('jwt-geheim') && !stored.includes('eyJ') && !stored.includes('SGFsbG8') && !stored.includes('12345678901234567890'), 'nothing typed in is stored');
   await p.reload();
   await p.waitForTimeout(400);
   ok((await widget.getByRole('tab', { name: 'Farbe' }).getAttribute('aria-selected')) === 'true', 'remembers the tool');

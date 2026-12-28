@@ -527,6 +527,9 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .contrast-table .pass { color: light-dark(#23672b, #8fd694); }
 .contrast-table .fail { color: var(--danger); }
 .contrast-table :is(td, th):first-child { padding-left: 0; }
+.tool-code { max-height: 40vh; margin: 4px 0 0; padding: 8px 40px 8px 10px; overflow: auto; border-radius: 6px; background: var(--raised); font: 13px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tool-password { display: block; min-height: 38px; overflow-wrap: anywhere; user-select: all; }
+.password-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; }
 .contrast-better { margin-top: 14px; }
 
 /* Feeds */
