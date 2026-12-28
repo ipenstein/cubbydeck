@@ -12,7 +12,7 @@ const stored = (title) => p.evaluate(async (name) => {
   return (await chrome.bookmarks.getChildren(hit.id)).map((n) => n.title);
 }, title);
 const wait = (ms = 250) => p.waitForTimeout(ms);
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const undo = () => p.locator('.toast').last().getByRole('button', { name: 'Rückgängig' }).click();
 const edit = async (w, n) => { await li(w, n).hover(); await li(w, n).locator('.edit').click(); await dialog.waitFor(); };
 /** Drags to a place in the target, given as shares of its size. Returns the class that shows the landing place. */

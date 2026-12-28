@@ -1,6 +1,6 @@
 import { start, ok, step } from './helpers.mjs';
 const { ctx, p, errors } = await start('f');
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const LONG = 'Ein sehr langer Lesezeichentitel hier';
 const tip = p.locator('.tooltip');
 const vis = () => tip.isVisible();

@@ -70,8 +70,8 @@ await step('without a header', async () => {
   const setHeader = async (on) => {
     await W(L).hover();
     await W(L).getByRole('button', { name: 'Widget einstellen' }).click();
-    await p.locator('dialog').getByLabel('Kopfzeile anzeigen').setChecked(on);
-    await p.locator('dialog').getByRole('button', { name: 'Speichern' }).click();
+    await p.locator('dialog[open]').getByLabel('Kopfzeile anzeigen').setChecked(on);
+    await p.locator('dialog[open]').getByRole('button', { name: 'Speichern' }).click();
     await p.waitForTimeout(300);
   };
   const title = () => W(L).locator('h2').isVisible();

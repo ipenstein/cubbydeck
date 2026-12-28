@@ -2,7 +2,7 @@ import { start, ok, step, contents, settingsTab, ICON } from './helpers.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const { ctx, p, errors } = await start('profiles');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const top = dialog.last();
 const pill = p.locator('#profile-button');
 const wait = (page = p) => page.waitForTimeout(350);

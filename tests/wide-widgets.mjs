@@ -1,6 +1,6 @@
 import { start, ok, step, colsOf, overlaps } from './helpers.mjs';
 const { ctx, p, errors } = await start('d');
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const J = JSON.stringify;
 const cols = () => colsOf(p);
 const W = (n) => p.locator('.widget', { has: p.locator('h2', { hasText: new RegExp('^' + n + '$') }) });

@@ -39,7 +39,7 @@ const base = `http://127.0.0.1:${web.address().port}`;
 
 const { ctx, p, errors } = await start('feeds', true, { grantOptional: true });
 const widget = p.locator('.type-feeds');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const titles = () => widget.locator('.feed-title').allTextContents();
 const press = async (name, scope = widget) => {
   await scope.getByRole('button', { name, exact: true }).first().click();

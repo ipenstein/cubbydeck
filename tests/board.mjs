@@ -79,7 +79,7 @@ await step('external change', async () => {
 await step('add bookmark', async () => {
   await W('Home').getByRole('button', { name: 'Lesezeichen oder Ordner hinzufügen' }).click();
   await p.locator('.menu.popup:popover-open').getByRole('button', { name: 'Lesezeichen' }).click();
-  const d = p.locator('dialog');
+  const d = p.locator('dialog[open]');
   await d.getByLabel('Adresse').fill('not a url');
   await d.getByRole('button', { name: 'Hinzufügen' }).click();
   ok(await d.getByText('gültige Adresse').isVisible(), 'invalid url message');
@@ -92,14 +92,14 @@ await step('edit+delete', async () => {
   const li = W('Home').locator('li', { hasText: 'Router' });
   await li.hover();
   await li.locator('.edit').click();
-  await p.locator('dialog').getByLabel('Titel').fill('Fritzbox');
-  await p.locator('dialog').getByRole('button', { name: 'Speichern' }).click();
+  await p.locator('dialog[open]').getByLabel('Titel').fill('Fritzbox');
+  await p.locator('dialog[open]').getByRole('button', { name: 'Speichern' }).click();
   await p.waitForTimeout(300);
   ok(await W('Home').getByText('Fritzbox').isVisible(), 'edited');
   const l2 = W('Home').locator('li', { hasText: 'Fritzbox' });
   await l2.hover();
   await l2.locator('.edit').click();
-  await p.locator('dialog').getByRole('button', { name: 'Löschen' }).click();
+  await p.locator('dialog[open]').getByRole('button', { name: 'Löschen' }).click();
   await p.waitForTimeout(300);
   ok((await W('Home').getByText('Fritzbox').count()) === 0, 'deleted');
   await p.getByRole('button', { name: 'Rückgängig' }).click();
@@ -108,7 +108,7 @@ await step('edit+delete', async () => {
 });
 await step('settings', async () => {
   await W('Stream').getByRole('button', { name: 'Widget einstellen' }).click();
-  const d = p.locator('dialog');
+  const d = p.locator('dialog[open]');
   await d.getByLabel('Darstellung').selectOption('icons');
   await d.locator('[value=pink]').check();
   await d.getByLabel('Titel').fill('TV');
@@ -119,7 +119,7 @@ await step('settings', async () => {
 await step('add widget', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
   await p.locator('#add-menu').getByRole('button', { name: 'Lesezeichen', exact: true }).click();
-  const d = p.locator('dialog');
+  const d = p.locator('dialog[open]');
   await d.getByRole('combobox', { name: /^Ordner/ }).selectOption('new');
   await d.getByRole('button', { name: 'Hinzufügen' }).click();
   ok(await d.getByText('Gib einen Namen').isVisible(), 'folder name required');

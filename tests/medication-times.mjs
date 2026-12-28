@@ -1,6 +1,6 @@
 import { start, ok, step } from './helpers.mjs';
 const { ctx, p, errors } = await start('i');
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 await step('time', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
   await p.locator('#add-menu').getByRole('button', { name: 'Medikamente', exact: true }).click();

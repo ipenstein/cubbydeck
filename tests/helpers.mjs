@@ -127,7 +127,7 @@ export const contents = (page) => page.evaluate(async () => {
 });
 
 /** Switches the tab in the settings of the board. */
-export const settingsTab = (page, name) => page.locator('dialog').getByRole('tab', { name, exact: true }).click();
+export const settingsTab = (page, name) => page.locator('dialog[open]').getByRole('tab', { name, exact: true }).click();
 
 export function ok(condition, message, details = '') {
   console.log((condition ? 'ok   ' : 'FAIL ') + message, condition ? '' : details);

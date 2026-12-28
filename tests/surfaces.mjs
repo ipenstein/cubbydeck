@@ -1,7 +1,7 @@
 import { start, ok, step, settingsTab } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('surfaces');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const board = (change) =>
   p.evaluate(async (settings) => {
     const { board } = await chrome.storage.local.get('board');

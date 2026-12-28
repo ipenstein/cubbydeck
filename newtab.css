@@ -292,6 +292,11 @@ li.drop-into > .entry, .crumb.drop-into, .empty.drop-into { border-radius: 5px; 
 /* Dialogs */
 dialog { width: min(440px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: inherit; box-shadow: 0 16px 48px rgb(0 0 0 / .3); }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
+/* Fades in and out. If one dialog follows another, their backdrops blend and the page doesn't flash up between them. */
+dialog, dialog::backdrop { opacity: 0; transition: opacity .16s linear, overlay .16s allow-discrete, display .16s allow-discrete; }
+dialog[open], dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; } }
+dialog:not([open])::backdrop { pointer-events: none; }
 dialog header { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 0 20px; }
 dialog h2 { margin: 0; font-size: 17px; font-weight: 600; }
 .dialog-body { display: grid; gap: 14px; padding: 16px 20px; }
