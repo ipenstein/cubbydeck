@@ -2,7 +2,7 @@
 
 *Deutsche Fassung weiter unten.*
 
-Last updated: 27 December 2026
+Last updated: 28 December 2026
 Contact: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck is a browser extension that replaces the new tab page with a board of widgets. It has no user accounts, no advertising and no analytics. The developer runs no server and receives none of your data.
@@ -47,7 +47,7 @@ Removing a widget deletes its contents. Uninstalling the extension deletes every
 
 # CubbyDeck: Datenschutzerklärung
 
-Stand: 27. Dezember 2026
+Stand: 28. Dezember 2026
 Kontakt: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck ist eine Browser-Erweiterung, die die Seite „Neuer Tab“ durch ein Board mit Widgets ersetzt. Es gibt keine Benutzerkonten, keine Werbung und keine Statistik. Der Entwickler betreibt keinen Server und erhält keine deiner Daten.
