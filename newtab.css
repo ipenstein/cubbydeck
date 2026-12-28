@@ -52,16 +52,16 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .is-empty #board::before { content: attr(data-empty); position: absolute; inset: 40vh 0 auto; text-align: center; color: var(--muted); pointer-events: none; }
 
 /* Widget */
-.widget { --inner-radius: 12px; position: absolute; border-radius: 12px; background: var(--panel); }
+.widget { position: absolute; border-radius: 12px; background: var(--panel); }
 .widget:focus-within { z-index: 1; }
 .widget.dragging { opacity: .45; }
 .widget.added { animation: added 1.4s ease-out; }
 @keyframes added { from { box-shadow: 0 0 0 4px var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .widget.added { animation: none; } .collapse .icon { transition: none; } }
 
-.widget > header { display: flex; align-items: center; gap: 2px; min-height: 46px; padding: 0 10px 0 8px; border-radius: var(--inner-radius) var(--inner-radius) 0 0; background: var(--tint); color: #fff; cursor: grab; }
+.widget > header { display: flex; align-items: center; gap: 2px; min-height: 46px; padding: 0 10px 0 8px; border-radius: 12px 12px 0 0; background: var(--tint); color: #fff; cursor: grab; }
 .widget > header:active { cursor: grabbing; }
-.widget.collapsed:not(.folding) > header { border-radius: var(--inner-radius); }
+.widget.collapsed:not(.folding) > header { border-radius: 12px; }
 .folding > .widget-body { overflow: hidden; }
 .widget > header :focus-visible { outline-color: currentColor; outline-offset: -2px; }
 .widget h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
@@ -77,7 +77,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .sized { display: flex; flex-direction: column; }
 .window-height { max-height: var(--max-height); }
 .sized > header { flex: none; }
-.sized > .widget-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 0 0 var(--inner-radius) var(--inner-radius); scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
+.sized > .widget-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 0 0 12px 12px; scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
 .sized .crumb { position: sticky; z-index: 1; top: calc(-1 * var(--body-top, 16px)); } /* offsets the padding of the body */
 .sized .crumb:not(:hover) { background: var(--panel); }
 .sized :is(.notes, .note-view) { max-height: none; }
@@ -189,7 +189,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 /* Outline, optional for all surfaces, and shadow */
 .outlined {
   --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
-  & .widget { --inner-radius: 11px; border: 1px solid var(--edge); }
+  & .widget { outline: 1px solid var(--edge); outline-offset: -1px; } /* a border would change the size */
   & #toolbar > :is(.button, .icon-button):not(:hover) { border-color: var(--edge); }
 }
 .widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }

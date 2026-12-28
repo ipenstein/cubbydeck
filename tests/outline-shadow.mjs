@@ -10,8 +10,8 @@ const save = async () => {
 };
 const look = () =>
   p.locator('.type-notes').evaluate((el) => {
-    const { borderTopWidth, boxShadow } = getComputedStyle(el);
-    return { outline: borderTopWidth === '1px', shadow: boxShadow !== 'none' };
+    const { outlineStyle, boxShadow } = getComputedStyle(el);
+    return { outline: outlineStyle === 'solid', shadow: boxShadow !== 'none' };
   });
 const is = async (o, s) => {
   const now = await look();
@@ -32,6 +32,9 @@ await step('defaults', async () => {
 });
 
 await step('all surfaces', async () => {
+  const sizes = () => p.locator('.widget').evaluateAll((all) => all.map((el) => [el, el.querySelector('.widget-body')]
+    .map((x) => Object.values(x.getBoundingClientRect().toJSON()).join()).join('|')).join('\n'));
+  const before = await sizes();
   for (const surface of ['smooth', 'mica', 'paper']) {
     for (const o of [false, true]) {
       await open();
@@ -41,6 +44,7 @@ await step('all surfaces', async () => {
       ok((await is(o, true)) && (await overlaps(p)) === 0, `${surface}: outline ${o}, with shadow`, JSON.stringify(await look()));
     }
   }
+  ok((await is(true, true)) && (await sizes()) === before, 'the outline changes neither size nor position');
   await open();
   ok((await dialog.getByLabel(/Schatten/).count()) === 0, 'no switch for the shadow');
   await outline.uncheck();
