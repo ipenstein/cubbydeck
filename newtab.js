@@ -529,7 +529,7 @@ async function openWidgetSettings(id) {
   const span = select(Array.from({ length: count }, (_, i) => [i + 1, i + 1]), item.span);
   await formDialog({
     title: t('widgetSettings'),
-    content: [...form.content, count > 1 && field(t('span'), span)].filter(Boolean),
+    content: [h('p', { class: 'hint' }, t(`${WIDGETS[widget.type].label}Long`)), ...form.content, count > 1 && field(t('span'), span)].filter(Boolean),
     submit: t('save'),
     onSubmit: async () => {
       const values = await form.values();
@@ -596,11 +596,23 @@ async function addWidget(type, point = null) {
 
 /* ---------- Start ---------- */
 
-const widgetButtons = (onPick) => Object.values(WIDGETS).map((def) =>
-  h('button', { type: 'button', onclick: () => onPick(def.type) }, icon(def.icon), t(def.label)));
+const widgetButtons = (onPick) => h('div', { class: 'widget-list' }, Object.values(WIDGETS).map((def) => {
+  const about = t(`${def.label}Short`);
+  return h('button', { type: 'button', onclick: () => onPick(def.type), 'aria-label': t(def.label), 'aria-description': about },
+    icon(def.icon), h('span', {}, t(def.label), h('small', {}, about)));
+}));
 
-/** Arrow keys walk through the buttons of a menu. */
+/** Arrow keys walk through the buttons of a menu, left and right switch between its columns. */
 function moveInMenu(event) {
+  if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    const from = document.activeElement;
+    const beside = [...from.parentElement.children].find((el) => el.offsetTop === from.offsetTop
+      && (event.key === 'ArrowRight' ? el.offsetLeft > from.offsetLeft : el.offsetLeft < from.offsetLeft));
+    if (!beside || !from.closest('.widget-list')) return;
+    event.preventDefault();
+    beside.focus();
+    return;
+  }
   const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
   if (!step) return;
   event.preventDefault();

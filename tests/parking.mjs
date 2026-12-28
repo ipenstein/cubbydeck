@@ -47,7 +47,7 @@ const same = async (expected, name) => {
 
 await step('park and open again', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Tab-Parkplatz').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Tab-Parkplatz', exact: true }).click();
   await wait();
   ok(await widget.getByRole('button', { name: 'Keine Tabs zum Parken' }).isDisabled(), 'nothing to park');
   await openPages('a', 'b', 'c', 'fest');

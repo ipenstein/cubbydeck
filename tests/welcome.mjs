@@ -58,7 +58,7 @@ await step('remove and add', async () => {
   await p.waitForTimeout(400);
   ok((await W.count()) === 0, 'stays away');
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Willkommen').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Willkommen', exact: true }).click();
   await p.waitForTimeout(300);
   ok((await W.count()) === 1, 'can be added again');
 });

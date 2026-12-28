@@ -3,7 +3,7 @@ const { ctx, p, errors } = await start('i');
 const d = p.locator('dialog');
 await step('time', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Medikamente').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Medikamente', exact: true }).click();
   await p.waitForTimeout(300);
   await p.locator('.type-medication').getByRole('button', { name: 'Einverstanden' }).click();
   const open = () => p.locator('.type-medication').getByRole('button', { name: 'Einnahmezeiten' }).click();

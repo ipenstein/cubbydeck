@@ -201,14 +201,38 @@
   "widgetBookmarks": {
     "message": "Lesezeichen"
   },
+  "widgetBookmarksShort": {
+    "message": "Ein Ordner deiner Lesezeichen als Liste, Kacheln oder Icons."
+  },
+  "widgetBookmarksLong": {
+    "message": "Zeigt einen Ordner aus den Lesezeichen deines Browsers. Was du hier änderst, ändert sich auch dort und umgekehrt."
+  },
   "widgetSearch": {
     "message": "Suche"
+  },
+  "widgetSearchShort": {
+    "message": "Im Web und in deinen Lesezeichen suchen."
+  },
+  "widgetSearchLong": {
+    "message": "Beim Tippen erscheinen passende Lesezeichen. Enter sucht im Web, mit der Suchmaschine, die im Browser eingestellt ist."
   },
   "widgetClock": {
     "message": "Uhr"
   },
+  "widgetClockShort": {
+    "message": "Uhrzeit und Datum, auf Wunsch mit Wetter."
+  },
+  "widgetClockLong": {
+    "message": "Zeigt Uhrzeit und Datum. Gibst du einen Ort an, kommt das aktuelle Wetter dazu."
+  },
   "widgetNotes": {
     "message": "Notizen"
+  },
+  "widgetNotesShort": {
+    "message": "Gedanken und Listen festhalten, auch mit Markdown."
+  },
+  "widgetNotesLong": {
+    "message": "Klicke in die Notiz und schreibe los, gespeichert wird von selbst. Mit Markdown werden daraus Überschriften, Listen und Aufgaben zum Abhaken."
   },
   "folder": {
     "message": "Ordner"
@@ -350,6 +374,12 @@
   },
   "widgetMedication": {
     "message": "Medikamente"
+  },
+  "widgetMedicationShort": {
+    "message": "Einnahmen abhaken und den Vorrat im Blick behalten."
+  },
+  "widgetMedicationLong": {
+    "message": "Zeigt, was du heute wann einnimmst, und rechnet mit, wie lange der Vorrat reicht. Das Widget erinnert dich nicht von selbst und ersetzt keinen ärztlichen Rat."
   },
   "medicationRemove": {
     "message": "Alle Medikamente, Vorräte und Einnahmen in diesem Widget werden gelöscht."
@@ -748,6 +778,12 @@
   "widgetWelcome": {
     "message": "Willkommen"
   },
+  "widgetWelcomeShort": {
+    "message": "Die ersten Schritte zum Einrichten."
+  },
+  "widgetWelcomeLong": {
+    "message": "Führt dich durch die Einrichtung von CubbyDeck. Ist alles abgehakt, kannst du das Widget entfernen und jederzeit wieder hinzufügen."
+  },
   "welcomeIntro": {
     "message": "So richtest du CubbyDeck ein. Hake ab, was erledigt ist."
   },
@@ -792,6 +828,12 @@
   },
   "widgetPomodoro": {
     "message": "Pomodoro"
+  },
+  "widgetPomodoroShort": {
+    "message": "Konzentriert arbeiten mit festen Pausen und ruhigen Geräuschen."
+  },
+  "widgetPomodoroLong": {
+    "message": "Du arbeitest eine feste Zeit an einer Sache, dann folgt eine kurze Pause und nach mehreren Runden eine lange. Auf Wunsch laufen dabei Regen, Meer oder weißes Rauschen."
   },
   "numberInvalid": {
     "message": "„$P1$“ muss zwischen $P2$ und $P3$ liegen.",
@@ -904,6 +946,12 @@
   },
   "widgetParking": {
     "message": "Tab-Parkplatz"
+  },
+  "widgetParkingShort": {
+    "message": "Offene Tabs sichern und schließen, später wieder öffnen."
+  },
+  "widgetParkingLong": {
+    "message": "Räumt die Tableiste auf und entlastet den Arbeitsspeicher: Geparkte Tabs werden geschlossen und stehen hier als Liste. Einzeln oder alle zusammen holst du sie zurück, auch mit ihren Tabgruppen."
   },
   "parkingRemove": {
     "message": "Alle geparkten Tabs in diesem Widget werden gelöscht."
@@ -1031,6 +1079,12 @@
   },
   "widgetTools": {
     "message": "Werkzeuge"
+  },
+  "widgetToolsShort": {
+    "message": "Kleine Helfer für Webentwicklung, etwa JSON und Farben."
+  },
+  "widgetToolsLong": {
+    "message": "Zum Formatieren, Umrechnen und Prüfen, zum Beispiel von JSON, Zeitstempeln oder Farbkontrasten. Alles wird auf deinem Rechner berechnet und nicht gespeichert."
   },
   "copy": {
     "message": "Kopieren"
@@ -1280,6 +1334,12 @@
   },
   "widgetFeeds": {
     "message": "Feeds"
+  },
+  "widgetFeedsShort": {
+    "message": "Neue Beiträge von Blogs und Nachrichtenseiten."
+  },
+  "widgetFeedsLong": {
+    "message": "Sammelt neue Beiträge der Seiten, die du auswählst, ohne Empfehlungen dazwischen. Zum Hinzufügen genügt meist die Adresse der Webseite."
   },
   "feedOrder": {
     "message": "Anordnung"
@@ -1599,6 +1659,12 @@
   "widgetHabits": {
     "message": "Gewohnheiten"
   },
+  "widgetHabitsShort": {
+    "message": "Regelmäßiges abhaken und die Woche überblicken."
+  },
+  "widgetHabitsLong": {
+    "message": "Für alles, was du regelmäßig tun möchtest: täglich, an bestimmten Wochentagen oder mehrmals pro Woche. Vergessene Tage trägst du mit einem Klick auf ihren Punkt nach."
+  },
   "habitsRemove": {
     "message": "Alle Gewohnheiten in diesem Widget und ihr Verlauf werden gelöscht."
   },
@@ -1645,6 +1711,12 @@
   },
   "widgetSnippets": {
     "message": "Textbausteine"
+  },
+  "widgetSnippetsShort": {
+    "message": "Texte, die du oft brauchst, mit einem Klick kopieren."
+  },
+  "widgetSnippetsLong": {
+    "message": "Für Antworten, Adressen oder Code, die du immer wieder brauchst. Ein Klick auf einen Eintrag kopiert den Text, danach fügst du ihn ein, wo du willst."
   },
   "snippetsRemove": {
     "message": "Alle Textbausteine in diesem Widget werden gelöscht."

@@ -20,7 +20,7 @@ const MAIL = '  Hallo,\n\nvielen Dank für die Nachricht <b>&amp;</b>.\n\tViele 
 
 await step('add', async () => {
   await btn(p, 'Widget hinzufügen').click();
-  await p.locator('#add-menu').getByText('Textbausteine').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Textbausteine', exact: true }).click();
   await p.waitForTimeout(400);
   ok(await w.getByText('Noch keine Textbausteine').isVisible() && !(await w.getByRole('searchbox').isVisible()), 'empty state');
   await btn(w.locator('.empty'), 'Textbaustein hinzufügen').click();

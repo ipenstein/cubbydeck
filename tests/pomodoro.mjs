@@ -27,7 +27,7 @@ const audio = () =>
 
 await step('timer', async () => {
   await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
-  await p.locator('#add-menu').getByText('Pomodoro').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Pomodoro', exact: true }).click();
   await p.waitForTimeout(300);
   ok((await time.textContent()) === '25:00', 'starts with 25 minutes');
   await press('Starten');

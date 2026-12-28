@@ -27,7 +27,7 @@ await at('2026-12-24T09:00:00'); // a Thursday
 
 await step('add', async () => {
   await btn(p, 'Widget hinzufügen').click();
-  await p.locator('#add-menu').getByText('Gewohnheiten').click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Gewohnheiten', exact: true }).click();
   await p.waitForTimeout(400);
   ok(await w.getByText('Noch keine Gewohnheiten').isVisible(), 'empty state');
   await btn(w.locator('.empty'), 'Gewohnheit hinzufügen').click();
