@@ -12,7 +12,7 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 ✨ Highlights & Widgets im Überblick:
 
-• Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl und vier wählbaren Oberflächen.
+• Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl und drei wählbaren Oberflächen.
 • Profile: Lege getrennte Boards an, zum Beispiel für Arbeit und Privates, und wechsle oben rechts mit einem Klick zwischen ihnen.
 • Medikamente & Einnahmeplan: Behalte deine täglichen Einnahmen nach Tageszeit sortiert im Blick, hake einzelne Dosen oder ganze Zeitblöcke ab und verwalte deinen Bestand.
 • Gewohnheiten: Hake ab, was du regelmäßig tun möchtest, und sieh auf einen Blick, wie deine Woche läuft.
@@ -35,7 +35,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 ✨ Key Features & Widgets:
 
-• Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count and four surface styles to choose from.
+• Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count and three surface styles to choose from.
 • Profiles: Set up separate boards, for example for work and private life, and switch between them with one click at the top right.
 • Medication Tracker: Keep track of your daily schedule organized by time of day, check off individual doses or entire time slots at once, and monitor your stock.
 • Habits: Tick off what you want to do regularly and see at a glance how your week is going.

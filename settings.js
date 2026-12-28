@@ -167,7 +167,7 @@ export async function openBoardSettings(tab) {
   const widthField = field(t('columnWidth'), width);
   const theme = select([['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]], settings.theme);
   const look = select([['quiet', t('lookQuiet')], ['muted', t('lookMuted')], ['strong', t('lookStrong')]], settings.look);
-  const surface = select([['solid', t('surfaceSolid')], ['acrylic', t('surfaceAcrylic')], ['mica', t('surfaceMica')], ['paper', t('surfacePaper')]], settings.surface);
+  const surface = select([['smooth', t('surfaceSmooth')],['mica', t('surfaceMica')], ['paper', t('surfacePaper')]], settings.surface);
   const opacity = h('input', { type: 'range', min: store.OPACITY.min, max: store.OPACITY.max, step: 5, value: settings.opacity });
   const percent = h('output', {});
   const showPercent = () => { percent.textContent = `${opacity.value} %`; };
@@ -182,7 +182,7 @@ export async function openBoardSettings(tab) {
   const imageField = field(t('bgChoose'), image);
   const showFields = () => {
     widthField.hidden = columns.value !== 'auto';
-    opacityField.hidden = surface.value !== 'acrylic';
+    opacityField.hidden = surface.value !== 'smooth';
     colorField.hidden = background.value !== 'color';
     imageField.hidden = background.value !== 'image';
   };

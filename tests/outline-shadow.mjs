@@ -32,7 +32,7 @@ await step('defaults', async () => {
 });
 
 await step('all surfaces', async () => {
-  for (const surface of ['solid', 'acrylic', 'mica', 'paper']) {
+  for (const surface of ['smooth', 'mica', 'paper']) {
     for (const o of [false, true]) {
       await open();
       await dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ }).selectOption(surface);

@@ -185,7 +185,7 @@ if (what === 'art') {
     await p.bringToFront();
     await p.waitForTimeout(500);
   }, { folderPaths, feeds, tabs: true });
-  await show(3, { surface: 'solid', backgroundColor: '#cfe3df' }, [
+  await show(3, { surface: 'smooth', backgroundColor: '#cfe3df' }, [
     [['medication', 'pink', {}, meds], ['search', 'slate', {}]],
     [['pomodoro', 'red', {}], folder(0, 'violet'), folder(1, 'green')],
     [clock, ['notes', 'teal', { markdown: true }, shopping], folder(2, 'blue')]], 'light', undefined, { folderPaths, pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
@@ -201,7 +201,7 @@ if (what === 'art') {
     await p.mouse.move(640, 3);
     await p.evaluate(() => document.activeElement.blur());
   }, { folderPaths });
-  await show(5, { surface: 'acrylic', opacity: 60, look: 'muted', backgroundColor: '#e2b48c' }, [
+  await show(5, { surface: 'smooth', opacity: 60, look: 'muted', backgroundColor: '#e2b48c' }, [
     [clock, ['notes', 'orange', { markdown: true }, shopping]],
     [bar, ['feeds', 'pink', { count: 4 }, feedData]],
     [folder(1, 'green'), folder(2, 'blue'), folder(0, 'violet')]], 'light', async () => {

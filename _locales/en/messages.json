@@ -67,11 +67,8 @@
   "surface": {
     "message": "Widget background"
   },
-  "surfaceSolid": {
-    "message": "Solid"
-  },
-  "surfaceAcrylic": {
-    "message": "Acrylic (translucent and blurred)"
+  "surfaceSmooth": {
+    "message": "Smooth (adjustable opacity)"
   },
   "surfaceMica": {
     "message": "Mica (nearly opaque, slightly tinted)"

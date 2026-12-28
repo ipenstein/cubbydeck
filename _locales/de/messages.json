@@ -67,11 +67,8 @@
   "surface": {
     "message": "Hintergrund der Widgets"
   },
-  "surfaceSolid": {
-    "message": "Deckend"
-  },
-  "surfaceAcrylic": {
-    "message": "Acryl (halbtransparent mit Weichzeichner)"
+  "surfaceSmooth": {
+    "message": "Glatt (Deckkraft einstellbar)"
   },
   "surfaceMica": {
     "message": "Mica (fast deckend, leicht getönt)"

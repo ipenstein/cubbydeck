@@ -62,7 +62,13 @@ await step('switching', async () => {
   await open();
   await kind.selectOption('default');
   await save();
-  ok((await image()) === 'none', 'gone with the default background');
+  const backs = [];
+  for (const colorScheme of ['light', 'dark']) {
+    await p.emulateMedia({ colorScheme });
+    backs.push(await p.evaluate(() => getComputedStyle(document.body).backgroundColor));
+    ok((await image()).split('radial-gradient').length === 6, `default background, ${colorScheme}: a gradient`, await image());
+  }
+  ok(backs.join() === 'rgb(188, 217, 214),rgb(23, 56, 61)', 'its colors follow the scheme', backs.join());
   await open();
   await kind.selectOption('color');
   ok(await gradient.isChecked(), 'choice is remembered');

@@ -66,6 +66,7 @@ async function arrangeBoard() {
   const list = (color) => widgets.find((w) => w.config.view === 'list' && w.color === color).id;
   const bar = widgets.find((w) => w.config.view === 'tiles').id;
   board.widgets = Object.fromEntries(widgets.map((w) => [w.id, w]));
+  Object.assign(board.settings, { surface: 'smooth', outline: false });
   const [profile] = board.profiles;
   profile.layouts = {
     3: [

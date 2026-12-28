@@ -1,6 +1,6 @@
 import { start, ok, step, settingsTab } from './helpers.mjs';
 
-const { ctx, p, errors } = await start('acrylic');
+const { ctx, p, errors } = await start('surfaces');
 const dialog = p.locator('dialog');
 const board = (change) =>
   p.evaluate(async (settings) => {
@@ -44,11 +44,16 @@ async function contrasts() {
 
 await step('settings', async () => {
   const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click().then(() => settingsTab(p, 'Widgets'));
-  ok((await p.locator('body').getAttribute('data-surface')) === 'solid', 'solid by default');
+  ok((await p.locator('body').getAttribute('data-surface')) === 'smooth', 'starts smooth');
   await open();
-  const opacity = dialog.getByLabel('Deckkraft');
-  ok(!(await opacity.isVisible()), 'opacity only offered for acrylic');
-  await dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ }).selectOption('acrylic');
+  const opacity = dialog.getByRole('slider', { name: /^Deckkraft/ });
+  ok((await opacity.inputValue()) === '100', 'fully opaque by default');
+  const blur = () => p.locator('.type-notes').evaluate((el) => getComputedStyle(el).backdropFilter);
+  ok((await blur()) === 'none', 'nothing to blur then');
+  const surface = dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ });
+  await surface.selectOption('mica');
+  ok(!(await opacity.isVisible()), 'opacity only offered for smooth');
+  await surface.selectOption('smooth');
   await opacity.fill('75');
   ok(await dialog.getByText('75 %').isVisible(), 'shows the value');
   await dialog.getByRole('button', { name: 'Speichern' }).click();
@@ -63,13 +68,37 @@ await step('settings', async () => {
   ok(style.backgroundColor.includes('0.75'), 'translucent as chosen', JSON.stringify(style));
 });
 
+await step('boards from before', async () => {
+  const after = async (settings) => {
+    await p.evaluate(async (change) => {
+      const { board } = await chrome.storage.local.get('board');
+      delete board.settings.opacity;
+      Object.assign(board.settings, change);
+      await chrome.storage.local.set({ board: { ...board, by: 'test' } });
+    }, settings);
+    await p.waitForTimeout(150);
+    return p.evaluate(() => [document.body.dataset.surface, document.body.style.getPropertyValue('--opacity'), document.body.classList.contains('glass')].join());
+  };
+  for (const [settings, expected] of [
+    [{ surface: 'solid', opacity: 60 }, 'smooth,100%,false'],
+    [{ surface: 'acrylic', opacity: 75 }, 'smooth,75%,true'],
+    [{ surface: 'acrylic' }, 'smooth,60%,true'],
+    [{ surface: 'mica', opacity: 60 }, 'mica,60%,true'],
+    [{ surface: undefined }, 'smooth,100%,false'],
+  ]) {
+    const now = await after(settings);
+    ok(now === expected, `${settings.surface} ${settings.opacity ?? ''}`, now);
+  }
+});
+
 await step('readable on any background', async () => {
   for (const colorScheme of ['light', 'dark']) {
     await p.emulateMedia({ colorScheme });
     for (const backgroundColor of ['#000000', '#ffffff', '#3d5f33', '#ffcc00', '#2030ff']) {
       for (const [surface, opacity, forText, forMuted] of [
-        ['acrylic', 40, 4.5, 3],
-        ['acrylic', 60, 7, 4.5],
+        ['smooth', 40, 4.5, 3],
+        ['smooth', 60, 7, 4.5],
+        ['smooth', 100, 7, 4.5],
         ['mica', 60, 7, 4.5],
         ['paper', 60, 7, 4.5],
       ]) {

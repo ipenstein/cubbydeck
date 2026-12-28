@@ -209,6 +209,7 @@ function sync() {
   if (!store.isTrial() && store.isLatest()) localStorage.setItem('theme', settings.theme);
   board.dataset.look = settings.look;
   document.body.dataset.surface = settings.surface;
+  document.body.classList.toggle('glass', settings.surface === 'mica' || (settings.surface === 'smooth' && settings.opacity < 100));
   document.body.classList.toggle('outlined', settings.outline);
   document.body.style.setProperty('--opacity', `${settings.opacity}%`);
 
@@ -283,9 +284,11 @@ async function applyBackground() {
   if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
   const { style } = document.body;
   style.backgroundColor = background === 'color' ? backgroundColor : '';
-  style.setProperty('--page-color', backgroundColor);
   document.body.dataset.background = background;
-  document.body.classList.toggle('mesh', background === 'color' && gradient);
+  if (background === 'color') style.setProperty('--page-color', backgroundColor);
+  else style.removeProperty('--page-color');
+  // The default background has colors of its own (newtab.css), only paper is plain.
+  document.body.classList.toggle('mesh', background === 'color' ? gradient : background === 'default' && surface !== 'paper');
   const value = image ? `url("${image}")` : '';
   if (applyBackground.last !== value) style.backgroundImage = applyBackground.last = value;
 
