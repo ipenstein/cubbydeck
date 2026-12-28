@@ -8,6 +8,10 @@ html { overflow-x: clip; }
    scrollbar-gutter would do the same, but leaves a blank strip next to a background image. */
 body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: flex; flex-direction: column; padding: 14px 20px var(--board-bottom); background: var(--page) center / cover fixed no-repeat; }
 
+/* A fixed background is as wide as the window without the scrollbar, so it would jump when that comes and goes.
+   This layer shows it across the whole window. */
+body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; width: 100vw; height: 100vh; background: inherit; background-attachment: scroll; pointer-events: none; }
+
 /* Default background: a gradient that follows the color scheme */
 [data-background="default"]:not([data-surface="paper"]) { --page-color: light-dark(#bcd9d6, #17383d); --page: var(--page-color); }
 

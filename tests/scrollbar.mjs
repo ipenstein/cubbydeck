@@ -68,5 +68,36 @@ ok(
   await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
   'no sideways scrolling',
 );
+await step('background keeps still', async () => {
+  await p.evaluate(async () => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 1600, height: 500 });
+    const c = canvas.getContext('2d');
+    for (let x = 0; x < 1600; x += 20) { c.fillStyle = `hsl(${x} 70% ${x % 40 ? 40 : 70}%)`; c.fillRect(x, 0, 20, 500); }
+    await chrome.storage.local.set({ backgroundImage: canvas.toDataURL('image/jpeg', 0.9) });
+    const { board } = await chrome.storage.local.get('board');
+    board.widgets = {};
+    await chrome.storage.local.set({ board });
+  });
+  for (const background of ['image', 'default']) {
+    await p.evaluate(async (value) => {
+      const { board } = await chrome.storage.local.get('board');
+      board.settings.background = value;
+      await chrome.storage.local.set({ board });
+    }, background);
+    await p.reload();
+    await p.waitForTimeout(500);
+    const shot = async (height) => {
+      const bar = await p.evaluate((h) => {
+        document.body.style.minHeight = h;
+        return innerWidth - document.documentElement.clientWidth;
+      }, height);
+      await p.waitForTimeout(150);
+      return { bar, png: (await p.screenshot({ clip: { x: 0, y: 100, width: 1400, height: 700 } })).toString('base64') };
+    };
+    const [without, with_] = [await shot(''), await shot('3000px')];
+    ok(without.bar === 0 && with_.bar > 0, `${background}: scrollbar comes`, J([without.bar, with_.bar]));
+    ok(without.png === with_.png, `${background}: same picture`);
+  }
+});
 ok(!errors.length, 'no errors', J(errors));
 await ctx.close();
