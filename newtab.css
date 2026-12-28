@@ -152,13 +152,47 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
   }
 }
 
-/* Optional for all surfaces */
+/* Paper: warm colors and a fine grain, which grain.webp holds as black and white specks of different opacity.
+   The panels take on a little of the hue of a page color or an image (lib/tone.js). Their lightness stays, so text remains readable. */
+[data-surface="paper"] {
+  --page: light-dark(#eadfcb, #1d1815);
+  --panel: light-dark(#fdf8ee, #2b2521);
+  --raised: light-dark(#f4ecdd, #372f2a);
+  --line: light-dark(#e2d6c2, #463c35);
+  --control-line: light-dark(#8c7d6b, #8d7d70);
+  --text: light-dark(#2e2620, #f0e7dc);
+  --muted: light-dark(#6b5d50, #b9aa9b);
+  --accent: light-dark(#9a4f2a, #e0a676);
+  --on-accent: light-dark(#ffffff, #2a1a0e);
+  color: var(--text);
+  &.toned {
+    --panel: light-dark(
+      color-mix(in oklab, #fdf8ee 60%, oklch(from var(--tone) .975 min(c, .03) h)),
+      color-mix(in oklab, #2b2521 45%, oklch(from var(--tone) .27 min(c, .04) h)));
+    --raised: color-mix(in oklab, var(--text) 7%, var(--panel));
+    --line: color-mix(in oklab, var(--text) 17%, var(--panel));
+  }
+  & [data-color="slate"] { --tint: #5d5650; }
+  & [data-color="orange"] { --tint: #a95d26; }
+  & [data-color="green"] { --tint: #5f7239; }
+  & [data-color="teal"] { --tint: #3a746c; }
+  & [data-color="blue"] { --tint: #4a6f92; }
+  & [data-color="violet"] { --tint: #7f5c8c; }
+  & .widget { background-image: url("grain.webp"); background-size: 240px; }
+  &:not([data-background="image"])::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("grain.webp") 0 0 / 240px; opacity: .8; pointer-events: none; }
+}
+
+/* Outline, optional for all surfaces, and shadow */
 .outlined {
   --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
   & .widget { --inner-radius: 11px; border: 1px solid var(--edge); }
   & #toolbar > :is(.button, .icon-button):not(:hover) { border-color: var(--edge); }
 }
-.shadowed .widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }
+.widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }
+[data-surface="paper"] {
+  &.outlined { --edge: light-dark(rgb(110 80 40 / .2), rgb(255 235 210 / .16)); }
+  & .widget { box-shadow: 0 0 0 1px light-dark(rgb(110 80 40 / .1), rgb(255 235 210 / .06)), 0 6px 18px light-dark(rgb(110 75 35 / .13), rgb(0 0 0 / .28)); }
+}
 
 /* Bookmarks */
 .bookmarks { display: grid; margin: 0; padding: 0; list-style: none; }

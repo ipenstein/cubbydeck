@@ -76,14 +76,14 @@
   "surfaceMica": {
     "message": "Mica (nearly opaque, slightly tinted)"
   },
+  "surfacePaper": {
+    "message": "Paper (warm colors, fine grain)"
+  },
   "opacity": {
     "message": "Opacity"
   },
   "outline": {
     "message": "Outline around widgets"
-  },
-  "shadow": {
-    "message": "Shadow below widgets"
   },
   "background": {
     "message": "Page background"
@@ -1486,6 +1486,24 @@
   },
   "pageMist": {
     "message": "Mist"
+  },
+  "pageCocoa": {
+    "message": "Cocoa"
+  },
+  "pagePine": {
+    "message": "Pine"
+  },
+  "pageFig": {
+    "message": "Fig"
+  },
+  "pageTerracotta": {
+    "message": "Terracotta"
+  },
+  "pageOlive": {
+    "message": "Olive"
+  },
+  "pageHoney": {
+    "message": "Honey"
   },
   "tabGeneral": {
     "message": "General"

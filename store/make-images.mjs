@@ -122,7 +122,7 @@ if (what === 'art') {
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
       else await chrome.storage.local.remove('pomodoro');
-    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', shadow: true, ...settings }, columns, { ...extra, names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
+    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', ...settings }, columns, { ...extra, names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
     if (extra.tabs) {
       opened = await Promise.all(['garten', 'rezepte', 'musik'].map(async (host) => {
         const page = await ctx.newPage();

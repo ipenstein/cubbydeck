@@ -76,14 +76,14 @@
   "surfaceMica": {
     "message": "Mica (fast deckend, leicht getönt)"
   },
+  "surfacePaper": {
+    "message": "Papier (warme Farben, feine Körnung)"
+  },
   "opacity": {
     "message": "Deckkraft"
   },
   "outline": {
     "message": "Kontur um Widgets"
-  },
-  "shadow": {
-    "message": "Schatten unter Widgets"
   },
   "background": {
     "message": "Hintergrund der Seite"
@@ -1486,6 +1486,24 @@
   },
   "pageMist": {
     "message": "Nebel"
+  },
+  "pageCocoa": {
+    "message": "Kakao"
+  },
+  "pagePine": {
+    "message": "Kiefer"
+  },
+  "pageFig": {
+    "message": "Feige"
+  },
+  "pageTerracotta": {
+    "message": "Terrakotta"
+  },
+  "pageOlive": {
+    "message": "Olive"
+  },
+  "pageHoney": {
+    "message": "Honig"
   },
   "tabGeneral": {
     "message": "Allgemein"

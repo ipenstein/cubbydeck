@@ -41,7 +41,7 @@ await step('suggested colors', async () => {
   const color = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await open();
   const presets = dialog.locator('.page-colors input');
-  ok((await presets.count()) === 12 && (await dialog.locator('.page-colors input:checked').count()) === 0, 'none marked for an own color');
+  ok((await presets.count()) === 18 && (await dialog.locator('.page-colors input:checked').count()) === 0, 'none marked for an own color');
   ok((await presets.first().evaluate((el) => getComputedStyle(el).backgroundImage)).includes('radial-gradient'), 'show the gradient');
   await gradient.uncheck();
   ok((await presets.first().evaluate((el) => getComputedStyle(el).backgroundImage)) === 'none', 'or the plain color');

@@ -66,11 +66,12 @@ await step('settings', async () => {
 await step('readable on any background', async () => {
   for (const colorScheme of ['light', 'dark']) {
     await p.emulateMedia({ colorScheme });
-    for (const backgroundColor of ['#000000', '#ffffff', '#3d5f33', '#ffcc00']) {
+    for (const backgroundColor of ['#000000', '#ffffff', '#3d5f33', '#ffcc00', '#2030ff']) {
       for (const [surface, opacity, forText, forMuted] of [
         ['acrylic', 40, 4.5, 3],
         ['acrylic', 60, 7, 4.5],
         ['mica', 60, 7, 4.5],
+        ['paper', 60, 7, 4.5],
       ]) {
         await board({ surface, opacity, background: 'color', backgroundColor });
         await p.waitForTimeout(150);
@@ -83,6 +84,80 @@ await step('readable on any background', async () => {
       }
     }
   }
+});
+
+await step('paper', async () => {
+  await p.emulateMedia({ colorScheme: 'light' });
+  await board({ surface: 'paper', background: 'default' });
+  await p.waitForTimeout(150);
+  const look = () => p.evaluate(() => ({
+    page: getComputedStyle(document.body).backgroundColor,
+    text: getComputedStyle(document.body).color,
+    grain: getComputedStyle(document.querySelector('.widget')).backgroundImage,
+    onPage: getComputedStyle(document.body, '::before').content !== 'none',
+  }));
+  const paper = await look();
+  ok(paper.page === 'rgb(234, 223, 203)' && paper.text === 'rgb(46, 38, 32)', 'warm colors', JSON.stringify(paper));
+  ok(paper.grain.includes('grain.webp') && paper.onPage, 'grain on widgets and page');
+  ok(await p.evaluate(async () => (await fetch('grain.webp')).ok), 'the picture of the grain exists');
+  // White text on the headers of the strong look
+  const lowest = await p.evaluate(() => Math.min(...['slate', 'red', 'orange', 'green', 'teal', 'blue', 'violet', 'pink'].map((color) => {
+    const el = document.createElement('i');
+    el.dataset.color = color;
+    document.body.append(el);
+    const hex = getComputedStyle(el).getPropertyValue('--tint').trim();
+    el.remove();
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  })));
+  ok(lowest >= 4.5, 'strong headers are readable', lowest.toFixed(2));
+  await board({ background: 'image' });
+  await p.waitForTimeout(150);
+  ok(!(await look()).onPage, 'no grain on a picture');
+
+  /** Shows a picture of stripes [color, share] and returns the color of the widgets. */
+  const picture = (...stripes) => p.evaluate(async (list) => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 400, height: 300 });
+    const context = canvas.getContext('2d');
+    let x = 0;
+    for (const [color, share] of list) {
+      context.fillStyle = color;
+      context.fillRect(x, 0, 400 * share, 300);
+      x += 400 * share;
+    }
+    await chrome.storage.local.set({ backgroundImage: canvas.toDataURL('image/jpeg', 0.9) });
+    const { board } = await chrome.storage.local.get('board');
+    await chrome.storage.local.set({ board: { ...board, by: 'test' } });
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const probe = document.createElement('canvas').getContext('2d');
+    probe.fillStyle = getComputedStyle(document.querySelector('.widget')).backgroundColor;
+    probe.fillRect(0, 0, 1, 1);
+    const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+    return { r, g, b, toned: document.body.classList.contains('toned') };
+  }, stripes);
+  const text = JSON.stringify;
+  const plain = await picture(['#777777', 1]);
+  ok(!plain.toned && plain.r === 253 && plain.b === 238, 'a gray picture leaves the paper as it is', text(plain));
+  const green = await picture(['#2f8f4a', 0.6], ['#d8d8d8', 0.4]);
+  ok(green.toned && green.g > green.r, 'a forest makes it greenish', text(green));
+  const blue = await picture(['#3b82d0', 0.7], ['#e08030', 0.3]);
+  ok(blue.b > plain.b + 3, 'the color with the larger share counts', text(blue));
+  const speck = await picture(['#dddddd', 0.97], ['#ff0000', 0.03]);
+  ok(Math.abs(speck.g - plain.g) <= 4, 'a small speck hardly does', text(speck));
+  await picture(['#3b82d0', 0.7], ['#e08030', 0.3]);
+  await p.reload();
+  await p.waitForSelector('.widget');
+  await p.waitForTimeout(300);
+  ok(await p.evaluate(() => document.body.classList.contains('toned')), 'stays after a reload');
+  for (const colorScheme of ['light', 'dark']) {
+    await p.emulateMedia({ colorScheme });
+    await p.waitForTimeout(150);
+    const ratio = await contrasts();
+    ok(ratio.text >= 7 && ratio.muted >= 4.5, `readable, ${colorScheme}`, text(ratio));
+  }
+  await board({ surface: 'mica' });
+  await p.waitForTimeout(150);
+  ok(!(await p.evaluate(() => document.body.classList.contains('toned'))), 'only for paper');
 });
 
 ok(!errors.length, 'no errors', JSON.stringify(errors));

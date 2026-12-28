@@ -4,6 +4,7 @@ import { placePicker } from './lib/place-picker.js';
 import { formDialog, FormError, guard, toast } from './lib/ui.js';
 import { initTooltips } from './lib/tooltip.js';
 import { openBoardSettings } from './settings.js';
+import { imageTone } from './lib/tone.js';
 import { WIDGETS } from './widgets/index.js';
 import * as store from './lib/store.js';
 import { LockedError } from './lib/vault.js';
@@ -209,7 +210,6 @@ function sync() {
   board.dataset.look = settings.look;
   document.body.dataset.surface = settings.surface;
   document.body.classList.toggle('outlined', settings.outline);
-  document.body.classList.toggle('shadowed', settings.shadow);
   document.body.style.setProperty('--opacity', `${settings.opacity}%`);
 
   for (const [id, entry] of mounted) {
@@ -277,16 +277,24 @@ document.addEventListener('keydown', (event) => {
 });
 
 async function applyBackground() {
-  const { background, backgroundColor, gradient } = store.getState().settings;
+  const { background, backgroundColor, gradient, surface } = store.getState().settings;
   const turn = applyBackground.turn = (applyBackground.turn ?? 0) + 1;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
   if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
   const { style } = document.body;
   style.backgroundColor = background === 'color' ? backgroundColor : '';
   style.setProperty('--page-color', backgroundColor);
+  document.body.dataset.background = background;
   document.body.classList.toggle('mesh', background === 'color' && gradient);
   const value = image ? `url("${image}")` : '';
   if (applyBackground.last !== value) style.backgroundImage = applyBackground.last = value;
+
+  // Paper takes on a little of the color behind it.
+  let tone = background === 'color' ? backgroundColor : '';
+  if (image && surface === 'paper') tone = await imageTone(image);
+  if (turn !== applyBackground.turn) return;
+  style.setProperty('--tone', tone);
+  document.body.classList.toggle('toned', Boolean(tone));
 }
 
 /* ---------- Moving and resizing widgets ---------- */
