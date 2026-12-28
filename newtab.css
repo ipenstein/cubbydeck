@@ -242,7 +242,8 @@ dialog header { display: flex; align-items: center; justify-content: space-betwe
 dialog h2 { margin: 0; font-size: 17px; font-weight: 600; }
 .dialog-body { display: grid; gap: 14px; padding: 16px 20px; }
 .dialog-body p { margin: 0; }
-dialog footer { display: flex; gap: 8px; padding: 12px 20px 18px; }
+dialog footer { display: flex; align-items: center; gap: 8px; padding: 12px 20px 18px; }
+dialog footer small { color: var(--muted); font-size: 12.5px; }
 .spacer { flex: 1; }
 fieldset { margin: 0; padding: 0; border: 0; }
 legend { margin-bottom: 6px; padding: 0; }

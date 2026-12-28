@@ -282,6 +282,7 @@ export async function openBoardSettings(tab) {
 
   const closed = formDialog({
     title: t('boardSettings'),
+    note: t('version', chrome.runtime.getManifest().version),
     className: 'board-settings',
     content: tabs.el,
     submit: t('save'),

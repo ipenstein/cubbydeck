@@ -116,5 +116,12 @@ await step('picture', async () => {
   ok((await look()).image.startsWith('url("data:image'), 'stays after saving');
 });
 
+await step('version', async () => {
+  await open('Allgemein');
+  const version = await p.evaluate(() => chrome.runtime.getManifest().version);
+  ok(await dialog.locator('footer small').textContent() === `Version ${version}`, 'shown at the bottom');
+  await press('Abbrechen');
+});
+
 ok(!errors.length, 'no errors', JSON.stringify(errors));
 await ctx.close();

@@ -1758,5 +1758,13 @@
         "content": "$1"
       }
     }
+  },
+  "version": {
+    "message": "Version $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }
