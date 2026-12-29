@@ -1943,5 +1943,25 @@
   },
   "jwtUnchecked": {
     "message": "Die Signatur wird nicht geprüft. Ob das Token echt ist, zeigt das Werkzeug also nicht."
+  },
+  "edit": {
+    "message": "Bearbeiten"
+  },
+  "moveTo": {
+    "message": "Verschieben nach …"
+  },
+  "entryMenu": {
+    "message": "Lesezeichen oder Ordner"
+  },
+  "moveSubmit": {
+    "message": "Verschieben"
+  },
+  "moveNamed": {
+    "message": "„$name$“ verschieben",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { h, t, icon, iconButton } from '../lib/dom.js';
 import { getFolder, nameOf, onBookmarksChanged } from '../lib/bookmarks.js';
 import { acceptDrops, makeDraggable } from '../lib/bookmark-drag.js';
-import { addEntry, editEntry } from '../lib/bookmark-edit.js';
+import { addEntry, chooseFolderFor, editEntry, removeEntry } from '../lib/bookmark-edit.js';
 import { bookmarkLink } from '../lib/links.js';
 import { guard, popupMenu } from '../lib/ui.js';
 
@@ -28,6 +28,13 @@ export default {
       ['folder', t('folder'), () => addEntry(currentId, true)],
     ]);
 
+    let chosen; // entry the context menu was opened for
+    const entryMenu = popupMenu(t('entryMenu'), [
+      ['edit', t('edit'), () => editEntry(chosen, replaceFolders)],
+      ['folder', t('moveTo'), () => chooseFolderFor(chosen)],
+      ['trash', t('delete'), () => removeEntry(chosen, replaceFolders)],
+    ]);
+
     const item = (node) => {
       const label = h('span', { class: 'label' }, nameOf(node));
       const entry = node.url
@@ -37,6 +44,11 @@ export default {
       if (node.unmodifiable) return h('li', {}, entry);
       const li = h('li', {}, entry, iconButton('edit', t('editNamed', nameOf(node)),
         () => guard(() => editEntry(node, replaceFolders)), { class: 'icon-button edit' }));
+      li.addEventListener('contextmenu', (event) => {
+        if (event.shiftKey) return; // for the menu of the browser
+        chosen = node;
+        entryMenu.openAt(event);
+      });
       makeDraggable(li, node);
       return li;
     };
@@ -84,6 +96,6 @@ export default {
     acceptDrops(body, () => shown);
     await refresh();
     const unsubscribe = onBookmarksChanged(() => guard(refresh));
-    return () => { unsubscribe(); menu.remove(); };
+    return () => { unsubscribe(); menu.remove(); entryMenu.remove(); };
   },
 };

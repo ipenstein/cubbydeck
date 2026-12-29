@@ -133,6 +133,66 @@ await step('delete a full folder and undo', async () => {
   await p.reload(); await p.waitForSelector('.bookmarks'); await wait(400);
   ok(J(await names(W('Home'))) === J(inHome), 'also after a reload');
 });
+await step('context menu', async () => {
+  const menu = p.locator('.menu.popup:popover-open');
+  const pick = async (w, n, action) => {
+    await li(w, n).click({ button: 'right', position: { x: 30, y: 20 } });
+    await menu.getByRole('button', { name: action }).click();
+    await wait();
+  };
+  const games = await names(W('Games'));
+  await li(W('Games'), 'YouTube').click({ button: 'right', position: { x: 30, y: 20 } });
+  const [a, b] = [await li(W('Games'), 'YouTube').boundingBox(), await menu.boundingBox()];
+  ok(Math.abs(b.x - a.x - 30) < 2 && Math.abs(b.y - a.y - 20) < 2, 'opens at the pointer', J([a, b]));
+  ok(J(await menu.getByRole('button').allTextContents()) === J(['Bearbeiten', 'Verschieben nach …', 'Löschen']), 'three options');
+  ok(await p.locator('#context-menu:popover-open').count() === 0, 'not the menu of the background');
+  await p.keyboard.press('Escape');
+  ok(await menu.count() === 0, 'Escape closes it');
+  const allowed = (init) => li(W('Games'), 'YouTube').evaluate((el, x) => el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, ...x })), init);
+  ok(await allowed({ shiftKey: true }) && await menu.count() === 0, 'Shift leaves the menu to the browser');
+
+  await pick(W('Games'), 'YouTube', 'Bearbeiten');
+  ok(await dialog.getByLabel('Adresse').inputValue() === 'https://youtube.com/', 'edits a bookmark');
+  await dialog.getByRole('button', { name: 'Abbrechen' }).click(); await wait();
+
+  await pick(W('Games'), 'YouTube', 'Verschieben nach');
+  ok(await dialog.locator('select option:checked').textContent().then((x) => x.trim()) === 'Games', 'starts with its folder');
+  await dialog.getByRole('button', { name: 'Verschieben' }).click(); await wait();
+  ok(J(await names(W('Games'))) === J(games), 'its own folder changes nothing', J(await names(W('Games'))));
+  const choose = (n) => dialog.locator('select').evaluate((el, name) => {
+    el.value = [...el.options].find((o) => o.textContent.trim() === name).value;
+    el.dispatchEvent(new Event('change'));
+  }, n);
+  await pick(W('Games'), 'YouTube', 'Verschieben nach');
+  await choose('Home');
+  await dialog.getByRole('button', { name: 'Verschieben' }).click(); await wait();
+  ok((await names(W('Home'))).at(-1) === 'YouTube' && !(await names(W('Games'))).includes('YouTube'), 'moves a bookmark', J(await names(W('Home'))));
+  await undo(); await wait();
+  ok(J(await names(W('Games'))) === J(games), 'undo');
+
+  await pick(bar, 'Home', 'Verschieben nach');
+  const offered = await dialog.locator('select option').evaluateAll((all) => all.map((o) => o.textContent.trim()));
+  ok(offered.includes('Games') && !offered.includes('Home') && !offered.includes('Unterordner'), 'a folder can not go into itself', J(offered));
+  await choose('Neuer Ordner …');
+  await dialog.getByLabel('Name des neuen Ordners').fill('Archiv');
+  await dialog.getByRole('button', { name: 'Verschieben' }).click(); await wait();
+  ok(J(await stored('Archiv')) === J(['Home']) && !(await names(bar)).includes('Home'), 'moves a folder into a new one', J(await stored('Archiv')));
+  await undo(); await wait();
+  ok((await names(bar)).includes('Home'), 'and back');
+
+  await pick(bar, 'Home', 'Löschen');
+  ok((await dialog.textContent()).includes('Einträge darin'), 'asks before deleting a full folder');
+  await dialog.getByRole('button', { name: 'Abbrechen' }).click(); await wait();
+  await pick(W('Games'), 'YouTube', 'Löschen');
+  ok(!(await names(W('Games'))).includes('YouTube'), 'deletes a bookmark');
+  await undo(); await wait();
+  ok(J(await names(W('Games'))) === J(games), 'undo brings it back');
+
+  await li(W('Games'), 'YouTube').locator('.entry').focus();
+  await p.keyboard.press('ContextMenu'); await wait();
+  ok(await menu.count() === 1, 'also with the keyboard');
+  await p.keyboard.press('Escape');
+});
 await step('links still work', async () => {
   await li(W('Home'), 'Unterordner').locator('.entry').click(); await wait();
   ok(await W('Home').locator('.crumb').isVisible(), 'folder opens');

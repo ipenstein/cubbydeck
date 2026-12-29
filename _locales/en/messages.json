@@ -1943,5 +1943,25 @@
   },
   "jwtUnchecked": {
     "message": "The signature isn’t checked, so this doesn’t show whether the token is genuine."
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "moveTo": {
+    "message": "Move to …"
+  },
+  "entryMenu": {
+    "message": "Bookmark or folder"
+  },
+  "moveSubmit": {
+    "message": "Move"
+  },
+  "moveNamed": {
+    "message": "Move “$name$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }
