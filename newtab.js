@@ -7,6 +7,7 @@ import { initTooltips } from './lib/tooltip.js';
 import { exportFile, lastExport, openBoardSettings } from './settings.js';
 import { isBackupDue, onBackupChanged, postpone } from './lib/backup.js';
 import { imageTone } from './lib/tone.js';
+import { blurredImage } from './lib/blur.js';
 import { WIDGETS } from './widgets/index.js';
 import * as store from './lib/store.js';
 import { LockedError } from './lib/vault.js';
@@ -302,6 +303,9 @@ async function applyBackground() {
   if (turn !== applyBackground.turn) return;
   style.setProperty('--tone', tone);
   document.body.classList.toggle('toned', Boolean(tone));
+
+  const blurred = image && surface === 'mica' ? `url("${await blurredImage(image)}")` : 'none';
+  if (turn === applyBackground.turn) style.setProperty('--blurred', blurred);
 }
 
 /* ---------- Moving and resizing widgets ---------- */

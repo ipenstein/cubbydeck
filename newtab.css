@@ -170,11 +170,13 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
   & .sized .crumb:not(:hover) { background: color-mix(in srgb, var(--panel) 80%, transparent); backdrop-filter: blur(10px); }
 }
 
-/* Mica: nearly opaque and only tinted by the background */
+/* Mica: nearly opaque and only tinted by the background. Colors and gradients are soft anyway, for images there is
+   a blurred copy (lib/blur.js) in the same place as the image of the page. */
 [data-surface="mica"] {
-  --backdrop: blur(40px) saturate(150%);
   & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
     --glass: light-dark(rgb(243 243 243 / .88), rgb(32 32 32 / .88));
+    background: linear-gradient(var(--glass) 0 0), var(--blurred, none) center / cover fixed no-repeat;
+    backdrop-filter: none;
   }
 }
 

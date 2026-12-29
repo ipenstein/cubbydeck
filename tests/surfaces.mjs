@@ -68,6 +68,59 @@ await step('settings', async () => {
   ok(style.backgroundColor.includes('0.75'), 'translucent as chosen', JSON.stringify(style));
 });
 
+await step('mica without live blur', async () => {
+  const draw = (color) => p.evaluate((c) => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 1600, height: 900 });
+    const context = canvas.getContext('2d');
+    context.fillStyle = c;
+    context.fillRect(0, 0, 1600, 900);
+    context.fillStyle = 'white';
+    for (let x = 0; x < 1600; x += 40) context.fillRect(x, 0, 20, 900); // stripes, which the blur has to remove
+    return canvas.toDataURL('image/jpeg', 0.9);
+  }, color);
+  const show = async (settings, image) => {
+    await p.evaluate(async ([values, data]) => {
+      const { board } = await chrome.storage.local.get('board');
+      Object.assign(board.settings, { surface: 'mica', ...values });
+      await chrome.storage.local.set({ ...(data && { backgroundImage: data }), board: { ...board, by: 'test' } });
+    }, [settings, image]);
+    await p.waitForTimeout(600);
+  };
+  const state = () => p.evaluate(() => {
+    const { backdropFilter, backgroundImage } = getComputedStyle(document.querySelector('.type-notes'));
+    return { backdropFilter, image: /url\("data:image\/jpeg[^"]*/.exec(backgroundImage)?.[0] ?? null, kept: JSON.parse(localStorage.getItem('blurredImages') ?? '[]').length };
+  });
+  await show({ background: 'default' });
+  let now = await state();
+  ok(now.backdropFilter === 'none' && now.image === null, 'gradients need no blur', JSON.stringify(now));
+  await show({ background: 'image' }, await draw('#c02020'));
+  const red = await state();
+  ok(red.backdropFilter === 'none' && red.image && red.kept === 1, 'an image has a blurred copy', JSON.stringify(red).slice(0, 200));
+  const copy = await p.evaluate(async (src) => {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    const context = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height }).getContext('2d');
+    context.drawImage(image, 0, 0);
+    const row = context.getImageData(0, image.height >> 1, image.width, 1).data;
+    const green = Array.from({ length: image.width }, (_, i) => row[i * 4 + 1]);
+    return { size: [image.width, image.height], bytes: src.length, range: Math.max(...green) - Math.min(...green), corner: green[0] };
+  }, red.image.slice(5));
+  ok(copy.size.join() === '192,108' && copy.bytes < 20000, 'small, in the same shape', JSON.stringify(copy));
+  ok(copy.range < 40 && copy.corner > 60, 'soft up to its edges', JSON.stringify(copy));
+  await p.reload();
+  await p.waitForSelector('.widget');
+  await p.waitForTimeout(400);
+  ok((await state()).image === red.image, 'kept for the next tab');
+  await show({}, await draw('#2020c0'));
+  now = await state();
+  ok(now.image && now.image !== red.image && now.kept === 2, 'follows another image');
+  for (const color of ['#111', '#222', '#333', '#444']) await show({}, await draw(color));
+  ok((await state()).kept === 4, 'only keeps the last ones');
+  await show({ surface: 'smooth', background: 'default' });
+  ok((await state()).image === null, 'gone with mica');
+});
+
 await step('boards from before', async () => {
   const after = async (settings) => {
     await p.evaluate(async (change) => {
