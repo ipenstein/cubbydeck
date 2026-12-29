@@ -68,7 +68,13 @@ await step('automatic', async () => {
   const green = await hue();
   ok(green > 135 && green < 160, 'and another one', String(green));
   await set({ surface: 'paper', background: 'default' });
-  ok((await vars()).includes('#9a4f2a'), 'terracotta on plain paper');
+  const paper = await vars();
+  ok(paper.includes('#e0a676'), 'apricot on paper', paper);
+  await set({ background: 'image' }, await picture('#3a2a7a'));
+  ok(await vars() === paper, 'whatever the picture');
+  await set({ surface: 'mica' });
+  const violet = await hue();
+  ok(violet > 270 && violet < 300, 'while mica follows it', String(violet));
   await set({ surface: 'mica' });
 });
 
@@ -76,7 +82,7 @@ await step('choosing', async () => {
   const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
   await open();
   const radios = dialog.locator('.accents input');
-  ok(await radios.count() === 14 && await radios.first().isChecked(), 'automatic is the default', String(await radios.count()));
+  ok(await radios.count() === 15 && await radios.first().isChecked(), 'automatic is the default', String(await radios.count()));
   const tops = new Set(await radios.evaluateAll((all) => all.slice(1).map((el) => Math.round(el.getBoundingClientRect().top))));
   ok(tops.size === 1, 'all colors in one row');
   ok(await dialog.getByRole('combobox', { name: /^Darstellung/ }).count() === 0, 'only one look');

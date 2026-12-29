@@ -2021,7 +2021,7 @@
     "message": "Accent color"
   },
   "accentAuto": {
-    "message": "Automatic, matching the background"
+    "message": "Automatic, matching the board"
   },
   "accentGray": {
     "message": "Gray"
@@ -2073,5 +2073,8 @@
   },
   "textLarge": {
     "message": "Large"
+  },
+  "accentApricot": {
+    "message": "Apricot"
   }
 }

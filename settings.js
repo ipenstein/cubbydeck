@@ -93,7 +93,7 @@ function accentPicker() {
     return input;
   };
   const auto = radio('auto', 'conic-gradient(from 30deg, #e5484d, #ffc53d, #30a46c, #0090ff, #8e4ec6, #e5484d)');
-  const inputs = [auto, ...Object.entries(ACCENTS).map(([name, [light, dark, fill]]) => radio(name, name === 'amber' ? fill : `light-dark(${fill}, color-mix(in oklab, ${fill} 55%, ${dark}))`))];
+  const inputs = [auto, ...Object.entries(ACCENTS).map(([name, [, dark, fill]]) => radio(name, ['apricot', 'amber'].includes(name) ? fill : `light-dark(${fill}, color-mix(in oklab, ${fill} 55%, ${dark}))`))];
   return {
     el: h('fieldset', {}, h('legend', {}, t('accent')), h('div', { class: 'accents' }, h('label', {}, auto, t('accentAuto')), inputs.slice(1))),
     get value() { return inputs.find((x) => x.checked).value; },

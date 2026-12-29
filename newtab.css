@@ -548,7 +548,7 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .consent ul { display: grid; gap: 6px; margin: 0 0 14px; padding-left: 18px; list-style: disc; }
 
 /* Accent color */
-.accents { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.accents { display: flex; flex-wrap: wrap; gap: 10px 7px; }
 .accents input { appearance: none; width: 26px; height: 26px; margin: 0; border-radius: 50%; background: var(--swatch); cursor: pointer; }
 .accents input:checked { outline: 2px solid var(--text); outline-offset: 2px; }
 .accents input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -562,7 +562,7 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .own-color { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 12px; cursor: pointer; }
 
 /* Settings of the board: at the side and without a dark backdrop, so that changes can be seen */
-.board-settings { width: min(max(490px, 33.75rem), calc(100vw - 32px)); margin: 14px 20px auto auto; max-height: calc(100vh - 28px); }
+.board-settings { width: min(max(510px, 33.75rem), calc(100vw - 32px)); margin: 14px 20px auto auto; max-height: calc(100vh - 28px); }
 .board-settings::backdrop { background: none; }
 .tabbed { min-width: 0; }
 .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -6px 16px; border-bottom: 1px solid var(--line); }
