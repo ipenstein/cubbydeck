@@ -1,7 +1,7 @@
 import { start, ok, step, settingsTab } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('looks');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const home = p.locator('.widget', { has: p.locator('h2', { hasText: /^Home$/ }) });
 const close = home.getByRole('button', { name: 'Widget entfernen' });
 const away = async () => {

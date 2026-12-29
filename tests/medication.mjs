@@ -1,7 +1,7 @@
 import { start, ok, step, overlaps, contents, settingsTab } from './helpers.mjs';
 import { readFileSync } from 'fs';
 const { ctx, p, errors } = await start('h');
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const w = p.locator('.type-medication');
 const at = async (t) => {
   await p.clock.setFixedTime(new Date(t));

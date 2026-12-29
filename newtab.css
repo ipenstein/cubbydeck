@@ -8,6 +8,10 @@ html { overflow-x: clip; }
    scrollbar-gutter would do the same, but leaves a blank strip next to a background image. */
 body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: flex; flex-direction: column; padding: 14px 20px var(--board-bottom); background: var(--page) center / cover fixed no-repeat; }
 
+/* A fixed background is as wide as the window without the scrollbar, so it would jump when that comes and goes.
+   This layer shows it across the whole window. */
+body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; width: 100vw; height: 100vh; background: inherit; background-attachment: scroll; pointer-events: none; }
+
 /* Default background: a gradient that follows the color scheme */
 [data-background="default"]:not([data-surface="paper"]) { --page-color: light-dark(#bcd9d6, #17383d); --page: var(--page-color); }
 
@@ -25,6 +29,17 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 #toolbar > .button, #toolbar > .icon-button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 #toolbar > .icon-button { width: 34px; height: 34px; }
 #toolbar > :hover { border-color: var(--control-line); }
+#toolbar > :not(#backup-reminder, .menu) { flex: none; }
+#backup-reminder { display: flex; align-items: center; gap: 8px; min-width: 0; height: 34px; margin-right: auto; padding: 0 2px 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }
+#backup-reminder > .icon { flex: none; width: 16px; height: 16px; color: var(--muted); }
+#backup-reminder > button:not(.icon-button) { flex: none; padding: 4px 6px; border: 0; border-radius: 5px; background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
+#backup-reminder > button:hover { background: var(--raised); }
+#backup-reminder .icon-button { flex: none; width: 28px; height: 28px; color: var(--muted); }
+@media (max-width: 760px) {
+  #toolbar:has(#backup-reminder) { flex-wrap: wrap; }
+  #backup-reminder { flex: 1 0 100%; box-sizing: border-box; }
+  #backup-reminder .label { flex: 1; }
+}
 .menu { position: fixed; min-width: 200px; max-height: calc(100dvh - 16px); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
 .menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; text-align: left; cursor: pointer; }
 .menu button:is(:hover, :focus-visible) { background: var(--raised); }
@@ -37,6 +52,8 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 @media (max-width: 640px) { .widget-list { display: block; max-width: 300px; } }
 #add-menu { inset: 54px 20px auto auto; max-height: calc(100dvh - 62px); }
 #context-menu { inset: auto; margin: 0; }
+.menu.popup { inset: auto; margin: 0; }
+.menu.popup:not(.placed) { visibility: hidden; }
 #profile-menu { inset: auto; margin: 0; max-width: min(320px, calc(100vw - 40px)); }
 #profile-button { gap: 8px; max-width: 220px; }
 #profile-button span, .profile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -55,6 +72,11 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .widget { position: absolute; border-radius: 12px; background: var(--panel); }
 .widget:focus-within { z-index: 1; }
 .widget.dragging { opacity: .45; }
+.moving > .widget { pointer-events: none; } /* the wheel then scrolls the page, not the widget under the pointer */
+.widget > header, .bookmarks > li { user-select: none; } /* moving the mouse drags them */
+.ghost { position: fixed !important; z-index: 20 !important; max-height: 320px; overflow: hidden; opacity: .88; pointer-events: none; transition: none !important; }
+.ghost.bookmarks { display: block; border-radius: 6px; background: var(--panel); box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+.grabbing, .grabbing * { cursor: grabbing !important; }
 .widget.added { animation: added 1.4s ease-out; }
 @keyframes added { from { box-shadow: 0 0 0 4px var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .widget.added { animation: none; } .collapse .icon { transition: none; } }
@@ -134,7 +156,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 :root[data-theme="dark"] { --backdrop: blur(26px) saturate(1.8) contrast(.65) brightness(.55); }
 
 .glass {
-  & .widget, & #toolbar > .button, & #toolbar > .icon-button {
+  & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
     --glass: color-mix(in srgb, var(--panel) var(--opacity), transparent);
     background: var(--glass);
     backdrop-filter: var(--backdrop);
@@ -151,7 +173,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 /* Mica: nearly opaque and only tinted by the background */
 [data-surface="mica"] {
   --backdrop: blur(40px) saturate(150%);
-  & .widget, & #toolbar > .button, & #toolbar > .icon-button {
+  & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
     --glass: light-dark(rgb(243 243 243 / .88), rgb(32 32 32 / .88));
   }
 }
@@ -190,7 +212,7 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .outlined {
   --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
   & .widget { outline: 1px solid var(--edge); outline-offset: -1px; } /* a border would change the size */
-  & #toolbar > :is(.button, .icon-button):not(:hover) { border-color: var(--edge); }
+  & #toolbar > :is(.button, .icon-button, #backup-reminder):not(:hover) { border-color: var(--edge); }
 }
 .widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }
 [data-surface="paper"] {
@@ -211,6 +233,20 @@ body { width: calc(100vw - var(--scrollbar, 0px)); min-height: 100vh; display: f
 .edit:hover { background: var(--line); }
 li:hover > .edit, .edit:focus-visible { opacity: 1; }
 .view-list li:hover .entry { padding-right: 36px; }
+
+.position { display: flex; align-items: center; gap: 8px; }
+.position output { flex: 1; font-variant-numeric: tabular-nums; }
+
+/* Where a dragged bookmark would land */
+.bookmarks li.dragging { opacity: .4; }
+.bookmarks li:is(.drop-before, .drop-after)::after { content: ''; position: absolute; border-radius: 2px; background: var(--accent); pointer-events: none; }
+.view-list li:is(.drop-before, .drop-after)::after { right: 0; left: 0; height: 2px; }
+.view-list .drop-before::after { top: -2px; }
+.view-list .drop-after::after { bottom: -2px; }
+:is(.view-tiles, .view-icons) li:is(.drop-before, .drop-after)::after { top: 0; bottom: 0; width: 2px; }
+:is(.view-tiles, .view-icons) .drop-before::after { left: -4px; }
+:is(.view-tiles, .view-icons) .drop-after::after { right: -4px; }
+li.drop-into > .entry, .crumb.drop-into, .empty.drop-into { border-radius: 5px; outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .view-list { gap: 2px; }
 .view-tiles { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
@@ -276,6 +312,11 @@ li:hover > .edit, .edit:focus-visible { opacity: 1; }
 /* Dialogs */
 dialog { width: min(440px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: inherit; box-shadow: 0 16px 48px rgb(0 0 0 / .3); }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
+/* Fades in and out. If one dialog follows another, their backdrops blend and the page doesn't flash up between them. */
+dialog, dialog::backdrop { opacity: 0; transition: opacity .16s linear, overlay .16s allow-discrete, display .16s allow-discrete; }
+dialog[open], dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; } }
+dialog:not([open])::backdrop { pointer-events: none; }
 dialog header { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 0 20px; }
 dialog h2 { margin: 0; font-size: 17px; font-weight: 600; }
 .dialog-body { display: grid; gap: 14px; padding: 16px 20px; }
@@ -502,6 +543,9 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .contrast-table .pass { color: light-dark(#23672b, #8fd694); }
 .contrast-table .fail { color: var(--danger); }
 .contrast-table :is(td, th):first-child { padding-left: 0; }
+.tool-code { max-height: 40vh; margin: 4px 0 0; padding: 8px 40px 8px 10px; overflow: auto; border-radius: 6px; background: var(--raised); font: 13px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tool-password { display: block; min-height: 38px; overflow-wrap: anywhere; user-select: all; }
+.password-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; }
 .contrast-better { margin-top: 14px; }
 
 /* Feeds */

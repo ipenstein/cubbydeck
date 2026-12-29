@@ -1,6 +1,6 @@
 import { start, ok, step, overlaps } from './helpers.mjs';
 const { ctx, p, errors } = await start('e');
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const near = (a, b) => Math.abs(a - b) < 1.5;
 const W = (n) => p.locator('.widget', { has: p.locator('h2', { hasText: new RegExp('^' + n + '$') }) });
 const box = (n) => W(n).boundingBox();

@@ -101,7 +101,7 @@ await step('real undo, any order', async () => {
     const li = W('Lesezeichenleiste').locator('li', { hasText: n });
     await li.hover();
     await li.locator('.edit').click();
-    await p.locator('dialog').getByRole('button', { name: 'Löschen' }).click();
+    await p.locator('dialog[open]').getByRole('button', { name: 'Löschen' }).click();
     await p.waitForTimeout(150);
   };
   await p.evaluate(async () => {

@@ -1,7 +1,7 @@
 import { start, ok, step, contents, overlaps } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('snippets', true, { permissions: ['clipboard-read', 'clipboard-write'] });
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const w = p.locator('.type-snippets');
 const btn = (l, name) => l.getByRole('button', { name, exact: true });
 const stored = async () => Object.values(await contents(p)).find((x) => x?.snippets).snippets;

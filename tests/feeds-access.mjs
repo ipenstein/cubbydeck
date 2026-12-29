@@ -2,7 +2,7 @@ import { start, ok, step } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('feeds-access');
 const widget = p.locator('.type-feeds');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 
 await step('which sites are asked for', async () => {
   const origins = await p.evaluate(async () => {

@@ -92,8 +92,8 @@ await step('other tab', async () => {
 
 await step('plain text', async () => {
   await widget.getByRole('button', { name: 'Widget einstellen' }).click();
-  await p.locator('dialog').getByLabel('Markdown formatieren').uncheck();
-  await p.locator('dialog').getByRole('button', { name: 'Speichern' }).click();
+  await p.locator('dialog[open]').getByLabel('Markdown formatieren').uncheck();
+  await p.locator('dialog[open]').getByRole('button', { name: 'Speichern' }).click();
   await p.waitForTimeout(300);
   ok((await text.isVisible()) && (await text.inputValue()) === 'hier und **dort**', 'can be turned off');
   ok((await overlaps(p)) === 0, 'no overlaps');

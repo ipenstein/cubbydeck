@@ -1,7 +1,7 @@
 import { start, ok, step, settingsTab, ICON } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('settings');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const open = async (tab) => {
   await p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
   if (tab) await settingsTab(p, tab);

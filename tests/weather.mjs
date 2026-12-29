@@ -2,7 +2,7 @@ import { start, ok, step, overlaps } from './helpers.mjs';
 const real = process.argv[2] === 'real';
 const { ctx, p, errors } = await start('s');
 const J = JSON.stringify;
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const C = p.locator('.type-clock');
 const btn = (l, n) => l.getByRole('button', { name: n, exact: true });
 let calls = [],

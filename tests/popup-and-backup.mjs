@@ -37,7 +37,7 @@ await step('popup new folder', async () => {
   await q.close().catch(() => {});
 });
 const gear = () => p.getByRole('button', { name: 'Einstellungen' }).click();
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 let file;
 await step('export', async () => {
   await p.locator('.notes').fill('wichtig');

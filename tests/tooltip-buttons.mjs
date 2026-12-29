@@ -1,7 +1,7 @@
 import { start, ok, step } from './helpers.mjs';
 const { ctx, p, errors } = await start('g');
 const tip = p.locator('.tooltip');
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const W = (n) => p.locator('.widget', { has: p.locator('h2', { hasText: new RegExp('^' + n) }) });
 const away = async () => {
   await p.mouse.move(750, 880);
@@ -21,7 +21,7 @@ const shows = async (l, t) => {
 await step('header', async () => {
   for (const n of [
     'Verschieben (Pfeiltasten möglich)',
-    'Lesezeichen hinzufügen',
+    'Lesezeichen oder Ordner hinzufügen',
     'Widget einstellen',
     'Einklappen',
     'Widget entfernen',

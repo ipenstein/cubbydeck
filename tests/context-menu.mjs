@@ -71,8 +71,8 @@ await step('add', async () => {
   await p.keyboard.press('Escape');
   await rightClick(700, 850);
   await pick('Lesezeichen');
-  await p.locator('dialog').getByRole('combobox', { name: /^Ordner/ }).selectOption({ index: 1 });
-  await p.locator('dialog').getByRole('button', { name: 'Hinzufügen' }).click();
+  await p.locator('dialog[open]').getByRole('combobox', { name: /^Ordner/ }).selectOption({ index: 1 });
+  await p.locator('dialog[open]').getByRole('button', { name: 'Hinzufügen' }).click();
   await p.waitForTimeout(300);
   ok((await colsOf(p))[1].length === 4, 'also with a form in between', JSON.stringify(await colsOf(p)));
   ok((await overlaps(p)) === 0, 'no overlaps');
@@ -83,8 +83,8 @@ await step('keyboard and settings', async () => {
   await p.keyboard.press('ArrowUp');
   ok((await p.evaluate(() => document.activeElement.textContent)) === 'Einstellungen', 'arrow keys wrap around');
   await p.keyboard.press('Enter');
-  await p.locator('dialog').waitFor();
-  ok(await p.locator('dialog').getByText('Farbschema', { exact: true }).isVisible(), 'opens the settings');
+  await p.locator('dialog[open]').waitFor();
+  ok(await p.locator('dialog[open]').getByText('Farbschema', { exact: true }).isVisible(), 'opens the settings');
   await rightClick(20, 20);
   ok(!(await menu.isVisible()), 'not behind a dialog');
 });

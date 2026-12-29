@@ -1,6 +1,6 @@
 import { start, ok, step, colsOf, overlaps } from './helpers.mjs';
 const { ctx, p, errors } = await start('c');
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const cols = () => colsOf(p);
 const size = async (w) => {
   await p.setViewportSize({ width: w, height: 1200 });

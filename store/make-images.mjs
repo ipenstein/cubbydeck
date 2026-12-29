@@ -120,6 +120,7 @@ if (what === 'art') {
       await store.importBoard({ app: 'cubbydeck', version: 2, board: { settings: s, widgets, profiles: [
         { id: 'one', name: more.names[0], icon: 'home', layouts: { [cols.length]: items }, base: cols.length },
         { id: 'two', name: more.names[1], icon: 'briefcase', layouts: {} }] }, data, folderPaths: more.folderPaths });
+      await chrome.storage.local.set({ backup: { since: Date.now() } }); // no reminder, as the clock is ahead
       if (more.photo) await chrome.storage.local.set({ backgroundImage: more.photo });
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
@@ -211,7 +212,7 @@ if (what === 'art') {
     await tools.nth(0).locator('textarea').fill('{"name":"CubbyDeck","widgets":10}');
     await tools.nth(0).getByRole('button', { name: L('Formatieren', 'Format') }).click();
     await pick(1, L('Kontrast', 'Contrast'));
-    await pick(2, 'px/rem');
+    await pick(2, 'Generator');
     await p.mouse.move(640, 3);
     await p.evaluate(() => document.activeElement.blur());
   }, { folderPaths });

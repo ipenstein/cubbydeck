@@ -78,3 +78,25 @@ same([tools.parseTime('26.12.2026 17:05'), tools.parseTime('26.12.2026')].map((x
 same(tools.parseTime('2026-12-26').date.getTime(), new Date(2026, 11, 26).getTime(), 'a day begins here at midnight');
 same(['', 'morgen', '31.2.2026', '1.1.2026 25:00'].map(tools.parseTime), [null, null, null, null], 'unreadable');
 same([tools.distance(-3 * 86400000), tools.distance(5400000), tools.distance(200)], [[-3, 'day'], [2, 'hour'], [0, 'second']], 'distance');
+
+const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^a-zA-Z\d]/];
+const many = Array.from({ length: 400 }, () => tools.password({ length: 8 }).text);
+ok(many.every((x) => x.length === 8 && kinds.every((kind) => kind.test(x))), 'every password has all kinds');
+ok(new Set(many).size === 400, 'passwords differ');
+ok(Array.from({ length: 200 }, () => tools.password({ length: 30, unambiguous: true }).text).every((x) => !/[Il1O0]/.test(x)), 'without similar characters');
+const plain = tools.password({ length: 64, upper: false, digits: false, symbols: false });
+ok(/^[a-z]{64}$/.test(plain.text) && plain.bits === 300, 'only small letters', JSON.stringify(plain));
+const counts = {};
+for (const c of Array.from({ length: 400 }, () => tools.password({ length: 64, upper: false, digits: false, symbols: false }).text).join('')) counts[c] = (counts[c] ?? 0) + 1;
+ok(Object.keys(counts).length === 26 && Object.values(counts).every((n) => n > 800 && n < 1180), 'letters are evenly spread', JSON.stringify(counts));
+const uuid = tools.uuid7(Date.UTC(2022, 1, 22, 19, 22, 22));
+ok(/^017f22e2-79b0-7[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(uuid), 'UUID v7 as in RFC 9562', uuid);
+
+const part = (value) => tools.encodeBase64(typeof value === 'string' ? value : JSON.stringify(value)).replace(/=+$/, '').replaceAll('+', '-').replaceAll('/', '_');
+const token = `${part({ alg: 'HS256' })}.${part('{"sub":12345678901234567890,"name":"Jörg ???>>>","exp":1516239022}')}.c2ln`;
+const read = tools.parseJwt(` Bearer ${token.slice(0, 20)}\n${token.slice(20)} `);
+ok(read.payload.includes('12345678901234567890') && read.claims.name === 'Jörg ???>>>', 'reads a token', JSON.stringify(read));
+same(tools.parseJwt(`${part({ alg: 'none' })}.${part({})}.`)?.payload, '{}', 'without a signature');
+same(tools.parseJwt(`${part({ enc: 'A256GCM' })}.a.b.c.d`), { encrypted: true }, 'encrypted');
+same(['', 'a.b.c', 'www.example.com', `${part([1])}.${part({})}.x`, `${part({})}.${part('null')}.x`].map(tools.parseJwt), [null, null, null, null, null], 'no token');
+same([tools.claimDate(1516239022)?.toISOString(), tools.claimDate('1516239022'), tools.claimDate(undefined), tools.claimDate(1e300)], ['2018-01-18T01:30:22.000Z', null, null, null], 'times in a token');

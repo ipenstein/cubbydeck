@@ -10,7 +10,7 @@ const base = `http://127.0.0.1:${web.address().port}`;
 
 const { ctx, p, errors } = await start('parking', true, { grantOptional: true });
 const widget = p.locator('.type-parking');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const session = widget.locator('.session');
 const toast = (name) => p.locator('.toasts').getByRole('button', { name, exact: true }).last();
 const wait = (ms = 400) => p.waitForTimeout(ms);

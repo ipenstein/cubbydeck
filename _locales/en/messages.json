@@ -202,7 +202,7 @@
     "message": "A folder of your bookmarks as a list, tiles or icons."
   },
   "widgetBookmarksLong": {
-    "message": "Shows a folder from the bookmarks of your browser. What you change here changes there too, and the other way round."
+    "message": "Shows a folder from the bookmarks of your browser. What you change here changes there too, and the other way round. Drag entries to sort them. Dropped on a folder or in another bookmark widget, they move there."
   },
   "widgetSearch": {
     "message": "Search"
@@ -1081,7 +1081,7 @@
     "message": "Small helpers for web development, such as JSON and colors."
   },
   "widgetToolsLong": {
-    "message": "For formatting, converting and checking, for example JSON, timestamps or color contrast. Everything is worked out on your computer and nothing is saved."
+    "message": "For formatting, converting, checking and generating, for example JSON, color contrast or passwords. Everything is worked out on your computer and nothing is saved."
   },
   "copy": {
     "message": "Copy"
@@ -1781,5 +1781,258 @@
         "content": "$1"
       }
     }
+  },
+  "addEntry": {
+    "message": "Add bookmark or folder"
+  },
+  "bookmark": {
+    "message": "Bookmark"
+  },
+  "addFolder": {
+    "message": "Add folder"
+  },
+  "editFolder": {
+    "message": "Edit folder"
+  },
+  "folderName": {
+    "message": "Folder name"
+  },
+  "deleteFolder": {
+    "message": "Delete folder"
+  },
+  "position": {
+    "message": "Position"
+  },
+  "moveForward": {
+    "message": "Move forward"
+  },
+  "moveBack": {
+    "message": "Move back"
+  },
+  "positionOf": {
+    "message": "$n$ of $count$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "deleteFolderText": {
+    "message": "“$name$” will be deleted from your browser with everything in it. Entries inside: $count$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkMoved": {
+    "message": "“$name$” moved to “$folder$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      }
+    }
+  },
+  "generatorTool": {
+    "message": "Generator"
+  },
+  "password": {
+    "message": "Password"
+  },
+  "passwordLength": {
+    "message": "Length"
+  },
+  "passwordUpper": {
+    "message": "Capital letters"
+  },
+  "passwordDigits": {
+    "message": "Digits"
+  },
+  "passwordSymbols": {
+    "message": "Symbols"
+  },
+  "passwordUnambiguous": {
+    "message": "Without I, l, 1, O and 0"
+  },
+  "passwordWeak": {
+    "message": "Rather weak, about $P1$ bits",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordGood": {
+    "message": "Good, about $P1$ bits",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordStrong": {
+    "message": "Very strong, about $P1$ bits",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordNew": {
+    "message": "New password"
+  },
+  "uuidNew": {
+    "message": "New UUIDs"
+  },
+  "uuidHint": {
+    "message": "v4 is purely random. v7 starts with the time and can therefore be sorted by it."
+  },
+  "jwtInput": {
+    "message": "JSON Web Token"
+  },
+  "jwtInvalid": {
+    "message": "This is not a readable JWT."
+  },
+  "jwtEncrypted": {
+    "message": "This token is encrypted and can’t be read without its key."
+  },
+  "jwtExpired": {
+    "message": "Expired: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jwtExpires": {
+    "message": "Expires: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jwtNotYet": {
+    "message": "Not valid yet, only $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "jwtNoExpiry": {
+    "message": "No expiry time"
+  },
+  "jwtIssued": {
+    "message": "Issued"
+  },
+  "jwtFrom": {
+    "message": "Valid from"
+  },
+  "jwtUntil": {
+    "message": "Valid until"
+  },
+  "jwtUnchecked": {
+    "message": "The signature isn’t checked, so this doesn’t show whether the token is genuine."
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "moveTo": {
+    "message": "Move to …"
+  },
+  "entryMenu": {
+    "message": "Bookmark or folder"
+  },
+  "moveSubmit": {
+    "message": "Move"
+  },
+  "moveNamed": {
+    "message": "Move “$name$”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupReminder": {
+    "message": "Remind me of a backup"
+  },
+  "backupAfter": {
+    "message": "after $P1$ days without an export",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNever": {
+    "message": "never"
+  },
+  "backupLast": {
+    "message": "Last backup: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNone": {
+    "message": "No backup yet"
+  },
+  "backupNow": {
+    "message": "Export"
+  },
+  "backupLater": {
+    "message": "Remind me in a week"
+  },
+  "backupPostponed": {
+    "message": "You’ll be reminded in a week"
+  },
+  "backupOff": {
+    "message": "Don’t remind me again"
+  },
+  "backupDone": {
+    "message": "Backup exported. Notes and medication are readable in it."
+  },
+  "openInTab": {
+    "message": "Open in new tab"
+  },
+  "copyAddress": {
+    "message": "Copy address"
+  },
+  "openAll": {
+    "message": "Open all ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAllTitle": {
+    "message": "Open all?"
+  },
+  "openAllText": {
+    "message": "“$P1$” contains $P2$ bookmarks. Each one opens in its own tab.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "open": {
+    "message": "Open"
   }
 }

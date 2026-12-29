@@ -1,9 +1,11 @@
 import { h, t, icon, iconButton, field, checkbox, select, translatePage } from './lib/dom.js';
 import { folderPicker } from './lib/bookmarks.js';
 import { placePicker } from './lib/place-picker.js';
-import { formDialog, FormError, guard, toast } from './lib/ui.js';
+import { formDialog, FormError, guard, moveInMenu, toast } from './lib/ui.js';
+import { draggable } from './lib/drag.js';
 import { initTooltips } from './lib/tooltip.js';
-import { openBoardSettings } from './settings.js';
+import { exportFile, lastExport, openBoardSettings } from './settings.js';
+import { isBackupDue, onBackupChanged, postpone } from './lib/backup.js';
 import { imageTone } from './lib/tone.js';
 import { WIDGETS } from './widgets/index.js';
 import * as store from './lib/store.js';
@@ -34,7 +36,7 @@ function mount(widget) {
   const actions = h('span', { class: 'actions' });
   const { collapsed } = widget;
   const body = h('div', { class: 'widget-body', hidden: collapsed });
-  const header = h('header', { draggable: 'true' },
+  const header = h('header', {},
     iconButton('grip', t('move'), null, { class: 'icon-button grip', onkeydown: (e) => moveByKey(e, id) }),
     title,
     actions,
@@ -62,8 +64,7 @@ function mount(widget) {
     def.scrollable ? heightHandle(id) : '');
   sizes.observe(el);
 
-  header.addEventListener('dragstart', (event) => startDrag(event, el));
-  header.addEventListener('dragend', endDrag);
+  draggable(header, (event) => startDrag(event, el), el);
 
   const ctx = {
     id,
@@ -80,6 +81,7 @@ function mount(widget) {
       title.textContent = text;
       el.setAttribute('aria-label', text);
     },
+    replaceFolders: store.replaceFolders,
     setActions: (...els) => actions.replaceChildren(...els),
     openSettings: () => openWidgetSettings(id),
   };
@@ -169,12 +171,14 @@ function fold(entry, collapsed) {
   const from = frame(body.hidden ? 0 : body.offsetHeight);
   const headerFrom = el.classList.contains('bare') ? 0 : header.offsetHeight;
   [body, header].forEach((x) => x.getAnimations().forEach((a) => a.cancel()));
-  el.classList.remove('bare');
   el.classList.remove('folding');
   el.classList.toggle('collapsed', collapsed);
   body.hidden = false;
+  // Measured as it will be in the end: without a header, there is another padding and more room.
+  el.classList.toggle('bare', entry.bare && !collapsed);
   position();
   const to = frame(collapsed ? 0 : body.offsetHeight);
+  el.classList.remove('bare');
 
   el.classList.add('folding');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -302,8 +306,6 @@ async function applyBackground() {
 
 /* ---------- Moving and resizing widgets ---------- */
 
-let dragged = null; // { item, el, count, items, colOffset }
-
 function startPreview() {
   board.classList.add('animated');
   preview = store.getLayout(Number(board.dataset.columns));
@@ -328,40 +330,25 @@ function showPreview(items) {
 }
 
 function startDrag(event, el) {
-  const { id } = el.dataset;
   const count = Number(board.dataset.columns);
-  const offset = event.clientX - el.getBoundingClientRect().left;
+  const colOffset = Math.floor((event.clientX - el.getBoundingClientRect().left) / columnStep(count));
   const items = startPreview();
-  const item = items.find((o) => o.id === id);
-  dragged = { item, el, count, items, colOffset: Math.floor(offset / columnStep(count)) };
-  event.dataTransfer.effectAllowed = 'move';
-  event.dataTransfer.setData('application/x-cubbydeck', id);
-  event.dataTransfer.setDragImage(el, offset, 16);
-  setTimeout(() => el.classList.add('dragging'));
+  const item = items.find((o) => o.id === el.dataset.id);
+  board.classList.add('moving');
+  return {
+    parent: board,
+    move(x, y) {
+      if (!preview) return;
+      const box = board.getBoundingClientRect();
+      const col = clamp(Math.floor((x - box.left) / columnStep(count)) - colOffset, 0, count - item.span);
+      showPreview(place(items, { ...item, col }, count, y - box.top));
+    },
+    end(dropped) {
+      board.classList.remove('moving');
+      if (preview) endPreview(dropped);
+    },
+  };
 }
-
-function endDrag() {
-  if (!dragged) return;
-  dragged.el.classList.remove('dragging');
-  dragged = null;
-  if (preview) endPreview(false); // not dropped, e.g. cancelled with Escape
-}
-
-document.addEventListener('dragover', (event) => {
-  if (!dragged || !preview) return;
-  event.preventDefault();
-  event.dataTransfer.dropEffect = 'move';
-  const { item, count, items, colOffset } = dragged;
-  const box = board.getBoundingClientRect();
-  const col = clamp(Math.floor((event.clientX - box.left) / columnStep(count)) - colOffset, 0, count - item.span);
-  showPreview(place(items, { ...item, col }, count, event.clientY - box.top));
-});
-
-document.addEventListener('drop', (event) => {
-  if (!dragged || !preview) return;
-  event.preventDefault();
-  endPreview(true);
-});
 
 /** Follows the pointer from a handle and saves the previewed arrangement when it is released. */
 function trackHandle(event, items, onMove) {
@@ -613,25 +600,6 @@ const widgetButtons = (onPick) => h('div', { class: 'widget-list' }, Object.valu
     icon(def.icon), h('span', {}, t(def.label), h('small', {}, about)));
 }));
 
-/** Arrow keys walk through the buttons of a menu, left and right switch between its columns. */
-function moveInMenu(event) {
-  if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
-    const from = document.activeElement;
-    const beside = [...from.parentElement.children].find((el) => el.offsetTop === from.offsetTop
-      && (event.key === 'ArrowRight' ? el.offsetLeft > from.offsetLeft : el.offsetLeft < from.offsetLeft));
-    if (!beside || !from.closest('.widget-list')) return;
-    event.preventDefault();
-    beside.focus();
-    return;
-  }
-  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-  if (!step) return;
-  event.preventDefault();
-  const buttons = [...event.currentTarget.querySelectorAll('button')];
-  const from = buttons.indexOf(document.activeElement);
-  buttons.at((from < 0 && step < 0 ? -1 : from + step) % buttons.length).focus();
-}
-
 /** Right-clicking the background offers new widgets, which land where the click was. */
 function buildContextMenu() {
   let point;
@@ -664,6 +632,26 @@ function buildContextMenu() {
     if (event.buttons) document.addEventListener('pointerup', () => setTimeout(show), { once: true });
     else show();
   });
+}
+
+/** Reminds of a backup in the toolbar, if it is time. */
+async function showReminder() {
+  const turn = showReminder.turn = (showReminder.turn ?? 0) + 1;
+  const text = await isBackupDue() ? await lastExport() : null;
+  if (turn !== showReminder.turn) return; // something has changed meanwhile
+  const old = document.querySelector('#backup-reminder');
+  if (!text) old?.remove();
+  if (!text || old) return;
+  document.querySelector('#toolbar').prepend(h('div', { id: 'backup-reminder', role: 'status' },
+    icon('info'), h('span', { class: 'label', 'data-tip': true }, text),
+    h('button', { type: 'button', onclick: () => guard(async () => {
+      await exportFile();
+      toast(t('backupDone'));
+    }) }, t('backupNow')),
+    iconButton('close', t('backupLater'), () => guard(async () => {
+      await postpone();
+      toast(t('backupPostponed'), { label: t('backupOff'), run: () => store.setReminder(0) });
+    }))));
 }
 
 function buildToolbar() {
@@ -699,6 +687,10 @@ guard(async () => {
   await store.load();
   store.onStateChanged(sync);
   sync();
+  const remind = () => guard(showReminder);
+  store.onStateChanged(remind);
+  onBackupChanged(remind);
+  remind();
   new ResizeObserver(() => {
     if (Number(board.dataset.columns) === visibleCount()) position();
     else sync();

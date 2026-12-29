@@ -3,7 +3,7 @@ import { start, ok, step, overlaps } from './helpers.mjs';
 const { ctx, p, errors } = await start('pomodoro');
 const worker = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent('serviceworker'));
 const widget = p.locator('.type-pomodoro');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const time = widget.locator('.pomodoro-time');
 const press = async (name) => {
   await widget.getByRole('button', { name, exact: true }).click();

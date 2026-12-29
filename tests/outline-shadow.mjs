@@ -1,7 +1,7 @@
 import { start, ok, step, overlaps, settingsTab } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('outline-shadow');
-const dialog = p.locator('dialog');
+const dialog = p.locator('dialog[open]');
 const outline = dialog.getByLabel('Kontur um Widgets');
 const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click().then(() => settingsTab(p, 'Widgets'));
 const save = async () => {

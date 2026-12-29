@@ -2,7 +2,7 @@ import { start, ok, step, colsOf, overlaps } from './helpers.mjs';
 const { ctx, p, errors } = await start('v', true, { welcome: true });
 const J = JSON.stringify;
 const W = p.locator('.type-welcome');
-const d = p.locator('dialog');
+const d = p.locator('dialog[open]');
 const head = (name) => W.locator('.welcome-head', { hasText: name });
 const box = (name) => W.getByRole('checkbox', { name });
 const opened = async () => (await W.locator('.welcome-head[aria-expanded=true]').allTextContents()).join();
