@@ -2,6 +2,7 @@ import { h, t, icon, iconButton, field, checkbox, select, translatePage } from '
 import { folderPicker } from './lib/bookmarks.js';
 import { placePicker } from './lib/place-picker.js';
 import { formDialog, FormError, guard, moveInMenu, toast } from './lib/ui.js';
+import { draggable } from './lib/drag.js';
 import { initTooltips } from './lib/tooltip.js';
 import { openBoardSettings } from './settings.js';
 import { imageTone } from './lib/tone.js';
@@ -34,7 +35,7 @@ function mount(widget) {
   const actions = h('span', { class: 'actions' });
   const { collapsed } = widget;
   const body = h('div', { class: 'widget-body', hidden: collapsed });
-  const header = h('header', { draggable: 'true' },
+  const header = h('header', {},
     iconButton('grip', t('move'), null, { class: 'icon-button grip', onkeydown: (e) => moveByKey(e, id) }),
     title,
     actions,
@@ -62,8 +63,7 @@ function mount(widget) {
     def.scrollable ? heightHandle(id) : '');
   sizes.observe(el);
 
-  header.addEventListener('dragstart', (event) => startDrag(event, el));
-  header.addEventListener('dragend', endDrag);
+  draggable(header, (event) => startDrag(event, el), el);
 
   const ctx = {
     id,
@@ -303,8 +303,6 @@ async function applyBackground() {
 
 /* ---------- Moving and resizing widgets ---------- */
 
-let dragged = null; // { item, el, count, items, colOffset }
-
 function startPreview() {
   board.classList.add('animated');
   preview = store.getLayout(Number(board.dataset.columns));
@@ -329,40 +327,25 @@ function showPreview(items) {
 }
 
 function startDrag(event, el) {
-  const { id } = el.dataset;
   const count = Number(board.dataset.columns);
-  const offset = event.clientX - el.getBoundingClientRect().left;
+  const colOffset = Math.floor((event.clientX - el.getBoundingClientRect().left) / columnStep(count));
   const items = startPreview();
-  const item = items.find((o) => o.id === id);
-  dragged = { item, el, count, items, colOffset: Math.floor(offset / columnStep(count)) };
-  event.dataTransfer.effectAllowed = 'move';
-  event.dataTransfer.setData('application/x-cubbydeck', id);
-  event.dataTransfer.setDragImage(el, offset, 16);
-  setTimeout(() => el.classList.add('dragging'));
+  const item = items.find((o) => o.id === el.dataset.id);
+  board.classList.add('moving');
+  return {
+    parent: board,
+    move(x, y) {
+      if (!preview) return;
+      const box = board.getBoundingClientRect();
+      const col = clamp(Math.floor((x - box.left) / columnStep(count)) - colOffset, 0, count - item.span);
+      showPreview(place(items, { ...item, col }, count, y - box.top));
+    },
+    end(dropped) {
+      board.classList.remove('moving');
+      if (preview) endPreview(dropped);
+    },
+  };
 }
-
-function endDrag() {
-  if (!dragged) return;
-  dragged.el.classList.remove('dragging');
-  dragged = null;
-  if (preview) endPreview(false); // not dropped, e.g. cancelled with Escape
-}
-
-document.addEventListener('dragover', (event) => {
-  if (!dragged || !preview) return;
-  event.preventDefault();
-  event.dataTransfer.dropEffect = 'move';
-  const { item, count, items, colOffset } = dragged;
-  const box = board.getBoundingClientRect();
-  const col = clamp(Math.floor((event.clientX - box.left) / columnStep(count)) - colOffset, 0, count - item.span);
-  showPreview(place(items, { ...item, col }, count, event.clientY - box.top));
-});
-
-document.addEventListener('drop', (event) => {
-  if (!dragged || !preview) return;
-  event.preventDefault();
-  endPreview(true);
-});
 
 /** Follows the pointer from a handle and saves the previewed arrangement when it is released. */
 function trackHandle(event, items, onMove) {
