@@ -212,7 +212,11 @@ function sync() {
   const { settings, widgets } = store.getState();
   const items = currentLayout();
   document.documentElement.dataset.theme = settings.theme;
-  if (!store.isTrial() && store.isLatest()) localStorage.setItem('theme', settings.theme);
+  document.documentElement.dataset.text = settings.textSize;
+  if (!store.isTrial() && store.isLatest()) {
+    localStorage.setItem('theme', settings.theme);
+    localStorage.setItem('textSize', settings.textSize);
+  }
   document.body.dataset.surface = settings.surface;
   document.body.style.setProperty('--cover', `${settings.cover}%`);
 

@@ -1596,7 +1596,7 @@
     }
   },
   "profileOwnLookHint": {
-    "message": "Farbschema, Akzentfarbe, Widgets und Hintergrund gelten dann nur für dieses Profil."
+    "message": "Farbschema, Schriftgröße, Akzentfarbe, Widgets und Hintergrund gelten dann nur für dieses Profil."
   },
   "lookScopeOwn": {
     "message": "Gilt nur für das Profil „$name$“.",
@@ -2061,5 +2061,17 @@
   },
   "accentGreen": {
     "message": "Grün"
+  },
+  "textSize": {
+    "message": "Schriftgröße"
+  },
+  "textSmall": {
+    "message": "Klein"
+  },
+  "textMedium": {
+    "message": "Mittel"
+  },
+  "textLarge": {
+    "message": "Groß"
   }
 }

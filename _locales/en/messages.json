@@ -1596,7 +1596,7 @@
     }
   },
   "profileOwnLookHint": {
-    "message": "Theme, accent color, widgets and background then only apply to this profile."
+    "message": "Theme, text size, accent color, widgets and background then only apply to this profile."
   },
   "lookScopeOwn": {
     "message": "Only applies to the profile “$name$”.",
@@ -2061,5 +2061,17 @@
   },
   "accentGreen": {
     "message": "Green"
+  },
+  "textSize": {
+    "message": "Text size"
+  },
+  "textSmall": {
+    "message": "Small"
+  },
+  "textMedium": {
+    "message": "Medium"
+  },
+  "textLarge": {
+    "message": "Large"
   }
 }

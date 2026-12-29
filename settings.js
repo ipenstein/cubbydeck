@@ -195,6 +195,7 @@ export async function openBoardSettings(tab) {
   const width = h('input', { type: 'number', min, max, step: 10, value: settings.columnWidth });
   const widthField = field(t('columnWidth'), width);
   const theme = select([['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]], settings.theme);
+  const textSize = select([['small', t('textSmall')], ['medium', t('textMedium')], ['large', t('textLarge')]], settings.textSize);
   const accent = accentPicker();
   const surface = select([['mica', t('surfaceMica')], ['paper', t('surfacePaper')]], settings.surface);
   const cover = h('input', { type: 'range', min: store.COVER.min, max: store.COVER.max, step: 5, value: settings.cover });
@@ -221,6 +222,7 @@ export async function openBoardSettings(tab) {
   /** Shows the given appearance in the controls. */
   const fill = (s) => {
     theme.value = s.theme;
+    textSize.value = s.textSize;
     accent.set(s.accent);
     surface.value = s.surface;
     cover.value = s.cover;
@@ -270,7 +272,7 @@ export async function openBoardSettings(tab) {
     isChanged: () => newImage !== null || JSON.stringify([values(), ownLook.input.checked]) !== before,
   });
   const tabs = tabbed([
-    ['general', t('tabGeneral'), [field(t('theme'), theme), accent.el, scopes[0], field(t('columns'), columns), widthField]],
+    ['general', t('tabGeneral'), [field(t('theme'), theme), field(t('textSize'), textSize), accent.el, scopes[0], field(t('columns'), columns), widthField]],
     ['widgets', t('tabWidgets'), [
       field(t('surface'), surface), coverField, scopes[1]]],
     ['page', t('tabPage'), [field(t('background'), background), colorField, imageField, scopes[2]]],
@@ -291,6 +293,7 @@ export async function openBoardSettings(tab) {
     columns: columns.value === 'auto' ? 'auto' : Number(columns.value),
     columnWidth: validWidth() ? width.valueAsNumber : settings.columnWidth,
     theme: theme.value,
+    textSize: textSize.value,
     accent: accent.value,
     surface: surface.value,
     cover: cover.valueAsNumber,
