@@ -4,7 +4,8 @@ import { placePicker } from './lib/place-picker.js';
 import { formDialog, FormError, guard, moveInMenu, toast } from './lib/ui.js';
 import { draggable } from './lib/drag.js';
 import { initTooltips } from './lib/tooltip.js';
-import { openBoardSettings } from './settings.js';
+import { exportFile, lastExport, openBoardSettings } from './settings.js';
+import { isBackupDue, onBackupChanged, postpone } from './lib/backup.js';
 import { imageTone } from './lib/tone.js';
 import { WIDGETS } from './widgets/index.js';
 import * as store from './lib/store.js';
@@ -633,6 +634,26 @@ function buildContextMenu() {
   });
 }
 
+/** Reminds of a backup in the toolbar, if it is time. */
+async function showReminder() {
+  const turn = showReminder.turn = (showReminder.turn ?? 0) + 1;
+  const text = await isBackupDue() ? await lastExport() : null;
+  if (turn !== showReminder.turn) return; // something has changed meanwhile
+  const old = document.querySelector('#backup-reminder');
+  if (!text) old?.remove();
+  if (!text || old) return;
+  document.querySelector('#toolbar').prepend(h('div', { id: 'backup-reminder', role: 'status' },
+    icon('info'), h('span', { class: 'label', 'data-tip': true }, text),
+    h('button', { type: 'button', onclick: () => guard(async () => {
+      await exportFile();
+      toast(t('backupDone'));
+    }) }, t('backupNow')),
+    iconButton('close', t('backupLater'), () => guard(async () => {
+      await postpone();
+      toast(t('backupPostponed'), { label: t('backupOff'), run: () => store.setReminder(0) });
+    }))));
+}
+
 function buildToolbar() {
   const menu = h('div', { id: 'add-menu', class: 'menu', popover: 'auto', onkeydown: moveInMenu }, widgetButtons((type) => {
     menu.hidePopover();
@@ -666,6 +687,10 @@ guard(async () => {
   await store.load();
   store.onStateChanged(sync);
   sync();
+  const remind = () => guard(showReminder);
+  store.onStateChanged(remind);
+  onBackupChanged(remind);
+  remind();
   new ResizeObserver(() => {
     if (Number(board.dataset.columns) === visibleCount()) position();
     else sync();

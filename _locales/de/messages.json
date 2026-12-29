@@ -1963,5 +1963,45 @@
         "content": "$1"
       }
     }
+  },
+  "backupReminder": {
+    "message": "An die Sicherung erinnern"
+  },
+  "backupAfter": {
+    "message": "nach $P1$ Tagen ohne Export",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNever": {
+    "message": "nie"
+  },
+  "backupLast": {
+    "message": "Letzte Sicherung: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNone": {
+    "message": "Noch keine Sicherung"
+  },
+  "backupNow": {
+    "message": "Exportieren"
+  },
+  "backupLater": {
+    "message": "In einer Woche erinnern"
+  },
+  "backupPostponed": {
+    "message": "Erinnerung in einer Woche"
+  },
+  "backupOff": {
+    "message": "Nicht mehr erinnern"
+  },
+  "backupDone": {
+    "message": "Sicherung exportiert. Notizen und Medikamente sind darin lesbar."
   }
 }

@@ -1,5 +1,6 @@
 import { h, t, checkbox, field, icon, iconButton, select } from './lib/dom.js';
 import { formDialog, FormError, guard, tabbed, toast } from './lib/ui.js';
+import { daysSinceExport, markSaved } from './lib/backup.js';
 import * as store from './lib/store.js';
 
 const MAX_IMAGE_EDGE = 2560;
@@ -19,12 +20,20 @@ async function readImage(file) {
   return canvas.toDataURL('image/jpeg', 0.85);
 }
 
-async function exportFile() {
+/** When the board was last exported, in words. */
+export async function lastExport() {
+  const days = await daysSinceExport();
+  if (days === null) return t('backupNone');
+  return t('backupLast', new Intl.RelativeTimeFormat(chrome.i18n.getUILanguage(), { numeric: 'auto' }).format(-days, 'day'));
+}
+
+export async function exportFile() {
   const blob = new Blob([JSON.stringify(await store.exportBoard(), null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const day = new Date().toLocaleDateString('sv');
   h('a', { href: url, download: `cubbydeck-${day}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
+  await markSaved();
 }
 
 async function importFile(file) {
@@ -39,7 +48,9 @@ async function importFile(file) {
     submit: t('replaceBoard'),
     onSubmit: () => store.importBoard(backup),
   });
-  if (done) toast(t('importDone'));
+  if (!done) return;
+  await markSaved(); // the file holds what is on the board now
+  toast(t('importDone'));
 }
 
 // Suggestions for the page background: dark ones, light ones, then warm ones
@@ -231,6 +242,11 @@ export async function openBoardSettings(tab) {
     if (backupFile) upload.closest('dialog').close();
   });
 
+  const reminder = select(store.REMINDERS.map((days) => [days, days ? t('backupAfter', days) : t('backupNever')]), settings.backupReminder);
+  const last = h('p', { class: 'hint', role: 'status' });
+  const showLast = async () => { last.textContent = await lastExport(); };
+  await showLast();
+
   const dialog = () => tabs.el.closest('dialog');
   const profiles = profileList({
     onLeave: () => dialog()?.close(),
@@ -245,7 +261,9 @@ export async function openBoardSettings(tab) {
     ['profiles', t('tabProfiles'), [h('p', {}, t('profileIntro')), profiles.list, profiles.add, ownLookField]],
     ['backup', t('backup'), [
       h('p', {}, t('exportText')),
-      h('button', { type: 'button', class: 'button', onclick: () => guard(exportFile) }, t('exportFile')),
+      h('button', { type: 'button', class: 'button', onclick: () => guard(async () => { await exportFile(); await showLast(); }) }, t('exportFile')),
+      last,
+      field(t('backupReminder'), reminder),
       h('p', {}, t('importHint')),
       h('button', { type: 'button', class: 'button', onclick: () => upload.click() }, t('importFile')),
       upload]],
@@ -264,6 +282,7 @@ export async function openBoardSettings(tab) {
     background: background.value,
     backgroundColor: color.input.value,
     gradient: gradient.input.checked,
+    backupReminder: Number(reminder.value),
   });
   const before = JSON.stringify([values(), ownLook.input.checked]);
   profiles.paint();

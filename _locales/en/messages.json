@@ -1963,5 +1963,45 @@
         "content": "$1"
       }
     }
+  },
+  "backupReminder": {
+    "message": "Remind me of a backup"
+  },
+  "backupAfter": {
+    "message": "after $P1$ days without an export",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNever": {
+    "message": "never"
+  },
+  "backupLast": {
+    "message": "Last backup: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNone": {
+    "message": "No backup yet"
+  },
+  "backupNow": {
+    "message": "Export"
+  },
+  "backupLater": {
+    "message": "Remind me in a week"
+  },
+  "backupPostponed": {
+    "message": "You’ll be reminded in a week"
+  },
+  "backupOff": {
+    "message": "Don’t remind me again"
+  },
+  "backupDone": {
+    "message": "Backup exported. Notes and medication are readable in it."
   }
 }

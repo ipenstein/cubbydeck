@@ -29,6 +29,17 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
 #toolbar > .button, #toolbar > .icon-button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 #toolbar > .icon-button { width: 34px; height: 34px; }
 #toolbar > :hover { border-color: var(--control-line); }
+#toolbar > :not(#backup-reminder, .menu) { flex: none; }
+#backup-reminder { display: flex; align-items: center; gap: 8px; min-width: 0; height: 34px; margin-right: auto; padding: 0 2px 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }
+#backup-reminder > .icon { flex: none; width: 16px; height: 16px; color: var(--muted); }
+#backup-reminder > button:not(.icon-button) { flex: none; padding: 4px 6px; border: 0; border-radius: 5px; background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
+#backup-reminder > button:hover { background: var(--raised); }
+#backup-reminder .icon-button { flex: none; width: 28px; height: 28px; color: var(--muted); }
+@media (max-width: 760px) {
+  #toolbar:has(#backup-reminder) { flex-wrap: wrap; }
+  #backup-reminder { flex: 1 0 100%; box-sizing: border-box; }
+  #backup-reminder .label { flex: 1; }
+}
 .menu { position: fixed; min-width: 200px; max-height: calc(100dvh - 16px); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
 .menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; text-align: left; cursor: pointer; }
 .menu button:is(:hover, :focus-visible) { background: var(--raised); }
@@ -145,7 +156,7 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
 :root[data-theme="dark"] { --backdrop: blur(26px) saturate(1.8) contrast(.65) brightness(.55); }
 
 .glass {
-  & .widget, & #toolbar > .button, & #toolbar > .icon-button {
+  & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
     --glass: color-mix(in srgb, var(--panel) var(--opacity), transparent);
     background: var(--glass);
     backdrop-filter: var(--backdrop);
@@ -162,7 +173,7 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
 /* Mica: nearly opaque and only tinted by the background */
 [data-surface="mica"] {
   --backdrop: blur(40px) saturate(150%);
-  & .widget, & #toolbar > .button, & #toolbar > .icon-button {
+  & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
     --glass: light-dark(rgb(243 243 243 / .88), rgb(32 32 32 / .88));
   }
 }
@@ -201,7 +212,7 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
 .outlined {
   --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
   & .widget { outline: 1px solid var(--edge); outline-offset: -1px; } /* a border would change the size */
-  & #toolbar > :is(.button, .icon-button):not(:hover) { border-color: var(--edge); }
+  & #toolbar > :is(.button, .icon-button, #backup-reminder):not(:hover) { border-color: var(--edge); }
 }
 .widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }
 [data-surface="paper"] {
