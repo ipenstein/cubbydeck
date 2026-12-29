@@ -11,5 +11,8 @@ startboard-*.json
 
 node_modules/
 
+# Written by store/build-firefox.mjs
+dist/
+
 .DS_Store
 Thumbs.db

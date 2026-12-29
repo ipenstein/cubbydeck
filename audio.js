@@ -1,7 +1,8 @@
 import { makeSound } from './lib/sounds.js';
 
 /*
- * Invisible page that plays sound for background.js, which can't do it itself. That way it goes on when the
+ * Plays sound for background.js: in Chrome as an invisible page, as a service worker can't do it, in Firefox as part
+ * of background.js. That way it goes on when the
  * tab with the widget is left or closed. Chrome closes this page after half a minute of silence.
  */
 const FADE = 0.9; // s
@@ -19,7 +20,13 @@ function bufferOf(name) {
 }
 
 function fade(gain, value) {
-  gain.gain.cancelAndHoldAtTime(context.currentTime);
+  if (gain.gain.cancelAndHoldAtTime) {
+    gain.gain.cancelAndHoldAtTime(context.currentTime);
+  } else {
+    const { value: now } = gain.gain; // Firefox
+    gain.gain.cancelScheduledValues(context.currentTime);
+    gain.gain.setValueAtTime(now, context.currentTime);
+  }
   gain.gain.linearRampToValueAtTime(value, context.currentTime + FADE);
 }
 
@@ -62,9 +69,12 @@ function ring(rising) {
   });
 }
 
-chrome.runtime.onMessage.addListener((message, sender, respond) => {
-  if (message.target !== 'audio') return;
+export function handle(message) {
   if (message.ring) ring(message.ring === 'focus');
   if ('sound' in message) play(message.sound, message.volume); // without it, only the answer is wanted
-  respond({ state: context.state, playing: current?.name ?? null });
+  return { state: context.state, playing: current?.name ?? null };
+}
+
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (message.target === 'audio') respond(handle(message));
 });

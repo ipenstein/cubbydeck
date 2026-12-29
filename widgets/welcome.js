@@ -1,14 +1,15 @@
 import { h, t, icon } from '../lib/dom.js';
 import { guard } from '../lib/ui.js';
+import { isFirefox } from '../lib/browser.js';
 
 const openTab = (url) => () => chrome.tabs.create({ url });
 
 /** Texts are the messages welcome_<id> and welcome_<id>_text, **bold** marks names of buttons and settings. */
 const TIPS = [
-  { id: 'bookmarks', button: 'welcomeShortcut', action: openTab('chrome://extensions/shortcuts') },
+  { id: 'bookmarks', ...(!isFirefox && { button: 'welcomeShortcut', action: openTab('chrome://extensions/shortcuts') }) },
   { id: 'arrange' },
-  { id: 'footer' },
-  { id: 'startup', button: 'welcomeStartup', action: openTab('chrome://settings/onStartup') },
+  ...(isFirefox ? [] : [{ id: 'footer' }]),
+  { id: 'startup', ...(!isFirefox && { button: 'welcomeStartup', action: openTab('chrome://settings/onStartup') }) },
   // Loaded on demand: settings.js depends on the list of widgets this module is part of.
   { id: 'backup', button: 'backupOpen', action: async () => (await import('../settings.js')).openBoardSettings('backup') },
 ];

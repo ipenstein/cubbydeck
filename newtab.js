@@ -2,6 +2,7 @@ import { h, t, icon, iconButton, field, checkbox, select, translatePage } from '
 import { folderPicker } from './lib/bookmarks.js';
 import { placePicker } from './lib/place-picker.js';
 import { formDialog, FormError, guard, moveInMenu, toast } from './lib/ui.js';
+import { platform } from './lib/browser.js';
 import { draggable } from './lib/drag.js';
 import { initTooltips } from './lib/tooltip.js';
 import { exportFile, lastExport, openBoardSettings } from './settings.js';
@@ -255,7 +256,6 @@ function showProfiles() {
   const name = h('span', {}, now.name);
   button.replaceChildren(icon(now.icon), name, icon('chevron'));
   button.setAttribute('aria-label', t('profileSwitch', now.name));
-  const { platform } = navigator.userAgentData;
   const key = { Linux: null, macOS: '⌥' }[platform]; // Chrome on Linux uses these keys for its tabs
   menu.replaceChildren(...profiles.map((p, i) => h('button', {
     type: 'button', 'aria-current': p.current && 'true', onclick: () => { menu.hidePopover(); switchProfile(p.id); },
@@ -273,7 +273,7 @@ document.addEventListener('keydown', (event) => {
   if (!digit || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.defaultPrevented) return;
   if (preview || !store.isLoaded() || document.querySelector('dialog[open]')) return;
   // On a Mac these keys write characters such as ¡ and ™.
-  if (navigator.userAgentData.platform === 'macOS' && event.target.closest('input, textarea')) return;
+  if (platform === 'macOS' && event.target.closest('input, textarea')) return;
   const profiles = store.getProfiles();
   const chosen = profiles[digit - 1];
   if (profiles.length < 2 || !chosen) return;

@@ -32,8 +32,18 @@ async function setAlarms(state) {
 }
 
 let opening = null;
+let awake = null;
+
+/** Firefox: plays right here. Without any activity this page would be unloaded, and the sound would stop. */
+async function playHere(message) {
+  const { handle } = await import('./audio.js');
+  const { playing } = handle(message);
+  clearInterval(awake);
+  awake = playing ? setInterval(() => chrome.runtime.getPlatformInfo(), 10000) : null;
+}
 
 async function sendToAudio(message) {
+  if (!chrome.offscreen) return playHere(message);
   const contexts = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
   if (!contexts.length) {
     if (!message.sound && !message.ring) return;
@@ -52,7 +62,7 @@ async function notify(state) {
   // center. So each gets its own id, and the previous one is removed.
   for (const id of Object.keys(await chrome.notifications.getAll())) await chrome.notifications.clear(id);
   await chrome.notifications.create(`pomodoro-${state.finished.at}`, {
-    type: 'basic', iconUrl: 'icons/128.png', silent: true, title: t(over), message: t(next, state.plan[state.phase]),
+    type: 'basic', iconUrl: 'icons/128.png', ...(chrome.offscreen && { silent: true }), title: t(over), message: t(next, state.plan[state.phase]),
   });
 }
 

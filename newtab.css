@@ -228,6 +228,8 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
 .entry { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 6px 8px; border: 0; border-radius: 5px; background: none; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .entry:hover { background: var(--raised); }
 .favicon { width: 18px; height: 18px; flex: none; }
+.favicon.letter { display: grid; place-items: center; border-radius: 22%; background: var(--letter); color: #fff; font-weight: 700; font-size: 11px; line-height: 1; user-select: none; }
+:is(.view-tiles, .view-icons) .favicon.letter { font-size: 16px; }
 .entry .icon-folder { color: var(--muted); }
 .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .edit { position: absolute; top: 3px; right: 3px; background: var(--raised); opacity: 0; }
