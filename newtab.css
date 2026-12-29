@@ -148,18 +148,15 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
   & .grip { color: light-dark(var(--tint), color-mix(in srgb, var(--tint) 60%, white)); }
 }
 
-/* Glass: mica, and "smooth" unless it is fully opaque. Lets the blurred background shine through. Less contrast and
-   another brightness move it towards the color of the panels, so that text stays readable on any image (checked in
-   tests/surfaces.mjs). */
-:root { --backdrop: blur(26px) saturate(1.8) contrast(.5) brightness(1.6); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --backdrop: blur(26px) saturate(1.8) contrast(.65) brightness(.55); } }
-:root[data-theme="dark"] { --backdrop: blur(26px) saturate(1.8) contrast(.65) brightness(.55); }
-
+/* Glass: mica, and "smooth" unless it is fully opaque. Lets the background shine through. Colors and gradients are soft
+   anyway, for images there is a blurred copy (lib/blur.js) in the same place as the image of the page. backdrop-filter
+   would look the same, but is slow on weak graphics hardware. The veil moves the background towards the color of the
+   panels, so that text stays readable on any image (checked in tests/surfaces.mjs). */
 .glass {
   & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
     --glass: color-mix(in srgb, var(--panel) var(--opacity), transparent);
-    background: var(--glass);
-    backdrop-filter: var(--backdrop);
+    --veil: light-dark(rgb(255 255 255 / .5), rgb(38 38 38 / .64));
+    background: linear-gradient(var(--glass) 0 0), linear-gradient(var(--veil) 0 0), var(--blurred, none) center / cover fixed no-repeat;
   }
   & .widget {
     --raised: color-mix(in srgb, var(--text) 10%, transparent);
@@ -170,13 +167,11 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
   & .sized .crumb:not(:hover) { background: color-mix(in srgb, var(--panel) 80%, transparent); backdrop-filter: blur(10px); }
 }
 
-/* Mica: nearly opaque and only tinted by the background. Colors and gradients are soft anyway, for images there is
-   a blurred copy (lib/blur.js) in the same place as the image of the page. */
+/* Mica: nearly opaque and only tinted by the background */
 [data-surface="mica"] {
   & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
     --glass: light-dark(rgb(243 243 243 / .88), rgb(32 32 32 / .88));
-    background: linear-gradient(var(--glass) 0 0), var(--blurred, none) center / cover fixed no-repeat;
-    backdrop-filter: none;
+    --veil: transparent;
   }
 }
 

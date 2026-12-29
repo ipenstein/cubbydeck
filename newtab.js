@@ -214,7 +214,7 @@ function sync() {
   if (!store.isTrial() && store.isLatest()) localStorage.setItem('theme', settings.theme);
   board.dataset.look = settings.look;
   document.body.dataset.surface = settings.surface;
-  document.body.classList.toggle('glass', settings.surface === 'mica' || (settings.surface === 'smooth' && settings.opacity < 100));
+  document.body.classList.toggle('glass', isGlass(settings));
   document.body.classList.toggle('outlined', settings.outline);
   document.body.style.setProperty('--opacity', `${settings.opacity}%`);
 
@@ -282,8 +282,12 @@ document.addEventListener('keydown', (event) => {
   switchProfile(chosen.id);
 });
 
+/** Whether the background shines through the widgets. */
+const isGlass = ({ surface, opacity }) => surface === 'mica' || (surface === 'smooth' && opacity < 100);
+
 async function applyBackground() {
-  const { background, backgroundColor, gradient, surface } = store.getState().settings;
+  const { settings } = store.getState();
+  const { background, backgroundColor, gradient, surface } = settings;
   const turn = applyBackground.turn = (applyBackground.turn ?? 0) + 1;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
   if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
@@ -304,7 +308,7 @@ async function applyBackground() {
   style.setProperty('--tone', tone);
   document.body.classList.toggle('toned', Boolean(tone));
 
-  const blurred = image && surface === 'mica' ? `url("${await blurredImage(image)}")` : 'none';
+  const blurred = image && isGlass(settings) ? `url("${await blurredImage(image)}")` : 'none';
   if (turn === applyBackground.turn) style.setProperty('--blurred', blurred);
 }
 

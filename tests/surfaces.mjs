@@ -48,8 +48,11 @@ await step('settings', async () => {
   await open();
   const opacity = dialog.getByRole('slider', { name: /^Deckkraft/ });
   ok((await opacity.inputValue()) === '100', 'fully opaque by default');
-  const blur = () => p.locator('.type-notes').evaluate((el) => getComputedStyle(el).backdropFilter);
-  ok((await blur()) === 'none', 'nothing to blur then');
+  const glass = () => p.locator('.type-notes').evaluate((el) => {
+    const { backdropFilter, backgroundImage } = getComputedStyle(el);
+    return { backdropFilter, backgroundImage };
+  });
+  ok((await glass()).backgroundImage === 'none', 'nothing shines through then');
   const surface = dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ });
   await surface.selectOption('mica');
   ok(!(await opacity.isVisible()), 'opacity only offered for smooth');
@@ -60,12 +63,9 @@ await step('settings', async () => {
   await p.waitForTimeout(300);
   await p.reload();
   await p.waitForSelector('.widget');
-  const style = await p.locator('.type-notes').evaluate((el) => {
-    const { backdropFilter, backgroundColor } = getComputedStyle(el);
-    return { backdropFilter, backgroundColor };
-  });
-  ok(style.backdropFilter.includes('blur'), 'blurred', JSON.stringify(style));
-  ok(style.backgroundColor.includes('0.75'), 'translucent as chosen', JSON.stringify(style));
+  const style = await glass();
+  ok(style.backdropFilter === 'none', 'without a live blur', JSON.stringify(style));
+  ok(style.backgroundImage.includes('0.75'), 'translucent as chosen', JSON.stringify(style));
 });
 
 await step('mica without live blur', async () => {
@@ -117,8 +117,12 @@ await step('mica without live blur', async () => {
   ok(now.image && now.image !== red.image && now.kept === 2, 'follows another image');
   for (const color of ['#111', '#222', '#333', '#444']) await show({}, await draw(color));
   ok((await state()).kept === 4, 'only keeps the last ones');
-  await show({ surface: 'smooth', background: 'default' });
-  ok((await state()).image === null, 'gone with mica');
+  const last = (await state()).image;
+  await show({ surface: 'smooth', opacity: 60 });
+  now = await state();
+  ok(now.image === last && now.backdropFilter === 'none', 'translucent smooth widgets use it as well');
+  await show({ surface: 'smooth', opacity: 100 });
+  ok((await state()).image === null, 'opaque ones do not');
 });
 
 await step('boards from before', async () => {
