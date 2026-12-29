@@ -52,35 +52,14 @@
   "themeDark": {
     "message": "Dark"
   },
-  "look": {
-    "message": "Widget style"
-  },
-  "lookQuiet": {
-    "message": "Quiet (color as an accent only)"
-  },
-  "lookMuted": {
-    "message": "Muted (softly colored headers)"
-  },
-  "lookStrong": {
-    "message": "Strong (colored headers, all icons)"
-  },
   "surface": {
     "message": "Widget background"
   },
-  "surfaceSmooth": {
-    "message": "Smooth (adjustable opacity)"
-  },
   "surfaceMica": {
-    "message": "Mica (nearly opaque, slightly tinted)"
+    "message": "Mica (translucent, with a fine outline)"
   },
   "surfacePaper": {
     "message": "Paper (warm colors, fine grain)"
-  },
-  "opacity": {
-    "message": "Opacity"
-  },
-  "outline": {
-    "message": "Outline around widgets"
   },
   "background": {
     "message": "Page background"
@@ -1617,7 +1596,7 @@
     }
   },
   "profileOwnLookHint": {
-    "message": "Theme, widgets and background then only apply to this profile."
+    "message": "Theme, accent color, widgets and background then only apply to this profile."
   },
   "lookScopeOwn": {
     "message": "Only applies to the profile “$name$”.",
@@ -2034,5 +2013,53 @@
   },
   "open": {
     "message": "Open"
+  },
+  "opacity": {
+    "message": "Opacity"
+  },
+  "accent": {
+    "message": "Accent color"
+  },
+  "accentAuto": {
+    "message": "Automatic, matching the background"
+  },
+  "accentGray": {
+    "message": "Gray"
+  },
+  "accentBronze": {
+    "message": "Bronze"
+  },
+  "accentAmber": {
+    "message": "Amber"
+  },
+  "accentOrange": {
+    "message": "Orange"
+  },
+  "accentRed": {
+    "message": "Red"
+  },
+  "accentPink": {
+    "message": "Pink"
+  },
+  "accentPurple": {
+    "message": "Purple"
+  },
+  "accentViolet": {
+    "message": "Violet"
+  },
+  "accentIris": {
+    "message": "Iris"
+  },
+  "accentBlue": {
+    "message": "Blue"
+  },
+  "accentCyan": {
+    "message": "Cyan"
+  },
+  "accentTeal": {
+    "message": "Teal"
+  },
+  "accentGreen": {
+    "message": "Green"
   }
 }

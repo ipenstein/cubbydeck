@@ -46,7 +46,6 @@ export default {
   shareable: true,
   label: 'widgetHabits',
   icon: 'habits',
-  color: 'green',
   header: true,
   scrollable: true,
   confirmRemove: 'habitsRemove',

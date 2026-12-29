@@ -12,9 +12,8 @@ const press = async (name) => {
 };
 const look = () => p.evaluate(() => ({
   theme: document.documentElement.dataset.theme,
-  look: document.querySelector('#board').dataset.look,
+  accent: document.documentElement.style.getPropertyValue('--accent-fill'),
   surface: document.body.dataset.surface,
-  outline: document.body.classList.contains('outlined'),
   mesh: document.body.classList.contains('mesh'),
   color: getComputedStyle(document.body).backgroundColor,
   image: getComputedStyle(document.body).backgroundImage.slice(0, 20),
@@ -25,7 +24,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 await step('tabs', async () => {
   await open();
-  ok(await dialog.getByLabel('Farbschema').isVisible() && !(await dialog.getByRole('slider', { name: /^Deckkraft/ }).isVisible()), 'starts with the first');
+  ok(await dialog.getByLabel('Farbschema').isVisible() && !(await dialog.getByLabel('Hintergrund der Widgets').isVisible()), 'starts with the first');
   const heights = [];
   for (const name of ['Widgets', 'Hintergrund', 'Sicherung', 'Allgemein']) {
     await settingsTab(p, name);
@@ -45,31 +44,30 @@ await step('preview', async () => {
   await open();
   await dialog.getByLabel('Farbschema').selectOption('dark');
   await dialog.getByRole('combobox', { name: /^Spalten/ }).selectOption('2');
+  await dialog.getByRole('radio', { name: 'Violett' }).check();
   await settingsTab(p, 'Widgets');
-  await dialog.getByRole('combobox', { name: /^Darstellung/ }).selectOption('muted');
-  await dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ }).selectOption('mica');
-  await dialog.getByLabel('Kontur um Widgets').check();
+  await dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ }).selectOption('paper');
   await settingsTab(p, 'Hintergrund');
   await dialog.getByLabel('Hintergrund der Seite').selectOption('color');
   await dialog.getByLabel('Sanfter Farbverlauf').check();
   await dialog.getByRole('radio', { name: 'Petrol' }).click();
   await p.waitForTimeout(300);
   const now = await look();
-  ok(same(now, { theme: 'dark', look: 'muted', surface: 'mica', outline: true, mesh: true, color: 'rgb(31, 111, 120)', image: 'radial-gradient(at 1', columns: '2' }), 'shown at once', JSON.stringify(now));
+  ok(same(now, { theme: 'dark', accent: '#6e56cf', surface: 'paper', mesh: true, color: 'rgb(31, 111, 120)', image: 'radial-gradient(at 1', columns: '2' }), 'shown at once', JSON.stringify(now));
   ok((await stored()) === saved && (await p.evaluate(() => localStorage.getItem('theme'))) === 'system', 'but not stored');
   await press('Abbrechen');
   ok(same(await look(), before) && (await stored()) === saved, 'gone after cancelling', JSON.stringify(await look()));
-  await open('Widgets');
-  ok((await dialog.getByRole('combobox', { name: /^Darstellung/ }).inputValue()) === 'quiet', 'dialog starts with the stored values');
-  await dialog.getByRole('combobox', { name: /^Darstellung/ }).selectOption('strong');
+  await open();
+  ok(await dialog.getByRole('radio', { name: 'Automatisch' }).isChecked(), 'dialog starts with the stored values');
+  await dialog.getByRole('radio', { name: 'Rot' }).check();
   await p.keyboard.press('Escape');
   await p.waitForTimeout(200);
   ok(same(await look(), before), 'gone after Escape');
 });
 
 await step('changes in another tab during the preview', async () => {
-  await open('Widgets');
-  await dialog.getByRole('combobox', { name: /^Darstellung/ }).selectOption('strong');
+  await open();
+  await dialog.getByRole('radio', { name: 'Rot' }).check();
   const other = await ctx.newPage();
   await other.goto('chrome://newtab/');
   await other.waitForSelector('.widget');
@@ -78,11 +76,11 @@ await step('changes in another tab during the preview', async () => {
     await store.update((s) => { Object.values(s.widgets).find((w) => w.type === 'notes').title = 'Umbenannt'; });
   });
   await p.waitForTimeout(400);
-  ok((await look()).look === 'strong' && (await p.getByText('Umbenannt').count()) === 1, 'both are shown');
-  ok((await other.locator('#board').getAttribute('data-look')) === 'quiet', 'the other tab shows no preview');
+  ok((await look()).accent === '#d14146' && (await p.getByText('Umbenannt').count()) === 1, 'both are shown');
+  ok((await other.evaluate(() => document.documentElement.style.getPropertyValue('--accent-fill'))) === '#12737a', 'the other tab shows no preview');
   await other.close();
   await press('Speichern');
-  ok((await look()).look === 'strong' && (await stored()).includes('"look":"strong"') && (await p.getByText('Umbenannt').count()) === 1, 'saving keeps both');
+  ok((await look()).accent === '#d14146' && (await stored()).includes('"accent":"red"') && (await p.getByText('Umbenannt').count()) === 1, 'saving keeps both');
 });
 
 await step('mistakes in another tab of the dialog', async () => {

@@ -9,7 +9,6 @@ export default {
   type: 'search',
   label: 'widgetSearch',
   icon: 'search',
-  color: 'slate',
   header: false,
   fields: [{ key: 'newTab', type: 'checkbox', label: 'openNewTab', default: false }],
   render({ body, config }) {

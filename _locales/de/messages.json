@@ -52,35 +52,14 @@
   "themeDark": {
     "message": "Dunkel"
   },
-  "look": {
-    "message": "Darstellung der Widgets"
-  },
-  "lookQuiet": {
-    "message": "Ruhig (Farbe nur als Akzent)"
-  },
-  "lookMuted": {
-    "message": "Gedämpft (dezent farbige Kopfzeilen)"
-  },
-  "lookStrong": {
-    "message": "Kräftig (farbige Kopfzeilen, alle Symbole)"
-  },
   "surface": {
     "message": "Hintergrund der Widgets"
   },
-  "surfaceSmooth": {
-    "message": "Glatt (Deckkraft einstellbar)"
-  },
   "surfaceMica": {
-    "message": "Mica (fast deckend, leicht getönt)"
+    "message": "Mica (durchscheinend, mit feiner Kontur)"
   },
   "surfacePaper": {
     "message": "Papier (warme Farben, feine Körnung)"
-  },
-  "opacity": {
-    "message": "Deckkraft"
-  },
-  "outline": {
-    "message": "Kontur um Widgets"
   },
   "background": {
     "message": "Hintergrund der Seite"
@@ -1617,7 +1596,7 @@
     }
   },
   "profileOwnLookHint": {
-    "message": "Farbschema, Widgets und Hintergrund gelten dann nur für dieses Profil."
+    "message": "Farbschema, Akzentfarbe, Widgets und Hintergrund gelten dann nur für dieses Profil."
   },
   "lookScopeOwn": {
     "message": "Gilt nur für das Profil „$name$“.",
@@ -2034,5 +2013,53 @@
   },
   "open": {
     "message": "Öffnen"
+  },
+  "opacity": {
+    "message": "Deckkraft"
+  },
+  "accent": {
+    "message": "Akzentfarbe"
+  },
+  "accentAuto": {
+    "message": "Automatisch, passend zum Hintergrund"
+  },
+  "accentGray": {
+    "message": "Grau"
+  },
+  "accentBronze": {
+    "message": "Bronze"
+  },
+  "accentAmber": {
+    "message": "Bernstein"
+  },
+  "accentOrange": {
+    "message": "Orange"
+  },
+  "accentRed": {
+    "message": "Rot"
+  },
+  "accentPink": {
+    "message": "Pink"
+  },
+  "accentPurple": {
+    "message": "Lila"
+  },
+  "accentViolet": {
+    "message": "Violett"
+  },
+  "accentIris": {
+    "message": "Iris"
+  },
+  "accentBlue": {
+    "message": "Blau"
+  },
+  "accentCyan": {
+    "message": "Cyan"
+  },
+  "accentTeal": {
+    "message": "Petrol"
+  },
+  "accentGreen": {
+    "message": "Grün"
   }
 }

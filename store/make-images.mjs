@@ -101,7 +101,7 @@ if (what === 'art') {
   const place = { name: L('Freiburg', 'Oxford'), lat: 48, lon: 7.85 };
   const photo = (name) => `data:image/jpeg;base64,${readFileSync(path.join(import.meta.dirname, `wallpapers/${name}.jpg`), 'base64')}`;
   let opened = [];
-  /** columns: lists of [type, color, config, content, title] */
+  /** columns: lists of [type, config, content, title] */
   const show = async (number, settings, columns, scheme, then = async () => {}, extra = {}) => {
     await p.emulateMedia({ colorScheme: scheme });
     await p.evaluate(async ([s, cols, more]) => {
@@ -110,9 +110,9 @@ if (what === 'art') {
       const widgets = {};
       const items = [];
       const data = {};
-      cols.forEach((list, col) => list.forEach(([type, color, config, content, title]) => {
+      cols.forEach((list, col) => list.forEach(([type, config, content, title]) => {
         const id = crypto.randomUUID();
-        widgets[id] = { ...store.createWidget(type), id, color, title: title ?? '' };
+        widgets[id] = { ...store.createWidget(type), id, title: title ?? '' };
         widgets[id].config = { ...widgets[id].config, ...config };
         items.push({ id, col, span: 1 });
         if (content) data[id] = content;
@@ -125,7 +125,7 @@ if (what === 'art') {
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
       else await chrome.storage.local.remove('pomodoro');
-    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', ...settings }, columns, { ...extra, photo: extra.wallpaper && photo(extra.wallpaper), names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
+    }, [{ columns: 'auto', background: 'color', gradient: true, ...settings }, columns, { ...extra, photo: extra.wallpaper && photo(extra.wallpaper), names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
     if (extra.tabs) {
       opened = await Promise.all(['garten', 'rezepte', 'musik'].map(async (host) => {
         const page = await ctx.newPage();
@@ -149,9 +149,9 @@ if (what === 'art') {
     const { listFolders } = await import(chrome.runtime.getURL('/lib/bookmarks.js'));
     return Object.fromEntries((await listFolders()).map((x) => [x.id, x.path]));
   });
-  const clock = ['clock', 'slate', { date: true, place }];
-  const bar = ['bookmarks', 'teal', { folderId: '1', view: 'tiles' }];
-  const folder = (i, color, view = 'list') => ['bookmarks', color, { folderId: ids[i], view }];
+  const clock = ['clock', { date: true, place }];
+  const bar = ['bookmarks', { folderId: '1', view: 'tiles' }];
+  const folder = (i, view = 'list') => ['bookmarks', { folderId: ids[i], view }];
   const shopping = L('## Heute\n- [x] Pflanzen gießen\n- [ ] Tickets buchen\n- [ ] Bei **Jonas** melden\n\n> Schlüssel liegt bei den Nachbarn.', '## Today\n- [x] Water the plants\n- [ ] Book the tickets\n- [ ] Call **Jonas** back\n\n> The neighbours have the key.');
   const hour = 3600000;
   const news = (name, list) => ({ at: NOW, title: name, items: list.map(([title, h], i) => ({ title, link: `${site(name.toLowerCase().replace(/\W/g, ''))}${i}`, date: NOW - h * hour })) });
@@ -188,24 +188,24 @@ if (what === 'art') {
     { id: 's3', title: L('Kundennummer', 'Customer number'), text: '0000', hidden: true }] };
 
   await show(1, { surface: 'mica', outline: true, background: 'image' }, [
-    [clock, ['search', 'slate', {}], ['notes', 'orange', { markdown: true }, shopping]],
-    [bar, ['feeds', 'green', { count: 4 }, feedData]],
-    [folder(0, 'violet'), folder(1, 'orange'), folder(2, 'blue')]], 'dark', async () => {
+    [clock, ['search', {}], ['notes', { markdown: true }, shopping]],
+    [bar, ['feeds', { count: 4 }, feedData]],
+    [folder(0), folder(1), folder(2)]], 'dark', async () => {
     await p.locator('#profile-button').click();
   }, { folderPaths, feeds, wallpaper: 'mountains' });
   await show(2, { surface: 'mica', outline: true, backgroundColor: '#5b4a8a' }, [
-    [['feeds', 'orange', { count: 10 }, feedData]],
-    [['parking', 'blue', {}, parked]],
-    [clock, bar, folder(2, 'violet')]], 'dark', async () => {
+    [['feeds', { count: 10 }, feedData]],
+    [['parking', {}, parked]],
+    [clock, bar, folder(2)]], 'dark', async () => {
     await p.bringToFront();
     await p.waitForTimeout(500);
   }, { folderPaths, feeds, tabs: true });
   await show(3, { surface: 'mica', outline: true, background: 'image' }, [
-    [['medication', 'pink', {}, meds], ['search', 'slate', {}]],
-    [['pomodoro', 'red', {}], folder(0, 'violet'), folder(1, 'green')],
-    [clock, ['notes', 'teal', { markdown: true }, shopping], folder(2, 'blue')]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
+    [['medication', {}, meds], ['search', {}]],
+    [['pomodoro', {}], folder(0), folder(1)],
+    [clock, ['notes', { markdown: true }, shopping], folder(2)]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
   await show(4, { surface: 'mica', outline: true, backgroundColor: '#24506e' }, [
-    [['tools', 'teal', { }]], [['tools', 'violet', {}]], [['tools', 'orange', {}]]], 'dark', async () => {
+    [['tools', { }]], [['tools', {}]], [['tools', {}]]], 'dark', async () => {
     const tools = p.locator('.type-tools');
     const pick = (i, name) => tools.nth(i).getByRole('tab', { name, exact: true }).click();
     await pick(0, 'JSON');
@@ -217,9 +217,9 @@ if (what === 'art') {
     await p.evaluate(() => document.activeElement.blur());
   }, { folderPaths });
   await show(5, { surface: 'paper', background: 'image' }, [
-    [clock, ['snippets', 'blue', {}, snippets], folder(0, 'violet')],
-    [bar, ['notes', 'orange', { markdown: true }, shopping]],
-    [['habits', 'green', {}, habits], folder(1, 'orange')]], 'light', undefined, { folderPaths, wallpaper: 'fog' });
+    [clock, ['snippets', {}, snippets], folder(0)],
+    [bar, ['notes', { markdown: true }, shopping]],
+    [['habits', {}, habits], folder(1)]], 'light', undefined, { folderPaths, wallpaper: 'fog' });
 }
 await ctx.close();
 web.closeAllConnections();

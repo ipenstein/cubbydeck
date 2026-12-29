@@ -81,14 +81,14 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
 @keyframes added { from { box-shadow: 0 0 0 4px var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .widget.added { animation: none; } .collapse .icon { transition: none; } }
 
-.widget > header { display: flex; align-items: center; gap: 2px; min-height: 46px; padding: 0 10px 0 8px; border-radius: 12px 12px 0 0; background: var(--tint); color: #fff; cursor: grab; }
+.widget > header { display: flex; align-items: center; gap: 2px; min-height: 46px; padding: 0 10px 0 8px; border-radius: 12px 12px 0 0; cursor: grab; }
 .widget > header:active { cursor: grabbing; }
 .widget.collapsed:not(.folding) > header { border-radius: 12px; }
 .folding > .widget-body { overflow: hidden; }
 .widget > header :focus-visible { outline-color: currentColor; outline-offset: -2px; }
 .widget h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .actions { display: inline-flex; }
-.grip { cursor: grab; }
+.grip { cursor: grab; color: var(--accent); }
 .collapse .icon { transform: rotate(180deg); transition: transform .18s ease-out; }
 .collapsed .collapse .icon { transform: none; }
 .widget > header .icon-button:not(.grip) { opacity: .82; }
@@ -111,7 +111,7 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
 .sized .height-resizer::after { inset-inline: calc(50% - 28px); opacity: 1; box-shadow: 0 0 0 1px var(--panel); }
 .height-resizer:is(:hover, .active, :focus-visible, :has(:focus-visible))::after { inset-inline: 0; opacity: 1; }
 .sized .height-resizer:is(:hover, .active, :focus-visible, :has(:focus-visible))::after { inset-inline: 0 26px; }
-.height-resizer .icon-button { position: absolute; top: -3px; right: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); opacity: 0; }
+.height-resizer .icon-button { position: absolute; top: -3px; right: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--panel); opacity: 0; }
 .height-resizer .icon { width: 13px; height: 13px; stroke-width: 2.6; }
 .widget:not(.sized) .height-resizer .icon-button, .collapsed .height-resizer { display: none; }
 .height-resizer:is(:hover, :focus-visible, :has(:focus-visible)) .icon-button { opacity: 1; }
@@ -123,56 +123,50 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
 .fixed-width .resizer { display: none; }
 
 /* Without header: the controls float at the corner while the widget is in use */
-.widget.bare > header { position: absolute; z-index: 2; top: -12px; right: 8px; min-height: 30px; padding: 0 2px; border-radius: 6px; opacity: 0; pointer-events: none; }
+.widget.bare > header { position: absolute; z-index: 2; top: -12px; right: 8px; min-height: 30px; padding: 0 2px; border-radius: 6px; background: var(--panel); box-shadow: 0 1px 4px rgb(0 0 0 / .3); opacity: 0; pointer-events: none; }
 .widget.bare:hover > header, .widget.bare > header:focus-within { opacity: 1; pointer-events: auto; }
 .widget.bare h2 { display: none; }
 
-/* Looks. "strong" is what the rules above describe, the other two put the content first. */
-#board:is([data-look="quiet"], [data-look="muted"]) {
-  & .widget > header { color: var(--text); }
-  & .view-tiles .entry:not(:hover) { background: none; }
-  & .sized .height-resizer:not(:hover, .active, :focus-visible, :has(:focus-visible))::after { background: var(--panel); box-shadow: none; opacity: .75; }
-  @media (hover: hover) {
-    & .widget:not(:hover, .bare) > header:not(:has(:focus-visible)) .icon-button:not(.grip, .collapsed .collapse) { opacity: 0; }
-  }
-}
-#board[data-look="muted"] .widget > header {
-  --soft: light-dark(color-mix(in srgb, var(--tint) 22%, var(--panel)), color-mix(in srgb, var(--tint) 42%, var(--panel)));
-  background: var(--soft);
-}
-#board[data-look="muted"] .widget:not(.bare) > header { background: linear-gradient(to right, var(--soft), transparent); }
-#board[data-look="quiet"] {
-  & .widget:not(.bare) { --body-top: 0px; }
-  & .widget:not(.bare) > header { background: none; }
-  & .widget.bare > header { background: var(--panel); box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
-  & .grip { color: light-dark(var(--tint), color-mix(in srgb, var(--tint) 60%, white)); }
+/* Quiet: puts the content first */
+.widget:not(.bare) { --body-top: 0px; }
+.view-tiles .entry:not(:hover) { background: none; }
+.sized .height-resizer:not(:hover, .active, :focus-visible, :has(:focus-visible))::after { background: var(--panel); box-shadow: none; opacity: .75; }
+@media (hover: hover) {
+  .widget:not(:hover, .bare) > header:not(:has(:focus-visible)) .icon-button:not(.grip, .collapsed .collapse) { opacity: 0; }
 }
 
-/* Glass: mica, and "smooth" unless it is fully opaque. Lets the background shine through. Colors and gradients are soft
-   anyway, for images there is a blurred copy (lib/blur.js) in the same place as the image of the page. backdrop-filter
-   would look the same, but is slow on weak graphics hardware. The veil moves the background towards the color of the
-   panels, so that text stays readable on any image (checked in tests/surfaces.mjs). */
-.glass {
+/* Mica: like the cards of Radix Themes, a thin tint over the blurred background with a fine outline. Colors and
+   gradients are soft anyway, for images there are blurred copies (lib/blur.js) in the same place as the image of the
+   page. In the dark scheme bright backgrounds are toned down, so that text stays readable (checked in
+   tests/surfaces.mjs). */
+body { --blurred: var(--blurred-light, none); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) > body { --blurred: var(--blurred-dark, none); } }
+:root[data-theme="dark"] > body { --blurred: var(--blurred-dark, none); }
+
+[data-surface="mica"] {
+  /* A touch of the accent color at a fixed lightness */
+  --panel: light-dark(oklch(from var(--accent-fill) .981 calc(c * .13) h), oklch(from var(--accent-fill) .27 calc(c * .24) h));
+  --raised: color-mix(in oklab, var(--text) 7%, var(--panel));
+  --line: color-mix(in oklab, var(--text) 17%, var(--panel));
+  --edge: light-dark(rgb(0 0 0 / .12), rgb(255 255 255 / .14));
   & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
-    --glass: color-mix(in srgb, var(--panel) var(--opacity), transparent);
-    --veil: light-dark(rgb(255 255 255 / .5), rgb(38 38 38 / .64));
-    background: linear-gradient(var(--glass) 0 0), linear-gradient(var(--veil) 0 0), var(--blurred, none) center / cover fixed no-repeat;
+    --glass: light-dark(color-mix(in srgb, var(--panel) calc(72% + .28 * var(--cover)), transparent), color-mix(in srgb, var(--panel) var(--cover), rgb(255 255 255 / .035)));
+    --veil: light-dark(transparent, rgb(0 0 0 / var(--shade, 0)));
+    background: linear-gradient(var(--glass) 0 0), linear-gradient(var(--veil) 0 0), var(--blurred) center / cover fixed no-repeat;
   }
   & .widget {
-    --raised: color-mix(in srgb, var(--text) 10%, transparent);
-    --line: color-mix(in srgb, var(--text) 20%, transparent);
-    --muted: light-dark(#3c4744, #bcc8c4);
+    --text: light-dark(#1a2220, #f5f8f7);
+    --raised: color-mix(in srgb, var(--text) 8%, transparent);
+    --line: color-mix(in srgb, var(--text) 15%, transparent);
+    --muted: light-dark(#3c4744, #cbd6d2);
+    --field: light-dark(rgb(255 255 255 / .6), rgb(0 0 0 / .25));
+    outline: 1px solid var(--edge); /* a border would change the size */
+    outline-offset: -1px;
+    color: var(--text);
   }
-  & #board[data-look="muted"] .widget:not(.bare) > header { --soft: color-mix(in srgb, var(--tint) 45%, transparent); }
-  & .sized .crumb:not(:hover) { background: color-mix(in srgb, var(--panel) 80%, transparent); backdrop-filter: blur(10px); }
-}
-
-/* Mica: nearly opaque and only tinted by the background */
-[data-surface="mica"] {
-  & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
-    --glass: light-dark(rgb(243 243 243 / .88), rgb(32 32 32 / .88));
-    --veil: transparent;
-  }
+  & #toolbar > :is(.button, .icon-button, #backup-reminder):not(:hover) { border-color: var(--edge); }
+  & .widget.ghost { background: color-mix(in srgb, var(--panel) 90%, transparent); } /* it passes over other widgets */
+  & .sized .crumb:not(:hover) { background: color-mix(in srgb, var(--panel) 50%, transparent); backdrop-filter: blur(14px); }
 }
 
 /* Paper: warm colors and a fine grain, which grain.webp holds as black and white specks of different opacity.
@@ -185,8 +179,6 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
   --control-line: light-dark(#8c7d6b, #8d7d70);
   --text: light-dark(#2e2620, #f0e7dc);
   --muted: light-dark(#6b5d50, #b9aa9b);
-  --accent: light-dark(#9a4f2a, #e0a676);
-  --on-accent: light-dark(#ffffff, #2a1a0e);
   color: var(--text);
   &.toned {
     --panel: light-dark(
@@ -195,27 +187,13 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
     --raised: color-mix(in oklab, var(--text) 7%, var(--panel));
     --line: color-mix(in oklab, var(--text) 17%, var(--panel));
   }
-  & [data-color="slate"] { --tint: #5d5650; }
-  & [data-color="orange"] { --tint: #a95d26; }
-  & [data-color="green"] { --tint: #5f7239; }
-  & [data-color="teal"] { --tint: #3a746c; }
-  & [data-color="blue"] { --tint: #4a6f92; }
-  & [data-color="violet"] { --tint: #7f5c8c; }
   & .widget { background-image: url("grain.webp"); background-size: 240px; }
   &:not([data-background="image"])::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("grain.webp") 0 0 / 240px; opacity: .8; pointer-events: none; }
 }
 
-/* Outline, optional for all surfaces, and shadow */
-.outlined {
-  --edge: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .2));
-  & .widget { outline: 1px solid var(--edge); outline-offset: -1px; } /* a border would change the size */
-  & #toolbar > :is(.button, .icon-button, #backup-reminder):not(:hover) { border-color: var(--edge); }
-}
+/* Shadow */
 .widget { box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 8px 24px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .28)); }
-[data-surface="paper"] {
-  &.outlined { --edge: light-dark(rgb(110 80 40 / .2), rgb(255 235 210 / .16)); }
-  & .widget { box-shadow: 0 0 0 1px light-dark(rgb(110 80 40 / .1), rgb(255 235 210 / .06)), 0 6px 18px light-dark(rgb(110 75 35 / .13), rgb(0 0 0 / .28)); }
-}
+[data-surface="paper"] .widget { box-shadow: 0 6px 18px light-dark(rgb(110 75 35 / .16), rgb(0 0 0 / .3)); }
 
 /* Bookmarks */
 .bookmarks { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -301,7 +279,7 @@ li.drop-into > .entry, .crumb.drop-into, .empty.drop-into { border-radius: 5px; 
 /* Search */
 .search { position: relative; display: flex; align-items: center; }
 .search > .icon { position: absolute; left: 12px; color: var(--muted); }
-.search input { width: 100%; height: 42px; padding: 0 12px 0 40px; border: 1px solid var(--control-line); border-radius: 6px; background: none; }
+.search input { width: 100%; height: 42px; padding: 0 12px 0 40px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--field, none); }
 .search-hits { position: absolute; z-index: 3; inset: 46px 0 auto; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: 0 8px 24px rgb(0 0 0 / .22); list-style: none; }
 .search-hits a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 5px; color: inherit; text-decoration: none; }
 .search-hits a:hover, .search-hits a:focus-visible { background: var(--raised); }
@@ -323,9 +301,6 @@ dialog footer small { color: var(--muted); font-size: 12.5px; }
 .spacer { flex: 1; }
 fieldset { margin: 0; padding: 0; border: 0; }
 legend { margin-bottom: 6px; padding: 0; }
-.colors label { display: inline-block; margin-right: 8px; }
-.colors input { appearance: none; display: block; width: 28px; height: 28px; margin: 0; border: 3px solid var(--panel); border-radius: 50%; background: var(--tint); cursor: pointer; }
-.colors input:checked { box-shadow: 0 0 0 2px var(--text); }
 .backup .button { margin-right: 8px; }
 .checks { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .range { display: flex; align-items: center; gap: 12px; }
@@ -504,7 +479,7 @@ legend { margin-bottom: 6px; padding: 0; }
 .tool-tabs button:hover { background: var(--raised); }
 .tool-tabs [aria-selected="true"] { background: var(--raised); color: var(--text); font-weight: 600; }
 .tool-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.tool-text { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--control-line); border-radius: 6px; background: none; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.tool-text { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--field, none); font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
 textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .tool-status { min-height: 0; margin: 0; color: var(--muted); font-size: 13px; }
 .tool-status:empty { display: none; }
@@ -566,6 +541,13 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .consent { padding: 4px 8px 6px; text-wrap: pretty; }
 .consent p { margin: 0 0 8px; }
 .consent ul { display: grid; gap: 6px; margin: 0 0 14px; padding-left: 18px; list-style: disc; }
+
+/* Accent color */
+.accents { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.accents input { appearance: none; width: 26px; height: 26px; margin: 0; border-radius: 50%; background: var(--swatch); cursor: pointer; }
+.accents input:checked { outline: 2px solid var(--text); outline-offset: 2px; }
+.accents input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.accents label { display: flex; align-items: center; gap: 10px; flex: 1 0 100%; width: fit-content; cursor: pointer; }
 
 /* Colors of the page */
 .page-colors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }

@@ -148,7 +148,6 @@ export default {
   shareable: true,
   label: 'widgetMedication',
   icon: 'pill',
-  color: 'red',
   header: true,
   scrollable: true,
   confirmRemove: 'medicationRemove',

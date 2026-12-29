@@ -41,7 +41,6 @@ export default {
   type: 'clock',
   label: 'widgetClock',
   icon: 'clock',
-  color: 'slate',
   header: false,
   fields: [
     { key: 'date', type: 'checkbox', label: 'showDate', default: true },

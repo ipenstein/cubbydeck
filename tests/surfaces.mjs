@@ -42,32 +42,6 @@ async function contrasts() {
   }, shot.toString('base64'));
 }
 
-await step('settings', async () => {
-  const open = () => p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click().then(() => settingsTab(p, 'Widgets'));
-  ok((await p.locator('body').getAttribute('data-surface')) === 'smooth', 'starts smooth');
-  await open();
-  const opacity = dialog.getByRole('slider', { name: /^Deckkraft/ });
-  ok((await opacity.inputValue()) === '100', 'fully opaque by default');
-  const glass = () => p.locator('.type-notes').evaluate((el) => {
-    const { backdropFilter, backgroundImage } = getComputedStyle(el);
-    return { backdropFilter, backgroundImage };
-  });
-  ok((await glass()).backgroundImage === 'none', 'nothing shines through then');
-  const surface = dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ });
-  await surface.selectOption('mica');
-  ok(!(await opacity.isVisible()), 'opacity only offered for smooth');
-  await surface.selectOption('smooth');
-  await opacity.fill('75');
-  ok(await dialog.getByText('75 %').isVisible(), 'shows the value');
-  await dialog.getByRole('button', { name: 'Speichern' }).click();
-  await p.waitForTimeout(300);
-  await p.reload();
-  await p.waitForSelector('.widget');
-  const style = await glass();
-  ok(style.backdropFilter === 'none', 'without a live blur', JSON.stringify(style));
-  ok(style.backgroundImage.includes('0.75'), 'translucent as chosen', JSON.stringify(style));
-});
-
 await step('mica without live blur', async () => {
   const draw = (color) => p.evaluate((c) => {
     const canvas = Object.assign(document.createElement('canvas'), { width: 1600, height: 900 });
@@ -88,7 +62,7 @@ await step('mica without live blur', async () => {
   };
   const state = () => p.evaluate(() => {
     const { backdropFilter, backgroundImage } = getComputedStyle(document.querySelector('.type-notes'));
-    return { backdropFilter, image: /url\("data:image\/jpeg[^"]*/.exec(backgroundImage)?.[0] ?? null, kept: JSON.parse(localStorage.getItem('blurredImages') ?? '[]').length };
+    return { backdropFilter, image: /url\("data:image\/png[^"]*/.exec(backgroundImage)?.[0] ?? null, kept: JSON.parse(localStorage.getItem('blurredCopies') ?? '[]').length };
   });
   await show({ background: 'default' });
   let now = await state();
@@ -106,7 +80,7 @@ await step('mica without live blur', async () => {
     const green = Array.from({ length: image.width }, (_, i) => row[i * 4 + 1]);
     return { size: [image.width, image.height], bytes: src.length, range: Math.max(...green) - Math.min(...green), corner: green[0] };
   }, red.image.slice(5));
-  ok(copy.size.join() === '192,108' && copy.bytes < 20000, 'small, in the same shape', JSON.stringify(copy));
+  ok(copy.size.join() === '192,108' && copy.bytes < 60000, 'small, in the same shape', JSON.stringify(copy));
   ok(copy.range < 40 && copy.corner > 60, 'soft up to its edges', JSON.stringify(copy));
   await p.reload();
   await p.waitForSelector('.widget');
@@ -117,57 +91,40 @@ await step('mica without live blur', async () => {
   ok(now.image && now.image !== red.image && now.kept === 2, 'follows another image');
   for (const color of ['#111', '#222', '#333', '#444']) await show({}, await draw(color));
   ok((await state()).kept === 4, 'only keeps the last ones');
-  const last = (await state()).image;
-  await show({ surface: 'smooth', opacity: 60 });
-  now = await state();
-  ok(now.image === last && now.backdropFilter === 'none', 'translucent smooth widgets use it as well');
-  await show({ surface: 'smooth', opacity: 100 });
-  ok((await state()).image === null, 'opaque ones do not');
-});
-
-await step('boards from before', async () => {
-  const after = async (settings) => {
-    await p.evaluate(async (change) => {
-      const { board } = await chrome.storage.local.get('board');
-      delete board.settings.opacity;
-      Object.assign(board.settings, change);
-      await chrome.storage.local.set({ board: { ...board, by: 'test' } });
-    }, settings);
-    await p.waitForTimeout(150);
-    return p.evaluate(() => [document.body.dataset.surface, document.body.style.getPropertyValue('--opacity'), document.body.classList.contains('glass')].join());
-  };
-  for (const [settings, expected] of [
-    [{ surface: 'solid', opacity: 60 }, 'smooth,100%,false'],
-    [{ surface: 'acrylic', opacity: 75 }, 'smooth,75%,true'],
-    [{ surface: 'acrylic' }, 'smooth,60%,true'],
-    [{ surface: 'mica', opacity: 60 }, 'mica,60%,true'],
-    [{ surface: undefined }, 'smooth,100%,false'],
-  ]) {
-    const now = await after(settings);
-    ok(now === expected, `${settings.surface} ${settings.opacity ?? ''}`, now);
-  }
+  await show({ surface: 'paper' });
+  ok((await state()).image === null, 'gone with mica');
 });
 
 await step('readable on any background', async () => {
   for (const colorScheme of ['light', 'dark']) {
     await p.emulateMedia({ colorScheme });
     for (const backgroundColor of ['#000000', '#ffffff', '#3d5f33', '#ffcc00', '#2030ff']) {
-      for (const [surface, opacity, forText, forMuted] of [
-        ['smooth', 40, 4.5, 3],
-        ['smooth', 60, 7, 4.5],
-        ['smooth', 100, 7, 4.5],
-        ['mica', 60, 7, 4.5],
-        ['paper', 60, 7, 4.5],
-      ]) {
-        await board({ surface, opacity, background: 'color', backgroundColor });
-        await p.waitForTimeout(150);
-        const { text, muted } = await contrasts();
-        ok(
-          text >= forText && muted >= forMuted,
-          `${surface}, ${colorScheme}, ${backgroundColor}, ${opacity} %`,
-          `text ${text.toFixed(1)}, secondary ${muted.toFixed(1)}`,
-        );
+      for (const [surface, cover] of [['mica', 0], ['mica', 40], ['mica', 100], ['paper', 0]]) {
+        for (const gradient of [false, true]) {
+          await board({ surface, cover, background: 'color', backgroundColor, gradient });
+          await p.waitForTimeout(120);
+          const { text, muted } = await contrasts();
+          ok(text >= 7 && muted >= 4.5, `${surface} ${cover} %, ${colorScheme}, ${backgroundColor}${gradient ? ', gradient' : ''}`, `text ${text.toFixed(1)}, secondary ${muted.toFixed(1)}`);
+        }
       }
+    }
+    await board({ surface: 'mica', cover: 0, background: 'default' });
+    await p.waitForTimeout(150);
+    const plain = await contrasts();
+    ok(plain.text >= 7 && plain.muted >= 4.5, `mica, ${colorScheme}, default`, JSON.stringify(plain));
+    for (const color of ['#000000', '#ffffff', '#f0d060', '#30a0ff', '#701020']) {
+      const image = await p.evaluate((c) => {
+        const canvas = Object.assign(document.createElement('canvas'), { width: 800, height: 500 });
+        const context = canvas.getContext('2d');
+        context.fillStyle = c;
+        context.fillRect(0, 0, 800, 500);
+        return canvas.toDataURL('image/png');
+      }, color);
+      await p.evaluate((data) => chrome.storage.local.set({ backgroundImage: data }), image);
+      await board({ surface: 'mica', cover: 0, background: 'image' });
+      await p.waitForTimeout(350);
+      const { text, muted } = await contrasts();
+      ok(text >= 7 && muted >= 4.5, `mica, ${colorScheme}, picture ${color}`, `text ${text.toFixed(1)}, secondary ${muted.toFixed(1)}`);
     }
   }
 });
@@ -186,17 +143,6 @@ await step('paper', async () => {
   ok(paper.page === 'rgb(234, 223, 203)' && paper.text === 'rgb(46, 38, 32)', 'warm colors', JSON.stringify(paper));
   ok(paper.grain.includes('grain.webp') && paper.onPage, 'grain on widgets and page');
   ok(await p.evaluate(async () => (await fetch('grain.webp')).ok), 'the picture of the grain exists');
-  // White text on the headers of the strong look
-  const lowest = await p.evaluate(() => Math.min(...['slate', 'red', 'orange', 'green', 'teal', 'blue', 'violet', 'pink'].map((color) => {
-    const el = document.createElement('i');
-    el.dataset.color = color;
-    document.body.append(el);
-    const hex = getComputedStyle(el).getPropertyValue('--tint').trim();
-    el.remove();
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
-  })));
-  ok(lowest >= 4.5, 'strong headers are readable', lowest.toFixed(2));
   await board({ background: 'image' });
   await p.waitForTimeout(150);
   ok(!(await look()).onPage, 'no grain on a picture');
