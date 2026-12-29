@@ -15,11 +15,11 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 • Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl und drei wählbaren Oberflächen, vom durchscheinenden Mica bis zum warmen Papier.
 
-• Lesezeichen & App-Launcher: Organisiere deine wichtigsten Links übersichtlich als Liste, Kacheln oder kompaktes App-Raster.
+• Lesezeichen & App-Launcher: Organisiere deine wichtigsten Links übersichtlich als Liste, Kacheln oder kompaktes App-Raster. Sortiere sie per Drag-and-Drop und verwalte deine Ordner direkt auf dem Board.
 
 • Tab-Parkplatz: Räume deine Tableiste auf, indem du offene Tabs samt Tab-Gruppen zwischenparkst und bei Bedarf wiederherstellst.
 
-• Kleine Entwicklerwerkzeuge: Formatiere JSON, teste einen regulären Ausdruck oder prüfe den Kontrast zweier Farben, ohne dafür eine andere Seite zu öffnen.
+• Kleine Entwicklerwerkzeuge: Formatiere JSON, prüfe den Kontrast zweier Farben oder erzeuge ein sicheres Passwort, ohne dafür eine andere Seite zu öffnen.
 
 • Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
 
@@ -35,7 +35,7 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 🔒 Fokus auf Geschwindigkeit & Privatsphäre:
 
-CubbyDeck arbeitet ohne Account, Werbung, Tracking oder eigenen Server. Deine Widget-Inhalte werden verschlüsselt lokal in deinem Browser-Profil gespeichert und lassen sich jederzeit als Datei exportieren.
+CubbyDeck arbeitet ohne Account, Werbung, Tracking oder eigenen Server. Deine Widget-Inhalte werden verschlüsselt lokal in deinem Browser-Profil gespeichert und lassen sich jederzeit als Datei exportieren. Auf Wunsch erinnert dich CubbyDeck daran.
 
 Hinweis: Das Medikamenten-Widget dient ausschließlich als persönliche Gedächtnisstütze. Es sendet keine aktiven Erinnerungen, prüft keine Dosierungen oder Wechselwirkungen und ersetzt keine ärztliche Beratung.
 ```
@@ -49,11 +49,11 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 • Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count and three surface styles, from translucent mica to warm paper.
 
-• Bookmarks & App Launcher: Keep your favorite sites organized as a list, tiles, or a compact icon grid.
+• Bookmarks & App Launcher: Keep your favorite sites organized as a list, tiles, or a compact icon grid. Sort them by drag and drop and manage your folders right on the board.
 
 • Tab Parking: Declutter your browser by parking open tabs along with their tab groups and restoring them whenever you need them.
 
-• Small Developer Tools: Format JSON, test a regular expression, or check the contrast of two colors without opening another site.
+• Small Developer Tools: Format JSON, check the contrast of two colors, or generate a strong password without opening another site.
 
 • Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
 
@@ -69,7 +69,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 🔒 Fast & Privacy-First:
 
-CubbyDeck runs without accounts, ads, analytics, or a server of our own. Your widget contents are stored encrypted inside your browser profile and can be exported or imported as a file anytime.
+CubbyDeck runs without accounts, ads, analytics, or a server of our own. Your widget contents are stored encrypted inside your browser profile and can be exported or imported as a file anytime. If you like, CubbyDeck reminds you to do so.
 
 Disclaimer: The medication widget is strictly a personal memory aid. It does not send active reminders, check dosages or interactions, and does not replace professional medical advice.
 ```
