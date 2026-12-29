@@ -96,6 +96,53 @@ await step('without a header', async () => {
   await setHeader(true);
   ok((await overlaps(p)) === 0, 'no overlaps');
 });
+await step('no jump without a header', async () => {
+  const results = {};
+  for (const look of ['quiet', 'muted', 'strong']) {
+    for (const height of [undefined, 0.4]) {
+      await p.evaluate(async ([look, height]) => {
+        const { board } = await chrome.storage.local.get('board');
+        const bar = Object.values(board.widgets).find((w) => w.config.view === 'tiles');
+        board.settings.look = look;
+        Object.assign(bar, { header: false, collapsed: true });
+        for (const items of Object.values(board.profiles[0].layouts)) for (const item of items.flat()) if (item.id === bar.id) item.height = height;
+        await chrome.storage.local.set({ board: { ...board, by: 'test' } });
+      }, [look, height]);
+      await p.reload();
+      await p.waitForSelector('.widget');
+      await p.waitForTimeout(400);
+      // Height of the widget and distance of its content from the top, in each frame
+      const frames = await p.evaluate(async () => {
+        const el = document.querySelector('.type-bookmarks:has(.view-tiles)');
+        const list = [];
+        el.querySelector('.collapse').click();
+        const start = performance.now();
+        while (performance.now() - start < 450) {
+          await new Promise(requestAnimationFrame);
+          const box = el.getBoundingClientRect();
+          list.push([box.height, el.querySelector('.bookmarks').getBoundingClientRect().top - box.top]);
+        }
+        return list;
+      });
+      const end = frames.at(-1);
+      const last = frames.findLast((f) => Math.abs(f[0] - end[0]) > 0.01 || Math.abs(f[1] - end[1]) > 0.01);
+      const jump = Math.max(Math.abs(last[0] - end[0]), Math.abs(last[1] - end[1]));
+      results[`${look} ${height ?? 'auto'}`] = Math.round(jump * 10) / 10;
+    }
+  }
+  ok(Object.values(results).every((x) => x < 8), 'ends smoothly in every style', J(results));
+  await p.evaluate(async () => {
+    const { board } = await chrome.storage.local.get('board');
+    const bar = Object.values(board.widgets).find((w) => w.config.view === 'tiles');
+    board.settings.look = 'quiet';
+    Object.assign(bar, { header: true, collapsed: false });
+    for (const items of Object.values(board.profiles[0].layouts)) for (const item of items.flat()) if (item.id === bar.id) delete item.height;
+    await chrome.storage.local.set({ board: { ...board, by: 'test' } });
+  });
+  await p.reload();
+  await p.waitForSelector('.widget');
+  await p.waitForTimeout(400);
+});
 await step('interrupted', async () => {
   const h = await H(L);
   const hs = (await run(L, 'Games', [0, 80], 600)).map((x) => x[1]);

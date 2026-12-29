@@ -170,12 +170,14 @@ function fold(entry, collapsed) {
   const from = frame(body.hidden ? 0 : body.offsetHeight);
   const headerFrom = el.classList.contains('bare') ? 0 : header.offsetHeight;
   [body, header].forEach((x) => x.getAnimations().forEach((a) => a.cancel()));
-  el.classList.remove('bare');
   el.classList.remove('folding');
   el.classList.toggle('collapsed', collapsed);
   body.hidden = false;
+  // Measured as it will be in the end: without a header, there is another padding and more room.
+  el.classList.toggle('bare', entry.bare && !collapsed);
   position();
   const to = frame(collapsed ? 0 : body.offsetHeight);
+  el.classList.remove('bare');
 
   el.classList.add('folding');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
