@@ -2,8 +2,8 @@ import { h, t, icon, iconButton } from '../lib/dom.js';
 import { getFolder, nameOf, onBookmarksChanged } from '../lib/bookmarks.js';
 import { acceptDrops, makeDraggable } from '../lib/bookmark-drag.js';
 import { addEntry, chooseFolderFor, editEntry, removeEntry } from '../lib/bookmark-edit.js';
-import { bookmarkLink } from '../lib/links.js';
-import { guard, popupMenu } from '../lib/ui.js';
+import { bookmarkLink, isPage, openAll, openTabs } from '../lib/links.js';
+import { guard, popupMenu, toast } from '../lib/ui.js';
 
 export default {
   type: 'bookmarks',
@@ -28,12 +28,22 @@ export default {
       ['folder', t('folder'), () => addEntry(currentId, true)],
     ]);
 
-    let chosen; // entry the context menu was opened for
-    const entryMenu = popupMenu(t('entryMenu'), [
-      ['edit', t('edit'), () => editEntry(chosen, replaceFolders)],
-      ['folder', t('moveTo'), () => chooseFolderFor(chosen)],
-      ['trash', t('delete'), () => removeEntry(chosen, replaceFolders)],
-    ]);
+    const entryMenu = popupMenu(t('entryMenu'));
+    const entryActions = (node) => {
+      const pages = (node.children ?? []).filter(isPage).length;
+      const open = [
+        isPage(node) && ['external', t('openInTab'), () => openTabs([node])],
+        node.url && ['copy', t('copyAddress'), async () => {
+          await navigator.clipboard.writeText(node.url);
+          toast(t('copied'));
+        }],
+        pages > 0 && ['external', t('openAll', pages), () => openAll(node)],
+      ].filter(Boolean);
+      return [...open, ...(open.length ? [null] : []),
+        ['edit', t('edit'), () => editEntry(node, replaceFolders)],
+        ['folder', t('moveTo'), () => chooseFolderFor(node)],
+        ['trash', t('delete'), () => removeEntry(node, replaceFolders)]];
+    };
 
     const item = (node) => {
       const label = h('span', { class: 'label' }, nameOf(node));
@@ -46,8 +56,7 @@ export default {
         () => guard(() => editEntry(node, replaceFolders)), { class: 'icon-button edit' }));
       li.addEventListener('contextmenu', (event) => {
         if (event.shiftKey) return; // for the menu of the browser
-        chosen = node;
-        entryMenu.openAt(event);
+        entryMenu.openAt(event, entryActions(node));
       });
       makeDraggable(li, node);
       return li;

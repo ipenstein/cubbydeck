@@ -79,7 +79,8 @@ await step('between widgets', async () => {
 await step('new folder', async () => {
   const w = W('Games');
   await w.getByRole('button', { name: 'Lesezeichen oder Ordner hinzufügen' }).click();
-  const menu = p.locator('.menu.popup:popover-open');
+  const menu = p.locator('.menu.popup.placed:popover-open');
+  await menu.waitFor();
   const [a, b] = [await w.getByRole('button', { name: 'Lesezeichen oder Ordner hinzufügen' }).boundingBox(), await menu.boundingBox()];
   ok(Math.abs(b.y - a.y - a.height - 6) < 2 && b.x >= 0 && b.x + b.width <= 1500, 'menu at the button', J([a, b]));
   await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter');
@@ -134,7 +135,7 @@ await step('delete a full folder and undo', async () => {
   ok(J(await names(W('Home'))) === J(inHome), 'also after a reload');
 });
 await step('context menu', async () => {
-  const menu = p.locator('.menu.popup:popover-open');
+  const menu = p.locator('.menu.popup.placed:popover-open');
   const pick = async (w, n, action) => {
     await li(w, n).click({ button: 'right', position: { x: 30, y: 20 } });
     await menu.getByRole('button', { name: action }).click();
@@ -142,14 +143,65 @@ await step('context menu', async () => {
   };
   const games = await names(W('Games'));
   await li(W('Games'), 'YouTube').click({ button: 'right', position: { x: 30, y: 20 } });
+  await menu.waitFor();
   const [a, b] = [await li(W('Games'), 'YouTube').boundingBox(), await menu.boundingBox()];
   ok(Math.abs(b.x - a.x - 30) < 2 && Math.abs(b.y - a.y - 20) < 2, 'opens at the pointer', J([a, b]));
-  ok(J(await menu.getByRole('button').allTextContents()) === J(['Bearbeiten', 'Verschieben nach …', 'Löschen']), 'three options');
+  ok(J(await menu.getByRole('button').allTextContents()) === J(['In neuem Tab öffnen', 'Adresse kopieren', 'Bearbeiten', 'Verschieben nach …', 'Löschen']), 'options of a bookmark');
   ok(await p.locator('#context-menu:popover-open').count() === 0, 'not the menu of the background');
   await p.keyboard.press('Escape');
   ok(await menu.count() === 0, 'Escape closes it');
   const allowed = (init) => li(W('Games'), 'YouTube').evaluate((el, x) => el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, ...x })), init);
   ok(await allowed({ shiftKey: true }) && await menu.count() === 0, 'Shift leaves the menu to the browser');
+
+  const options = async (w, n) => {
+    await li(w, n).click({ button: 'right', position: { x: 30, y: 20 } });
+    await menu.waitFor();
+    const texts = await menu.getByRole('button').allTextContents();
+    await p.keyboard.press('Escape');
+    return texts.slice(0, -3);
+  };
+  ok(J(await options(bar, 'Script')) === J(['Adresse kopieren']), 'a script has no tab', J(await options(bar, 'Script')));
+  await p.evaluate(async () => {
+    const make = async (title, count) => {
+      const { id } = await chrome.bookmarks.create({ parentId: '1', title });
+      for (let i = 0; i < count; i++) await chrome.bookmarks.create({ parentId: id, title: `T${i}`, url: `http://127.0.0.1:8123/${title}${i}` });
+      return id;
+    };
+    const few = await make('Wenige', 3);
+    await chrome.bookmarks.create({ parentId: few, title: 'Skript', url: 'javascript:alert(1)' });
+    await make('Viele', 16);
+    await make('Leer', 0);
+  });
+  await wait(400);
+  ok(J(await options(bar, 'Wenige')) === J(['Alle öffnen (3)']) && J(await options(bar, 'Leer')) === '[]', 'folders open their pages');
+  /** Addresses of the tabs to the right of this one, and whether this one is still in front. */
+  const opened = async () => p.evaluate(async () => {
+    const here = await chrome.tabs.getCurrent();
+    const tabs = (await chrome.tabs.query({ windowId: here.windowId })).filter((x) => x.index > here.index);
+    return { active: here.active, ids: tabs.map((x) => x.id), count: tabs.length };
+  });
+  const closeAll = async () => p.evaluate((ids) => chrome.tabs.remove(ids), (await opened()).ids);
+  await p.bringToFront();
+  const url = p.url();
+  await pick(bar, 'Wenige', 'Alle öffnen');
+  let now = await opened();
+  ok(now.count === 3 && now.active && p.url() === url, 'in the background, right beside', J(now));
+  await closeAll();
+  await pick(bar, 'Viele', 'Alle öffnen');
+  ok((await dialog.textContent()).includes('„Viele“ enthält 16 Lesezeichen'), 'asks if there are many');
+  await dialog.getByRole('button', { name: 'Abbrechen' }).click(); await wait();
+  ok((await opened()).count === 0, 'opens none of them');
+  await pick(W('Home'), 'Router', 'In neuem Tab öffnen');
+  now = await opened();
+  ok(now.count === 1 && now.active, 'opens one', J(now));
+  await closeAll();
+  await p.evaluate(() => { navigator.clipboard.writeText = async (x) => { window.copied = x; }; });
+  await pick(W('Home'), 'Router', 'Adresse kopieren');
+  ok(await p.evaluate(() => window.copied) === 'http://127.0.0.1:8123/router', 'copies the address');
+  await p.evaluate(async () => {
+    for (const title of ['Wenige', 'Viele', 'Leer']) await chrome.bookmarks.removeTree((await chrome.bookmarks.search({ title }))[0].id);
+  });
+  await wait(400);
 
   await pick(W('Games'), 'YouTube', 'Bearbeiten');
   ok(await dialog.getByLabel('Adresse').inputValue() === 'https://youtube.com/', 'edits a bookmark');

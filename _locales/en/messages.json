@@ -2003,5 +2003,36 @@
   },
   "backupDone": {
     "message": "Backup exported. Notes and medication are readable in it."
+  },
+  "openInTab": {
+    "message": "Open in new tab"
+  },
+  "copyAddress": {
+    "message": "Copy address"
+  },
+  "openAll": {
+    "message": "Open all ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAllTitle": {
+    "message": "Open all?"
+  },
+  "openAllText": {
+    "message": "“$P1$” contains $P2$ bookmarks. Each one opens in its own tab.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "open": {
+    "message": "Open"
   }
 }

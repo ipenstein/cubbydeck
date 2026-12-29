@@ -2003,5 +2003,36 @@
   },
   "backupDone": {
     "message": "Sicherung exportiert. Notizen und Medikamente sind darin lesbar."
+  },
+  "openInTab": {
+    "message": "In neuem Tab öffnen"
+  },
+  "copyAddress": {
+    "message": "Adresse kopieren"
+  },
+  "openAll": {
+    "message": "Alle öffnen ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAllTitle": {
+    "message": "Alle öffnen?"
+  },
+  "openAllText": {
+    "message": "„$P1$“ enthält $P2$ Lesezeichen. Jedes wird in einem eigenen Tab geöffnet.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "open": {
+    "message": "Öffnen"
   }
 }
