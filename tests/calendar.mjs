@@ -132,6 +132,7 @@ await step('manage', async () => {
   const before = await button.evaluate((el) => getComputedStyle(el).backgroundImage);
   await button.click();
   const palette = d.locator('.color-palette:popover-open');
+  await palette.locator('input:focus').waitFor(); // it is placed and gets the focus a moment after it opens
   ok(await palette.getByRole('radio').count() === 14 && await palette.getByRole('radio', { name: 'Blau' }).isChecked(), 'all colors to see');
   const box = await palette.boundingBox();
   ok(box.x >= 0 && box.x + box.width <= 1500 && box.y >= 0 && box.y + box.height <= 900, 'inside the window');
