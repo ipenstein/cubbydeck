@@ -135,6 +135,7 @@ if (what === 'art') {
       await chrome.storage.local.set({ backup: { since: Date.now() } }); // no reminder, as the clock is ahead
       if (more.photo) await chrome.storage.local.set({ backgroundImage: more.photo });
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
+      if (more.calendars) await vault.writeCache('calendars', more.calendars);
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
       else await chrome.storage.local.remove('pomodoro');
     }, [{ columns: 'auto', background: 'color', gradient: true, ...settings }, columns, { ...extra, photo: extra.wallpaper && photo(extra.wallpaper), names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
@@ -181,6 +182,23 @@ if (what === 'art') {
     [`${site('stadtradio')}feed`]: news(L('Stadtradio', 'City Radio'), [[L('Neue Radbrücke öffnet am Samstag', 'New cycle bridge opens on Saturday'), 1.2], [L('Lesenacht in der Bibliothek', 'Reading night at the library'), 5], [L('Flohmarkt zieht auf den Schlossplatz um', 'Flea market moves to the castle square'), 28]]),
   };
   const feedData = { feeds: Object.entries(feeds).map(([url, f]) => ({ url, name: f.title })), read: [] };
+  const date = (n) => new Date(NOW + n * 24 * hour).toLocaleDateString('sv'); // 0 is today, a Wednesday
+  /** list: [title, days from today, start or null for the whole day, end or number of days, place] */
+  const events = (name, list) => ({ at: NOW, name, from: date(-62), to: date(400),
+    details: list.map(([title, , , , place = '']) => ({ title, place })),
+    events: list.map(([, n, start, end], i) => (start
+      ? [i, new Date(`${date(n)}T${start}`).getTime(), new Date(`${date(n)}T${end}`).getTime()]
+      : [i, date(n), date(n + end - 1)])) });
+  const calendars = {
+    [`${site('kalender')}privat.ics`]: events(L('Privat', 'Personal'), [
+      [L('Chorprobe', 'Choir practice'), 0, '19:30', '21:00', L('Gemeindehaus', 'Village hall')],
+      [L('Zahnarzt', 'Dentist'), 1, '15:15', '16:00'], [L('Chorprobe', 'Choir practice'), -7, '19:30', '21:00'], [L('Chorprobe', 'Choir practice'), 7, '19:30', '21:00'],
+      [L('Wanderwochenende', 'Hiking weekend'), 10, null, 2], [L('Geburtstag Mira', "Mira's birthday"), -3, null, 1]]),
+    [`${site('kalender')}feiertage.ics`]: events(L('Feiertage', 'Holidays'), de
+      ? [['Christi Himmelfahrt', -6, null, 1], ['Pfingstmontag', 5, null, 1], ['Fronleichnam', 15, null, 1]]
+      : [['Early May bank holiday', -9, null, 1], ['Spring bank holiday', 19, null, 1]]),
+  };
+  const calendarData = { calendars: Object.entries(calendars).map(([url, c], i) => ({ url, name: c.name, color: ['blue', 'orange'][i] })) };
   const tab = (host, title, group = null) => ({ url: site(host), title, group });
   const parked = { sessions: [
     { id: 'a', at: NOW - 2 * hour, name: L('Urlaub planen', 'Planning the holiday'), groups: [{ title: L('Anreise', 'Getting there'), color: 'blue' }, { title: L('Unterkunft', 'Places to stay'), color: 'green' }],
@@ -214,10 +232,10 @@ if (what === 'art') {
   await show(2, { surface: 'mica', backgroundColor: '#5b4a8a' }, [
     [['feeds', { count: 10 }, feedData]],
     [['parking', {}, parked]],
-    [clock, bar]], 'dark', async () => {
+    [clock, ['calendar', { days: 2 }, calendarData]]], 'dark', async () => {
     await p.bringToFront();
     await p.waitForTimeout(500);
-  }, { folderPaths, feeds, tabs: true });
+  }, { folderPaths, feeds, calendars, tabs: true });
   await show(3, { surface: 'mica', background: 'image' }, [
     [['medication', {}, meds], ['search', {}]],
     [['pomodoro', {}], folder(0), folder(1)],
