@@ -4,7 +4,7 @@
  * Writes store/images/<language>-1.png to -5.png (1280 x 800), or with "art" the promo tile and icons/128.png.
  */
 import http from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { start } from '../tests/helpers.mjs';
 
@@ -100,6 +100,18 @@ if (what === 'art') {
 
   const place = { name: L('Freiburg', 'Oxford'), lat: 48, lon: 7.85 };
   const photo = (name) => `data:image/jpeg;base64,${readFileSync(path.join(import.meta.dirname, `wallpapers/${name}.jpg`), 'base64')}`;
+  /** One picture of two, divided by a slanted line. */
+  const halves = async (left, right) => {
+    const page = await ctx.newPage();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const url = (image) => `data:image/png;base64,${image.toString('base64')}`;
+    await page.setContent(`<style>body{margin:0;overflow:hidden}img,svg{position:absolute;inset:0}.right{clip-path:polygon(700px 0,100% 0,100% 100%,580px 100%)}path{stroke:#fff;stroke-width:5;filter:drop-shadow(0 0 8px #0006)}</style>
+      <img src="${url(left)}"><img class="right" src="${url(right)}"><svg width="1280" height="800"><path d="M700 -5 580 805"/></svg>`);
+    await page.waitForTimeout(300);
+    const result = await page.screenshot();
+    await page.close();
+    return result;
+  };
   let opened = [];
   /** columns: lists of [type, config, content, title] */
   const show = async (number, settings, columns, scheme, then = async () => {}, extra = {}) => {
@@ -134,14 +146,22 @@ if (what === 'art') {
       }));
       await p.bringToFront();
     }
-    await p.reload();
-    await p.waitForSelector('.widget');
-    await useFont(p);
-    await p.mouse.move(640, 3);
-    await p.waitForTimeout(900);
-    await then();
-    await p.waitForTimeout(300);
-    await p.screenshot({ path: path.join(OUT, `${what}-${number}.png`) });
+    const picture = async () => {
+      await p.reload();
+      await p.waitForSelector('.widget');
+      await useFont(p);
+      await p.mouse.move(640, 3);
+      await p.waitForTimeout(900);
+      await then();
+      await p.waitForTimeout(300);
+      return p.screenshot();
+    };
+    let result = await picture();
+    if (extra.split) {
+      await p.emulateMedia({ colorScheme: scheme === 'dark' ? 'light' : 'dark' });
+      result = await halves(result, await picture());
+    }
+    writeFileSync(path.join(OUT, `${what}-${number}.png`), result);
     await Promise.all(opened.splice(0).map((page) => page.close()));
   };
 
@@ -187,24 +207,22 @@ if (what === 'art') {
     { id: 's2', title: L('Gruß', 'Sign-off'), text: L('Viele Grüße und einen schönen Tag', 'Kind regards and have a nice day') },
     { id: 's3', title: L('Kundennummer', 'Customer number'), text: '0000', hidden: true }] };
 
-  await show(1, { surface: 'mica', outline: true, background: 'image' }, [
+  await show(1, { surface: 'mica', background: 'image' }, [
     [clock, ['search', {}], ['notes', { markdown: true }, shopping]],
     [bar, ['feeds', { count: 4 }, feedData]],
-    [folder(0), folder(1), folder(2)]], 'dark', async () => {
-    await p.locator('#profile-button').click();
-  }, { folderPaths, feeds, wallpaper: 'mountains' });
-  await show(2, { surface: 'mica', outline: true, backgroundColor: '#5b4a8a' }, [
+    [folder(0), folder(1), folder(2)]], 'light', undefined, { folderPaths, feeds, wallpaper: 'mountains', split: true });
+  await show(2, { surface: 'mica', backgroundColor: '#5b4a8a' }, [
     [['feeds', { count: 10 }, feedData]],
     [['parking', {}, parked]],
-    [clock, bar, folder(2)]], 'dark', async () => {
+    [clock, bar]], 'dark', async () => {
     await p.bringToFront();
     await p.waitForTimeout(500);
   }, { folderPaths, feeds, tabs: true });
-  await show(3, { surface: 'mica', outline: true, background: 'image' }, [
+  await show(3, { surface: 'mica', background: 'image' }, [
     [['medication', {}, meds], ['search', {}]],
     [['pomodoro', {}], folder(0), folder(1)],
     [clock, ['notes', { markdown: true }, shopping], folder(2)]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
-  await show(4, { surface: 'mica', outline: true, backgroundColor: '#24506e' }, [
+  await show(4, { surface: 'mica', textSize: 'small', backgroundColor: '#24506e' }, [
     [['tools', { }]], [['tools', {}]], [['tools', {}]]], 'dark', async () => {
     const tools = p.locator('.type-tools');
     const pick = (i, name) => tools.nth(i).getByRole('tab', { name, exact: true }).click();
@@ -219,7 +237,7 @@ if (what === 'art') {
   await show(5, { surface: 'paper', background: 'image' }, [
     [clock, ['snippets', {}, snippets], folder(0)],
     [bar, ['notes', { markdown: true }, shopping]],
-    [['habits', {}, habits], folder(1)]], 'light', undefined, { folderPaths, wallpaper: 'fog' });
+    [['habits', {}, habits], folder(1)]], 'dark', undefined, { folderPaths, wallpaper: 'slope' });
 }
 await ctx.close();
 web.closeAllConnections();
