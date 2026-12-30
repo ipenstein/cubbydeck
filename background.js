@@ -84,6 +84,13 @@ chrome.storage.onChanged.addListener((changes, area) => {
   });
 });
 
+// The events of calendars go with the last widget that shows them.
+chrome.storage.onChanged.addListener(async (changes, area) => {
+  const board = area === 'local' && changes.board?.newValue;
+  if (!board || Object.values(board.widgets ?? {}).some((w) => w.type === 'calendar')) return;
+  if ((await chrome.storage.local.get('calendars')).calendars) await chrome.storage.local.remove('calendars');
+});
+
 chrome.notifications.onClicked.addListener((id) => {
   if (!id.startsWith('pomodoro-')) return;
   chrome.notifications.clear(id);
@@ -102,3 +109,17 @@ async function restart() {
 }
 chrome.runtime.onStartup.addListener(restart);
 chrome.runtime.onInstalled.addListener(restart);
+
+/*
+ * Quick search. An open board shows it, if it has the focus. A new tab doesn't at first, the address bar does, and a page
+ * can't take the focus from there. Only a page opened by its own address gets it, so this one takes the place of the tab.
+ */
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command !== 'quick-search') return;
+  const board = tab && await chrome.runtime.sendMessage({ target: 'board', tab: tab.id }).catch(() => null); // no board is open
+  if (board?.shown) return;
+  await chrome.tabs.create({
+    url: `newtab.html#search=${board?.profile ?? ''}`, ...(tab && { index: tab.index + 1, windowId: tab.windowId }),
+  });
+  if (board?.replaceable) await chrome.tabs.remove(tab.id);
+});

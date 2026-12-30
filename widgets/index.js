@@ -21,6 +21,7 @@
 import bookmarks from './bookmarks.js';
 import search from './search.js';
 import clock from './clock.js';
+import calendar from './calendar.js';
 import notes from './notes.js';
 import feeds from './feeds.js';
 import medication from './medication.js';
@@ -31,4 +32,4 @@ import snippets from './snippets.js';
 import tools from './tools.js';
 import welcome from './welcome.js';
 
-export const WIDGETS = Object.fromEntries([bookmarks, search, clock, notes, snippets, feeds, medication, habits, pomodoro, parking, tools, welcome].map((w) => [w.type, w]));
+export const WIDGETS = Object.fromEntries([bookmarks, search, clock, calendar, notes, snippets, feeds, medication, habits, pomodoro, parking, tools, welcome].map((w) => [w.type, w]));

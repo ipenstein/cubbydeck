@@ -1,4 +1,4 @@
-import { start, ok, step, server, colsOf, ICON, settingsTab } from './helpers.mjs';
+import { start, ok, step, server, colsOf, ICON, settingsTab, exportWith } from './helpers.mjs';
 import { readFileSync, writeFileSync } from 'fs';
 const srv = await server();
 const { ctx, p, id, errors } = await start('b');
@@ -44,7 +44,7 @@ await step('export', async () => {
   await p.waitForTimeout(500);
   await gear();
   await settingsTab(p, 'Sicherung');
-  const [dl] = await Promise.all([p.waitForEvent('download'), d.getByRole('button', { name: 'Exportieren' }).click()]);
+  const dl = await exportWith(p, d.getByRole('button', { name: 'Exportieren' }));
   await dl.saveAs('backup.json');
   file = JSON.parse(readFileSync('backup.json'));
   ok(

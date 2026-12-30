@@ -1,4 +1,4 @@
-import { start, ok, step, contents, settingsTab, ICON } from './helpers.mjs';
+import { start, ok, step, contents, settingsTab, ICON, exportWith } from './helpers.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const { ctx, p, errors } = await start('profiles');
@@ -212,7 +212,7 @@ await step('own appearance', async () => {
 let backup;
 await step('backup', async () => {
   await open('Sicherung');
-  const [download] = await Promise.all([p.waitForEvent('download'), dialog.getByRole('button', { name: 'Exportieren' }).click()]);
+  const download = await exportWith(p, dialog.getByRole('button', { name: 'Exportieren' }));
   await download.saveAs('profiles.json');
   await press('Abbrechen');
   backup = JSON.parse(readFileSync('profiles.json'));

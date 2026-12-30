@@ -259,5 +259,29 @@ await step('switching', async () => {
   ok((await overlaps(p)) === 0, 'no overlaps');
 });
 
+await step('narrow', async () => {
+  const columns = async (count) => {
+    await p.evaluate(async (n) => {
+      const store = await import(chrome.runtime.getURL('/lib/store.js'));
+      await store.update((s) => { s.settings.columns = n; });
+    }, count);
+    await p.waitForTimeout(500);
+  };
+  const list = widget.getByRole('combobox', { name: 'Werkzeug wählen' });
+  const lines = () => widget.getByRole('tab', { includeHidden: true }).evaluateAll((tabs) => new Set(tabs.map((x) => x.offsetTop)).size);
+  const seenAs = [];
+  for (const count of [2, 3, 4, 5]) {
+    await columns(count);
+    const [asList, asTabs] = [await list.isVisible(), await widget.getByRole('tablist').isVisible()];
+    seenAs.push([count, await lines(), asList ? 'list' : 'tabs']);
+    ok(asList !== asTabs && asList === (await lines()) > 2, `list from three lines on, ${count} columns`, seenAs.at(-1).join());
+  }
+  ok(new Set(seenAs.map((x) => x[2])).size === 2, 'both occur', seenAs.join(' | '));
+  ok((await list.inputValue()) === 'color', 'shows the open tool', await list.inputValue());
+  await list.selectOption({ label: 'JSON' });
+  ok(await label('JSON').isVisible(), 'switches the tool');
+  ok((await overlaps(p)) === 0, 'no overlaps');
+});
+
 ok(!errors.length, 'no errors', JSON.stringify(errors));
 await ctx.close();

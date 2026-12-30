@@ -10,13 +10,24 @@ const settle = () => p.waitForTimeout(350);
 await step('new install', async () => {
   ok((await colsOf(p))[1].join() === 'Willkommen', 'on a new board', J(await colsOf(p)));
   ok(
-    (await W.locator('li').count()) === 5 &&
+    (await W.locator('li').count()) === 6 &&
       !(await W.textContent()).includes('**') &&
       !(await W.textContent()).includes('welcome'),
-    '5 tips, texts complete',
+    '6 tips, texts complete',
   );
   ok(await opened() === 'Lesezeichen hinzufügen', 'the first one is open', await opened());
   ok((await overlaps(p)) === 0, 'no overlaps');
+});
+await step('checkbox', async () => {
+  const input = box('Board anpassen');
+  const { x, y, height } = await input.boundingBox();
+  const before = await opened();
+  await p.mouse.click(x - 6, y + height + 6);
+  ok((await input.isChecked()) && (await opened()) === before, 'can be hit next to it, without opening the text');
+  await p.mouse.click(x - 6, y + height + 6);
+  ok(!(await input.isChecked()), 'and cleared');
+  if ((await opened()) !== before) await head('Lesezeichen hinzufügen').click();
+  await settle();
 });
 await step('open and close', async () => {
   await head('Leiste am unteren Rand ausblenden').click();
@@ -52,6 +63,7 @@ await step('check off', async () => {
   await settle();
   ok(await opened() === 'Board anpassen', 'checking another one leaves it open', await opened());
   await box('Board anpassen').check();
+  await box('Schnell etwas finden').check();
   await box('Leiste am unteren Rand ausblenden').check();
   await settle();
   ok(await opened() === 'Sicherung anlegen', 'skips what is done', await opened());

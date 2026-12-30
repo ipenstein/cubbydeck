@@ -27,17 +27,21 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 • Textbausteine: Bewahre häufig gebrauchte Texte auf und kopiere sie mit einem Klick.
 
+• Schnellsuche: Drücke Alt+K und finde Lesezeichen, Notizen und Textbausteine an einer Stelle, auch von anderen Seiten aus.
+
 • Profile: Lege getrennte Boards an, zum Beispiel für Arbeit und Privates, und wechsle oben rechts mit einem Klick zwischen ihnen.
 
 • Medikamente & Einnahmeplan: Behalte deine täglichen Einnahmen nach Tageszeit sortiert im Blick, hake einzelne Dosen oder ganze Zeitblöcke ab und verwalte deinen Bestand.
 
 • Gewohnheiten: Hake ab, was du regelmäßig tun möchtest, und sieh auf einen Blick, wie deine Woche läuft.
 
+• Kalender: Sieh deine nächsten Termine aus Google Kalender oder anderen Kalendern mit iCal-Link, als Liste und in einer kleinen Monatsansicht.
+
 • Pomodoro, Feeds & Wetter: Bleib fokussiert mit dem integrierten Pomodoro-Timer (inkl. Hintergrundgeräuschen), lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Wetter (Open-Meteo) und Suche im Blick.
 
 🔒 Fokus auf Geschwindigkeit & Privatsphäre:
 
-CubbyDeck arbeitet ohne Account, Werbung, Tracking oder eigenen Server. Deine Widget-Inhalte werden verschlüsselt lokal in deinem Browser-Profil gespeichert und lassen sich jederzeit als Datei exportieren. Auf Wunsch erinnert dich CubbyDeck daran.
+CubbyDeck arbeitet ohne Account, Werbung, Tracking oder eigenen Server. Deine Widget-Inhalte werden verschlüsselt lokal in deinem Browser-Profil gespeichert und lassen sich jederzeit als Datei exportieren, auf Wunsch mit Passwort geschützt. Auf Wunsch erinnert dich CubbyDeck daran.
 
 Hinweis: Das Medikamenten-Widget dient ausschließlich als persönliche Gedächtnisstütze. Es sendet keine aktiven Erinnerungen, prüft keine Dosierungen oder Wechselwirkungen und ersetzt keine ärztliche Beratung.
 ```
@@ -63,17 +67,21 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 • Snippets: Keep texts you often need and copy them with one click.
 
+• Quick Search: Press Alt+K to find bookmarks, notes, and snippets in one place, even from other pages.
+
 • Profiles: Set up separate boards, for example for work and private life, and switch between them with one click at the top right.
 
 • Medication Tracker: Keep track of your daily schedule organized by time of day, check off individual doses or entire time slots at once, and monitor your stock.
 
 • Habits: Tick off what you want to do regularly and see at a glance how your week is going.
 
+• Calendar: See your upcoming events from Google Calendar or other calendars with an iCal link, as a list and in a small month view.
+
 • Pomodoro, Feeds & Weather: Stay focused with a built-in Pomodoro timer (with ambient sounds), follow RSS/Atom feeds chronologically, and keep the time, current weather (Open-Meteo), and search at hand.
 
 🔒 Fast & Privacy-First:
 
-CubbyDeck runs without accounts, ads, analytics, or a server of our own. Your widget contents are stored encrypted inside your browser profile and can be exported or imported as a file anytime. If you like, CubbyDeck reminds you to do so.
+CubbyDeck runs without accounts, ads, analytics, or a server of our own. Your widget contents are stored encrypted inside your browser profile and can be exported or imported as a file anytime, protected with a password if you like. CubbyDeck can also remind you to do so.
 
 Disclaimer: The medication widget is strictly a personal memory aid. It does not send active reminders, check dosages or interactions, and does not replace professional medical advice.
 ```
@@ -98,11 +106,11 @@ CubbyDeck replaces the new tab page with a personal start page on which users ar
 | `notifications` | Tells the user that a focus time or break has ended. |
 | `offscreen` | Plays the ambient sound and the bell of the pomodoro timer when no board is open. |
 | `tabs`, `tabGroups` (optional) | Only for the tab parking widget, requested there by a click. Reads titles, addresses and groups of open tabs to store them as a list and to restore them. |
-| Host permissions (optional) | Only for the feeds widget. Requested for the single website whose RSS or Atom feed the user adds, never for all websites. Used only to download the feed or to find it on that site. |
+| Host permissions (optional) | Only for the feeds and calendar widgets. Requested for the single website whose RSS or Atom feed or iCal calendar the user adds, never for all websites. Used only to download the feed or calendar, or to find the feed on that site. |
 
 ### Remote code
 
-No, I am not using remote code. All scripts are part of the package. Data from weather service and feeds is only shown as text.
+No, I am not using remote code. All scripts are part of the package. Data from weather service, feeds and calendars is only shown as text.
 
 ### Privacy policy URL
 
@@ -115,6 +123,6 @@ Google zählt auch Daten mit, die nur lokal gespeichert werden. Anzukreuzen sind
 - **Health information:** Medikamente und Einnahmen, je nach Eingabe auch Gewohnheiten
 - **Location:** der Ort für das Wetter, vom Nutzer eingegeben
 - **Web history:** Titel und Adressen geparkter Tabs
-- **User-generated content / website content**, falls angeboten: Notizen, Lesezeichen, Feeds
+- **User-generated content / website content**, falls angeboten: Notizen, Lesezeichen, Feeds, Termine aus Kalendern
 
 Alle drei Zusicherungen (kein Verkauf, nur für den Zweck der Extension, nicht für Kreditwürdigkeit) treffen zu.

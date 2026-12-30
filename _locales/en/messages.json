@@ -1053,6 +1053,9 @@
   "parkingNoGroup": {
     "message": "No group"
   },
+  "toolChoose": {
+    "message": "Choose a tool"
+  },
   "widgetTools": {
     "message": "Tools"
   },
@@ -1416,7 +1419,7 @@
     "message": "It stays encrypted in this browser profile and is not sent to anyone."
   },
   "medConsentBackup": {
-    "message": "Only if you export the board, the file contains it in readable form."
+    "message": "Only if you export the board without a password, the file contains it in readable form."
   },
   "medConsentDelete": {
     "message": "Removing the widget deletes it."
@@ -1494,7 +1497,7 @@
     "message": "Open backup"
   },
   "exportText": {
-    "message": "Saves all profiles with their layout, settings, background images and the contents of the widgets to a file. Bookmarks aren't included. The file isn't encrypted, so notes and medication can be read in it."
+    "message": "Saves all profiles with their layout, settings, background images and the contents of the widgets to a file. Bookmarks aren't included. If you like, protect the file with a password."
   },
   "importHint": {
     "message": "An import replaces the whole board and all profiles with those from the file."
@@ -1558,7 +1561,7 @@
     "message": "Start empty"
   },
   "profileStartHint": {
-    "message": "Notes are copied and separate from then on. Medication, parked tabs and feeds are shared by both profiles."
+    "message": "Notes are copied and separate from then on. Medication, parked tabs, feeds and calendars are shared by both profiles."
   },
   "profileCreate": {
     "message": "Create"
@@ -1737,7 +1740,7 @@
     "message": "Hide the text on the board"
   },
   "snippetHint": {
-    "message": "Keep passwords in a password manager: exported backups contain all texts in readable form."
+    "message": "Keep passwords in a password manager: backups without a password contain all texts in readable form."
   },
   "snippetSearch": {
     "message": "Search snippets"
@@ -2076,5 +2079,235 @@
   },
   "accentApricot": {
     "message": "Apricot"
+  },
+  "exportTitle": {
+    "message": "Export board"
+  },
+  "protect": {
+    "message": "Protect with a password"
+  },
+  "passwordRepeat": {
+    "message": "Repeat password"
+  },
+  "protectHint": {
+    "message": "Remember the password well. It isn't stored anywhere, and the backup can't be opened without it."
+  },
+  "exportReadable": {
+    "message": "Without a password, anyone who has the file can read everything in it, including notes and medication."
+  },
+  "passwordShort": {
+    "message": "The password needs at least $P1$ characters.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordDifferent": {
+    "message": "The passwords don't match."
+  },
+  "passwordWrong": {
+    "message": "The password is wrong, or the file is damaged."
+  },
+  "importPassword": {
+    "message": "Password of the backup"
+  },
+  "backupDoneProtected": {
+    "message": "Backup exported and protected with your password."
+  },
+  "passwordMinimum": {
+    "message": "at least $P1$ characters",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordSame": {
+    "message": "matches"
+  },
+  "quickSearch": {
+    "message": "Quick search"
+  },
+  "quickPlaceholder": {
+    "message": "Search bookmarks, notes and snippets"
+  },
+  "quickBookmarks": {
+    "message": "Bookmarks"
+  },
+  "quickShow": {
+    "message": "Show"
+  },
+  "quickWeb": {
+    "message": "Search the web for “$P1$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "quickKeySelect": {
+    "message": "select"
+  },
+  "quickKeyOpen": {
+    "message": "open or copy"
+  },
+  "quickKeyTab": {
+    "message": "in a new tab"
+  },
+  "quickCtrlEnter": {
+    "message": "Ctrl+↵"
+  },
+  "quickCtrlK": {
+    "message": "Ctrl+K"
+  },
+  "welcome_search": {
+    "message": "Find things quickly"
+  },
+  "welcome_search_text": {
+    "message": "Press **Alt+K** to search bookmarks, notes and snippets at once. This also works while you are on another page."
+  },
+  "quickKeyClose": {
+    "message": "close"
+  },
+  "widgetCalendar": {
+    "message": "Calendar"
+  },
+  "widgetCalendarShort": {
+    "message": "Your upcoming events at a glance."
+  },
+  "widgetCalendarLong": {
+    "message": "Shows events from calendars that offer a link in iCal format, such as Google Calendar or public holidays. You can’t change them here."
+  },
+  "calendarMonth": {
+    "message": "Show the month"
+  },
+  "calendarDays": {
+    "message": "Days in the list"
+  },
+  "calendarAdd": {
+    "message": "Add calendars"
+  },
+  "calendarManage": {
+    "message": "Manage calendars"
+  },
+  "calendarAddresses": {
+    "message": "Calendar links, one per line"
+  },
+  "calendarHint": {
+    "message": "In Google Calendar: open the settings, choose the calendar on the left and copy the “Secret address in iCal format” under “Integrate calendar”. Each calendar has a link of its own."
+  },
+  "calendarSecret": {
+    "message": "Anyone who knows the link can read the calendar. CubbyDeck stores it encrypted and loads the events directly from there."
+  },
+  "calendarInvalidLine": {
+    "message": "At least one line isn’t a web address."
+  },
+  "calendarNoAccess": {
+    "message": "The events can’t be loaded without access to the site."
+  },
+  "calendarExists": {
+    "message": "These calendars are already there."
+  },
+  "calendarNone": {
+    "message": "The link doesn’t lead to a calendar in iCal format. At Google, it ends with “.ics”."
+  },
+  "calendarSomeFailed": {
+    "message": "Added: $P1$. The other links are still above: $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "calendarMine": {
+    "message": "My calendar"
+  },
+  "calendarColor": {
+    "message": "Color of $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarNameOf": {
+    "message": "Name of $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarVisible": {
+    "message": "Show in the widget"
+  },
+  "calendarEmpty": {
+    "message": "No calendars yet. Add the link to your Google Calendar or another one."
+  },
+  "calendarAccessMissing": {
+    "message": "Access to the sites of your calendars is missing."
+  },
+  "calendarFree": {
+    "message": "No events"
+  },
+  "calendarAllDay": {
+    "message": "All day"
+  },
+  "calendarUntil": {
+    "message": "until $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarFrom": {
+    "message": "from $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarNoTitle": {
+    "message": "(no title)"
+  },
+  "calendarOne": {
+    "message": "$P1$ event",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarMany": {
+    "message": "$P1$ events",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarBack": {
+    "message": "Show upcoming events"
+  },
+  "calendarJoin": {
+    "message": "Open video meeting"
+  },
+  "calendarOpenGoogle": {
+    "message": "Open in Google Calendar"
+  },
+  "calendarOpenPage": {
+    "message": "Web page of the event"
+  },
+  "previousMonth": {
+    "message": "Previous month"
+  },
+  "nextMonth": {
+    "message": "Next month"
   }
 }

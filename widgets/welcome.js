@@ -7,6 +7,7 @@ const openTab = (url) => () => chrome.tabs.create({ url });
 const TIPS = [
   { id: 'bookmarks', button: 'welcomeShortcut', action: openTab('chrome://extensions/shortcuts') },
   { id: 'arrange' },
+  { id: 'search', button: 'welcomeShortcut', action: openTab('chrome://extensions/shortcuts') },
   { id: 'footer' },
   { id: 'startup', button: 'welcomeStartup', action: openTab('chrome://settings/onStartup') },
   // Loaded on demand: settings.js depends on the list of widgets this module is part of.
@@ -50,7 +51,7 @@ export default {
         guard(() => data.set({ done: [...done] }));
         paint();
       });
-      return { id, input, head, text, el: h('li', {}, h('div', { class: 'welcome-row' }, input, head), text) };
+      return { id, input, head, text, el: h('li', {}, h('div', { class: 'welcome-row' }, h('label', { class: 'welcome-check' }, input), head), text) };
     });
     // Only changes states, so that opening and closing can be animated.
     const paint = () => {
