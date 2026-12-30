@@ -51,7 +51,7 @@ export default {
         guard(() => data.set({ done: [...done] }));
         paint();
       });
-      return { id, input, head, text, el: h('li', {}, h('div', { class: 'welcome-row' }, input, head), text) };
+      return { id, input, head, text, el: h('li', {}, h('div', { class: 'welcome-row' }, h('label', { class: 'welcome-check' }, input), head), text) };
     });
     // Only changes states, so that opening and closing can be animated.
     const paint = () => {

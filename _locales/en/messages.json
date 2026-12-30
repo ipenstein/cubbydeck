@@ -1053,6 +1053,9 @@
   "parkingNoGroup": {
     "message": "No group"
   },
+  "toolChoose": {
+    "message": "Choose a tool"
+  },
   "widgetTools": {
     "message": "Tools"
   },

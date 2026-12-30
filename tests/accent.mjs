@@ -24,6 +24,20 @@ await step('quiet headers', async () => {
   ok((await style(close, 'opacity')) !== '0', 'icons appear for the keyboard');
 });
 
+await step('grip', async () => {
+  const grip = home.locator('.grip');
+  await away();
+  await p.evaluate(() => document.activeElement.blur());
+  const quiet = await style(grip, 'color');
+  await home.locator('.widget-body').hover();
+  const pointed = await style(grip, 'color');
+  await away();
+  ok(pointed !== quiet && (await style(grip, 'color')) === quiet, 'gets the accent color when pointing at the widget', `${quiet} ${pointed}`);
+  await home.locator('.entry').first().focus();
+  ok((await style(grip, 'color')) === pointed, 'and while something in the widget has the focus');
+  await p.evaluate(() => document.activeElement.blur());
+});
+
 await step('collapsed', async () => {
   await home.getByRole('button', { name: 'Einklappen' }).click();
   await p.mouse.move(700, 5);

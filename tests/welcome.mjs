@@ -18,6 +18,17 @@ await step('new install', async () => {
   ok(await opened() === 'Lesezeichen hinzufügen', 'the first one is open', await opened());
   ok((await overlaps(p)) === 0, 'no overlaps');
 });
+await step('checkbox', async () => {
+  const input = box('Board anpassen');
+  const { x, y, height } = await input.boundingBox();
+  const before = await opened();
+  await p.mouse.click(x - 6, y + height + 6);
+  ok((await input.isChecked()) && (await opened()) === before, 'can be hit next to it, without opening the text');
+  await p.mouse.click(x - 6, y + height + 6);
+  ok(!(await input.isChecked()), 'and cleared');
+  if ((await opened()) !== before) await head('Lesezeichen hinzufügen').click();
+  await settle();
+});
 await step('open and close', async () => {
   await head('Leiste am unteren Rand ausblenden').click();
   const heights = [];

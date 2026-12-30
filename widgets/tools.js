@@ -431,6 +431,9 @@ export default {
     const stored = (await data.get())?.tool;
     const panels = {}; // built when first shown, kept so that switching doesn't lose anything
     const tabs = h('div', { class: 'tool-tabs', role: 'tablist' });
+    // Takes the place of the tabs if they need more than two lines
+    const select = h('select', { class: 'tool-select', 'aria-label': t('toolChoose'), onchange: () => choose(select.value) },
+      Object.entries(TOOLS).map(([name, [label]]) => h('option', { value: name }, label)));
     const panel = h('div', { class: 'tool-panel', role: 'tabpanel' });
 
     const used = new Set(); // tools something was typed into
@@ -440,6 +443,7 @@ export default {
       current = name;
       panels[name] ??= TOOLS[name][1]();
       panel.replaceChildren(...panels[name].elements);
+      select.value = name;
       for (const tab of tabs.children) {
         const active = tab.dataset.tool === name;
         tab.setAttribute('aria-selected', String(active));
@@ -479,8 +483,26 @@ export default {
       });
     };
     panel.addEventListener('input', () => used.add(current));
-    body.append(h('div', { class: 'tool-head' }, tabs, iconButton('restart', t('toolReset'), reset)), panel);
+    const head = h('div', { class: 'tool-head' }, tabs, select, iconButton('restart', t('toolReset'), reset));
+    body.append(head, panel);
+
+    /** The chosen tab is bold and so a bit wider. Tries each one, so that choosing a tool never swaps tabs and list. */
+    const fit = () => {
+      if (!tabs.offsetWidth) return; // collapsed
+      const all = [...tabs.children];
+      const lines = all.map((chosen) => {
+        for (const tab of all) tab.style.fontWeight = tab === chosen ? 600 : 400;
+        return new Set(all.map((tab) => tab.offsetTop)).size;
+      });
+      for (const tab of all) tab.style.fontWeight = '';
+      head.classList.toggle('as-list', Math.max(...lines) > 2);
+    };
+    const sizes = new ResizeObserver(fit); // the tabs also change with the size of the text
+    sizes.observe(tabs);
     show(Object.hasOwn(TOOLS, stored) ? stored : 'json');
-    return () => Object.values(panels).forEach((p) => p.cleanup?.());
+    return () => {
+      sizes.disconnect();
+      Object.values(panels).forEach((p) => p.cleanup?.());
+    };
   },
 };
