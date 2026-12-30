@@ -7,6 +7,7 @@ const openTab = (url) => () => chrome.tabs.create({ url });
 const TIPS = [
   { id: 'bookmarks', button: 'welcomeShortcut', action: openTab('chrome://extensions/shortcuts') },
   { id: 'arrange' },
+  { id: 'search', button: 'welcomeShortcut', action: openTab('chrome://extensions/shortcuts') },
   { id: 'footer' },
   { id: 'startup', button: 'welcomeStartup', action: openTab('chrome://settings/onStartup') },
   // Loaded on demand: settings.js depends on the list of widgets this module is part of.

@@ -15,7 +15,8 @@
   "background": { "service_worker": "background.js", "type": "module" },
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "commands": {
-    "_execute_action": { "suggested_key": { "default": "Alt+Shift+B" } }
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+B" } },
+    "quick-search": { "suggested_key": { "default": "Alt+K" }, "description": "__MSG_quickSearch__" }
   },
   "permissions": ["activeTab", "alarms", "bookmarks", "favicon", "notifications", "offscreen", "search", "storage", "unlimitedStorage"],
   "optional_permissions": ["tabs", "tabGroups"],

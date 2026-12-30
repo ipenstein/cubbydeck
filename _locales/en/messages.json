@@ -1737,7 +1737,7 @@
     "message": "Hide the text on the board"
   },
   "snippetHint": {
-    "message": "Keep passwords in a password manager: exported backups contain all texts in readable form."
+    "message": "Keep passwords in a password manager: backups without a password contain all texts in readable form."
   },
   "snippetSearch": {
     "message": "Search snippets"
@@ -2122,5 +2122,49 @@
   },
   "passwordSame": {
     "message": "matches"
+  },
+  "quickSearch": {
+    "message": "Quick search"
+  },
+  "quickPlaceholder": {
+    "message": "Search bookmarks, notes and snippets"
+  },
+  "quickBookmarks": {
+    "message": "Bookmarks"
+  },
+  "quickShow": {
+    "message": "Show"
+  },
+  "quickWeb": {
+    "message": "Search the web for “$P1$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "quickKeySelect": {
+    "message": "select"
+  },
+  "quickKeyOpen": {
+    "message": "open or copy"
+  },
+  "quickKeyTab": {
+    "message": "in a new tab"
+  },
+  "quickCtrlEnter": {
+    "message": "Ctrl+↵"
+  },
+  "quickCtrlK": {
+    "message": "Ctrl+K"
+  },
+  "welcome_search": {
+    "message": "Find things quickly"
+  },
+  "welcome_search_text": {
+    "message": "Press **Alt+K** to search bookmarks, notes and snippets at once. This also works while you are on another page."
+  },
+  "quickKeyClose": {
+    "message": "close"
   }
 }

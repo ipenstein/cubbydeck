@@ -102,3 +102,17 @@ async function restart() {
 }
 chrome.runtime.onStartup.addListener(restart);
 chrome.runtime.onInstalled.addListener(restart);
+
+/*
+ * Quick search. An open board shows it, if it has the focus. A new tab doesn't at first, the address bar does, and a page
+ * can't take the focus from there. Only a page opened by its own address gets it, so this one takes the place of the tab.
+ */
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command !== 'quick-search') return;
+  const board = tab && await chrome.runtime.sendMessage({ target: 'board', tab: tab.id }).catch(() => null); // no board is open
+  if (board?.shown) return;
+  await chrome.tabs.create({
+    url: `newtab.html#search=${board?.profile ?? ''}`, ...(tab && { index: tab.index + 1, windowId: tab.windowId }),
+  });
+  if (board?.replaceable) await chrome.tabs.remove(tab.id);
+});

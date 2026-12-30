@@ -5,6 +5,7 @@ import { formDialog, FormError, guard, moveInMenu, toast } from './lib/ui.js';
 import { draggable } from './lib/drag.js';
 import { initTooltips } from './lib/tooltip.js';
 import { exportFile, lastExport, openBoardSettings } from './settings.js';
+import { quickSearch } from './quick-search.js';
 import { isBackupDue, onBackupChanged, postpone } from './lib/backup.js';
 import { accentStyle, colorTone } from './lib/accent.js';
 import { imageTone } from './lib/tone.js';
@@ -268,6 +269,51 @@ function showProfiles() {
 }
 
 const switchProfile = (id) => guard(() => store.switchTo(id));
+
+/** Brings a widget into view, also from another profile. line: the one to show in a note. */
+async function showWidget(id, profileId, line) {
+  if (!mounted.has(id)) await store.switchTo(profileId);
+  if (!mounted.has(id)) return;
+  if (store.getState().widgets[id].collapsed) await store.update((s) => { s.widgets[id].collapsed = false; });
+  const { el } = mounted.get(id);
+  // The content is read and the widget expands first.
+  await new Promise((resolve) => { setTimeout(resolve, FOLD_TIME + 60); });
+  if (!el.isConnected) return;
+  const lines = [...el.querySelectorAll('.note-view [data-line]')].filter((x) => Number(x.dataset.line) <= line);
+  (lines.at(-1) ?? el).scrollIntoView({ block: el.offsetHeight < window.innerHeight && !lines.length ? 'nearest' : 'center' });
+  el.classList.remove('found');
+  el.addEventListener('animationend', () => el.classList.remove('found'), { once: true });
+  el.classList.add('found');
+}
+
+const canSearch = () => store.isLoaded() && !preview && !document.querySelector('dialog[open]:not(.quick-search)');
+function openSearch() {
+  if (!canSearch()) return;
+  document.querySelectorAll('.menu:popover-open').forEach((menu) => menu.hidePopover());
+  quickSearch(showWidget);
+}
+
+/** Alt+K normally arrives through background.js, here only if the browser has not assigned it. Ctrl+K is common, too. */
+document.addEventListener('keydown', (event) => {
+  const { altKey, ctrlKey, metaKey, shiftKey } = event;
+  if (event.code !== 'KeyK' || shiftKey || event.repeat || event.defaultPrevented) return;
+  if ([altKey, ctrlKey, metaKey].filter(Boolean).length !== 1) return;
+  if (altKey && navigator.userAgentData.platform === 'macOS' && event.target.closest('input, textarea')) return;
+  event.preventDefault();
+  openSearch();
+});
+
+let ownTab = null;
+chrome.tabs.getCurrent().then((tab) => { ownTab = tab?.id; });
+chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  if (message.target !== 'board' || message.tab !== ownTab) return;
+  const shown = document.hasFocus();
+  if (shown) openSearch();
+  respond({
+    shown, profile: store.isLoaded() ? store.getProfiles().find((p) => p.current).id : '',
+    replaceable: history.length === 1 && !document.querySelector('dialog[open]'), // nothing would be lost with this tab
+  });
+});
 
 /** Alt+1 to Alt+9 */
 document.addEventListener('keydown', (event) => {
@@ -607,6 +653,12 @@ const widgetButtons = (onPick) => h('div', { class: 'widget-list' }, Object.valu
     icon(def.icon), h('span', {}, t(def.label), h('small', {}, about)));
 }));
 
+/** Shows the key the user has set in the browser. */
+async function menuShortcut(el) {
+  const command = (await chrome.commands.getAll()).find((c) => c.name === 'quick-search');
+  if (command?.shortcut) el.textContent = command.shortcut;
+}
+
 /** Right-clicking the background offers new widgets, which land where the click was. */
 function buildContextMenu() {
   let point;
@@ -614,10 +666,13 @@ function buildContextMenu() {
     menu.hidePopover();
     guard(action);
   };
+  const shortcut = h('kbd', {}, t('quickCtrlK'));
+  menuShortcut(shortcut);
   const menu = h('div', { id: 'context-menu', class: 'menu', popover: 'auto', onkeydown: moveInMenu, 'aria-label': t('addWidget') },
     h('p', {}, t('newWidget')),
     widgetButtons((type) => pick(() => addWidget(type, point))),
     h('hr'),
+    h('button', { type: 'button', onclick: () => pick(openSearch) }, icon('search'), t('quickSearch'), shortcut),
     h('button', { type: 'button', onclick: () => pick(() => openBoardSettings()) }, icon('settings'), t('boardSettings')));
   document.body.append(menu);
 
@@ -688,13 +743,16 @@ buildToolbar();
 buildContextMenu();
 initTooltips();
 guard(async () => {
-  await store.load();
+  const [, wanted] = /^#search=(.*)$/.exec(location.hash) ?? [];
+  if (wanted !== undefined) history.replaceState(null, '', location.pathname);
+  await store.load(wanted);
   store.onStateChanged(sync);
   sync();
   const remind = () => guard(showReminder);
   store.onStateChanged(remind);
   onBackupChanged(remind);
   remind();
+  if (wanted !== undefined) openSearch();
   new ResizeObserver(() => {
     if (Number(board.dataset.columns) === visibleCount()) position();
     else sync();

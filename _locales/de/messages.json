@@ -1737,7 +1737,7 @@
     "message": "Text auf dem Board verbergen"
   },
   "snippetHint": {
-    "message": "Passwörter gehören in einen Passwortmanager: Exportierte Sicherungen enthalten alle Texte lesbar."
+    "message": "Passwörter gehören in einen Passwortmanager: Sicherungen ohne Passwort enthalten alle Texte lesbar."
   },
   "snippetSearch": {
     "message": "Textbausteine durchsuchen"
@@ -2122,5 +2122,49 @@
   },
   "passwordSame": {
     "message": "stimmt überein"
+  },
+  "quickSearch": {
+    "message": "Schnellsuche"
+  },
+  "quickPlaceholder": {
+    "message": "Lesezeichen, Notizen und Textbausteine suchen"
+  },
+  "quickBookmarks": {
+    "message": "Lesezeichen"
+  },
+  "quickShow": {
+    "message": "Anzeigen"
+  },
+  "quickWeb": {
+    "message": "Im Web nach „$P1$“ suchen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "quickKeySelect": {
+    "message": "auswählen"
+  },
+  "quickKeyOpen": {
+    "message": "öffnen oder kopieren"
+  },
+  "quickKeyTab": {
+    "message": "in neuem Tab"
+  },
+  "quickCtrlEnter": {
+    "message": "Strg+↵"
+  },
+  "quickCtrlK": {
+    "message": "Strg+K"
+  },
+  "welcome_search": {
+    "message": "Schnell etwas finden"
+  },
+  "welcome_search_text": {
+    "message": "Drücke **Alt+K**, um Lesezeichen, Notizen und Textbausteine auf einmal zu durchsuchen. Das klappt auch, während du auf einer anderen Seite bist."
+  },
+  "quickKeyClose": {
+    "message": "schließen"
   }
 }
