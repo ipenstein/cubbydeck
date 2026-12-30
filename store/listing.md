@@ -37,7 +37,7 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 🔒 Fokus auf Geschwindigkeit & Privatsphäre:
 
-CubbyDeck arbeitet ohne Account, Werbung, Tracking oder eigenen Server. Deine Widget-Inhalte werden verschlüsselt lokal in deinem Browser-Profil gespeichert und lassen sich jederzeit als Datei exportieren. Auf Wunsch erinnert dich CubbyDeck daran.
+CubbyDeck arbeitet ohne Account, Werbung, Tracking oder eigenen Server. Deine Widget-Inhalte werden verschlüsselt lokal in deinem Browser-Profil gespeichert und lassen sich jederzeit als Datei exportieren, auf Wunsch mit Passwort geschützt. Auf Wunsch erinnert dich CubbyDeck daran.
 
 Hinweis: Das Medikamenten-Widget dient ausschließlich als persönliche Gedächtnisstütze. Es sendet keine aktiven Erinnerungen, prüft keine Dosierungen oder Wechselwirkungen und ersetzt keine ärztliche Beratung.
 ```
@@ -73,7 +73,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 🔒 Fast & Privacy-First:
 
-CubbyDeck runs without accounts, ads, analytics, or a server of our own. Your widget contents are stored encrypted inside your browser profile and can be exported or imported as a file anytime. If you like, CubbyDeck reminds you to do so.
+CubbyDeck runs without accounts, ads, analytics, or a server of our own. Your widget contents are stored encrypted inside your browser profile and can be exported or imported as a file anytime, protected with a password if you like. CubbyDeck can also remind you to do so.
 
 Disclaimer: The medication widget is strictly a personal memory aid. It does not send active reminders, check dosages or interactions, and does not replace professional medical advice.
 ```

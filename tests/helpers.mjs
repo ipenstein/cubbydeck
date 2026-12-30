@@ -127,6 +127,20 @@ export const contents = (page) => page.evaluate(async () => {
   return Object.fromEntries(await Promise.all(all.map(async ([k, record]) => [k.slice(5), await open(k.slice(5), record)])));
 });
 
+/** Clicks a button that exports the board and confirms the dialog, with a password if there is one. Resolves with the download. */
+export async function exportWith(page, button, password) {
+  await button.click();
+  const dialog = page.getByRole('dialog', { name: 'Board exportieren' });
+  await dialog.getByLabel('Mit Passwort schützen').setChecked(Boolean(password));
+  if (password) {
+    await dialog.getByLabel('Passwort', { exact: true }).fill(password);
+    await dialog.getByLabel('Passwort wiederholen').fill(password);
+  }
+  const [download] = await Promise.all([page.waitForEvent('download'), dialog.getByRole('button', { name: 'Exportieren' }).click()]);
+  await dialog.waitFor({ state: 'detached' });
+  return download;
+}
+
 /** Switches the tab in the settings of the board. */
 export const settingsTab = (page, name) => page.locator('dialog[open]').getByRole('tab', { name, exact: true }).click();
 

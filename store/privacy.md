@@ -2,7 +2,7 @@
 
 *Deutsche Fassung weiter unten.*
 
-Last updated: 29 December 2026
+Last updated: 30 December 2026
 Contact: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck is a browser extension that replaces the new tab page with a board of widgets. It has no user accounts, no advertising and no analytics. The developer runs no server and receives none of your data.
@@ -37,7 +37,7 @@ The tab parking widget asks for access to your open tabs. It reads their titles,
 
 ## Export
 
-If you export the board, the file contains all contents in readable form, including medication data. Keep it in a safe place.
+If you export the board, the file contains all contents, including medication data. You can protect it with a password. The file is then encrypted with AES-GCM (256 bits), and the password is not stored anywhere. Without a password, everything in the file is readable, so keep it in a safe place.
 
 ## Deleting data
 
@@ -47,7 +47,7 @@ Removing a widget deletes its contents. Uninstalling the extension deletes every
 
 # CubbyDeck: Datenschutzerklärung
 
-Stand: 29. Dezember 2026
+Stand: 30. Dezember 2026
 Kontakt: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck ist eine Browser-Erweiterung, die die Seite „Neuer Tab“ durch ein Board mit Widgets ersetzt. Es gibt keine Benutzerkonten, keine Werbung und keine Statistik. Der Entwickler betreibt keinen Server und erhält keine deiner Daten.
@@ -82,7 +82,7 @@ Der Tab-Parkplatz fragt nach dem Zugriff auf deine offenen Tabs. Er liest deren 
 
 ## Export
 
-Exportierst du das Board, enthält die Datei alle Inhalte in lesbarer Form, auch Medikamentendaten. Bewahre sie an einem sicheren Ort auf.
+Exportierst du das Board, enthält die Datei alle Inhalte, auch Medikamentendaten. Du kannst sie mit einem Passwort schützen. Die Datei ist dann mit AES-GCM (256 Bit) verschlüsselt, und das Passwort wird nirgends gespeichert. Ohne Passwort ist alles darin lesbar, bewahre sie deshalb an einem sicheren Ort auf.
 
 ## Daten löschen
 

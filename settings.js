@@ -1,6 +1,7 @@
 import { h, t, checkbox, field, icon, iconButton, select } from './lib/dom.js';
 import { formDialog, FormError, guard, tabbed, toast } from './lib/ui.js';
-import { daysSinceExport, markSaved } from './lib/backup.js';
+import { daysSinceExport, markSaved, wasProtected } from './lib/backup.js';
+import { lockText, PASSWORD_LENGTH, readLocked, unlock } from './lib/locked-file.js';
 import * as store from './lib/store.js';
 import { ACCENTS } from './lib/accent.js';
 
@@ -28,26 +29,92 @@ export async function lastExport() {
   return t('backupLast', new Intl.RelativeTimeFormat(chrome.i18n.getUILanguage(), { numeric: 'auto' }).format(-days, 'day'));
 }
 
+const passwordInput = (autocomplete) => h('input', { type: 'password', autocomplete });
+
+/** Field with a note at the top right that gets a check mark: { el, mark(met) }. */
+function checkedField(label, input, note) {
+  const status = h('p', { class: 'field-status', id: `status-${crypto.randomUUID()}` }, icon('check'), h('span', {}, note));
+  input.setAttribute('aria-describedby', status.id);
+  return {
+    el: h('div', { class: 'field-checked' }, field(label, input), status),
+    status,
+    mark: (met) => status.classList.toggle('met', met),
+  };
+}
+
+/** Asks whether to protect the backup with a password and saves it as a file. Resolves with false if the user cancels. */
 export async function exportFile() {
-  const blob = new Blob([JSON.stringify(await store.exportBoard(), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const day = new Date().toLocaleDateString('sv');
-  h('a', { href: url, download: `cubbydeck-${day}.json` }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-  await markSaved();
+  const protect = checkbox(t('protect'), await wasProtected());
+  const password = passwordInput('new-password');
+  const repeat = passwordInput('new-password');
+  const first = checkedField(t('password'), password, t('passwordMinimum', PASSWORD_LENGTH));
+  const second = checkedField(t('passwordRepeat'), repeat, t('passwordSame'));
+  const passwords = h('div', { class: 'stack' }, first.el, second.el, h('p', { class: 'hint' }, t('protectHint')));
+  const check = () => {
+    const longEnough = password.value.length >= PASSWORD_LENGTH;
+    const same = longEnough && repeat.value === password.value;
+    first.mark(longEnough);
+    second.mark(same);
+    second.status.hidden = !same; // nothing to complain about while typing
+  };
+  passwords.addEventListener('input', check);
+  check();
+  const readable = h('p', { class: 'hint' }, t('exportReadable'));
+  const showFields = () => {
+    passwords.hidden = !protect.input.checked;
+    readable.hidden = protect.input.checked;
+  };
+  protect.input.addEventListener('change', () => {
+    showFields();
+    if (protect.input.checked) password.focus();
+  });
+  showFields();
+  const exported = formDialog({
+    title: t('exportTitle'),
+    content: [protect.el, readable, passwords],
+    submit: t('exportFile'),
+    onSubmit: async () => {
+      const secret = protect.input.checked ? password.value : null;
+      if (secret !== null && secret.length < PASSWORD_LENGTH) throw new FormError(t('passwordShort', PASSWORD_LENGTH));
+      if (secret !== null && secret !== repeat.value) throw new FormError(t('passwordDifferent'));
+      const board = await store.exportBoard();
+      const text = secret === null ? JSON.stringify(board, null, 2) : await lockText(JSON.stringify(board), secret);
+      const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      const day = new Date().toLocaleDateString('sv');
+      h('a', { href: url, download: `cubbydeck-${day}${secret === null ? '' : '-protected'}.json` }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      await markSaved(secret !== null);
+      toast(t(secret === null ? 'backupDone' : 'backupDoneProtected'));
+    },
+  });
+  if (protect.input.checked) password.focus();
+  return exported;
 }
 
 async function importFile(file) {
-  const backup = store.parseBackup(await file.text());
-  if (!backup) {
+  const text = await file.text();
+  const locked = readLocked(text);
+  const backup = store.parseBackup(text);
+  if (!backup && !locked) {
     toast(t('importInvalid'));
     return;
   }
+  const password = passwordInput('off');
   const done = await formDialog({
     title: t('importTitle'),
-    content: [h('p', {}, t('importText'))],
+    content: [h('p', {}, t('importText')), locked && field(t('importPassword'), password)],
     submit: t('replaceBoard'),
-    onSubmit: () => store.importBoard(backup),
+    onSubmit: async () => {
+      if (!locked) return store.importBoard(backup);
+      const content = await unlock(locked, password.value);
+      if (content === null) {
+        password.select();
+        throw new FormError(t('passwordWrong'));
+      }
+      const unlocked = store.parseBackup(content);
+      if (!unlocked) throw new FormError(t('importInvalid'));
+      return store.importBoard(unlocked);
+    },
   });
   if (!done) return;
   await markSaved(); // the file holds what is on the board now

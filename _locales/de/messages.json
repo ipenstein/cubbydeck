@@ -1416,7 +1416,7 @@
     "message": "Sie bleiben verschlüsselt in diesem Browserprofil und werden an niemanden übertragen."
   },
   "medConsentBackup": {
-    "message": "Nur wenn du das Board exportierst, stehen sie lesbar in der Datei."
+    "message": "Nur wenn du das Board ohne Passwort exportierst, stehen sie lesbar in der Datei."
   },
   "medConsentDelete": {
     "message": "Entfernst du das Widget, werden sie gelöscht."
@@ -1494,7 +1494,7 @@
     "message": "Sicherung öffnen"
   },
   "exportText": {
-    "message": "Speichert alle Profile mit Layout, Einstellungen, Hintergrundbildern und den Inhalten der Widgets in einer Datei. Lesezeichen gehören nicht dazu. Die Datei ist nicht verschlüsselt, auch Notizen und Medikamente sind darin lesbar."
+    "message": "Speichert alle Profile mit Layout, Einstellungen, Hintergrundbildern und den Inhalten der Widgets in einer Datei. Lesezeichen gehören nicht dazu. Auf Wunsch schützt du die Datei mit einem Passwort."
   },
   "importHint": {
     "message": "Ein Import ersetzt das ganze Board mit allen Profilen durch den Stand aus der Datei."
@@ -2076,5 +2076,51 @@
   },
   "accentApricot": {
     "message": "Apricot"
+  },
+  "exportTitle": {
+    "message": "Board exportieren"
+  },
+  "protect": {
+    "message": "Mit Passwort schützen"
+  },
+  "passwordRepeat": {
+    "message": "Passwort wiederholen"
+  },
+  "protectHint": {
+    "message": "Merke dir das Passwort gut. Es wird nirgends gespeichert, und ohne es lässt sich die Sicherung nicht mehr öffnen."
+  },
+  "exportReadable": {
+    "message": "Ohne Passwort kann jeder, der die Datei hat, alles darin lesen, auch Notizen und Medikamente."
+  },
+  "passwordShort": {
+    "message": "Das Passwort braucht mindestens $P1$ Zeichen.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordDifferent": {
+    "message": "Die beiden Passwörter sind verschieden."
+  },
+  "passwordWrong": {
+    "message": "Das Passwort stimmt nicht, oder die Datei ist beschädigt."
+  },
+  "importPassword": {
+    "message": "Passwort der Sicherung"
+  },
+  "backupDoneProtected": {
+    "message": "Sicherung exportiert und mit deinem Passwort geschützt."
+  },
+  "passwordMinimum": {
+    "message": "mindestens $P1$ Zeichen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "passwordSame": {
+    "message": "stimmt überein"
   }
 }

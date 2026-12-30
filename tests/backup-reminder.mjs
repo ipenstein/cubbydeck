@@ -1,4 +1,4 @@
-import { start, ok, step, settingsTab } from './helpers.mjs';
+import { start, ok, step, settingsTab, exportWith } from './helpers.mjs';
 
 const { ctx, p, errors } = await start('backup-reminder', true);
 const DAY = 86400000;
@@ -68,7 +68,7 @@ await step('postpone and turn off', async () => {
 });
 
 await step('export', async () => {
-  const [download] = await Promise.all([p.waitForEvent('download'), bar.getByRole('button', { name: 'Exportieren' }).click()]);
+  const download = await exportWith(p, bar.getByRole('button', { name: 'Exportieren' }));
   ok(/^cubbydeck-.*\.json$/.test(download.suggestedFilename()), 'saves a file');
   await wait();
   ok(await bar.count() === 0 && Math.abs((await stored()).exported - Date.now()) < 20000, 'done, starts again');
@@ -79,7 +79,7 @@ await step('export', async () => {
   await ago({ since: 20, exported: 20 });
   await settings();
   ok(await dialog.getByText('Letzte Sicherung: vor 20 Tagen').isVisible(), 'older date');
-  await Promise.all([p.waitForEvent('download'), dialog.getByRole('button', { name: 'Exportieren' }).click()]);
+  await exportWith(p, dialog.getByRole('button', { name: 'Exportieren' }));
   await wait();
   ok(await dialog.getByText('Letzte Sicherung: heute').isVisible() && await bar.count() === 0, 'the settings count too');
   await p.keyboard.press('Escape');
@@ -91,7 +91,7 @@ await step('other tabs and narrow windows', async () => {
   const other = await ctx.newPage();
   await other.goto('chrome://newtab/');
   await other.locator('#backup-reminder').waitFor();
-  await Promise.all([other.waitForEvent('download'), other.locator('#backup-reminder').getByRole('button', { name: 'Exportieren' }).click()]);
+  await exportWith(other, other.locator('#backup-reminder').getByRole('button', { name: 'Exportieren' }));
   await wait();
   ok(await bar.count() === 0, 'gone in all tabs');
   await other.close();

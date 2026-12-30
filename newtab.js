@@ -651,10 +651,7 @@ async function showReminder() {
   if (!text || old) return;
   document.querySelector('#toolbar').prepend(h('div', { id: 'backup-reminder', role: 'status' },
     icon('info'), h('span', { class: 'label', 'data-tip': true }, text),
-    h('button', { type: 'button', onclick: () => guard(async () => {
-      await exportFile();
-      toast(t('backupDone'));
-    }) }, t('backupNow')),
+    h('button', { type: 'button', onclick: () => guard(exportFile) }, t('backupNow')),
     iconButton('close', t('backupLater'), () => guard(async () => {
       await postpone();
       toast(t('backupPostponed'), { label: t('backupOff'), run: () => store.setReminder(0) });
