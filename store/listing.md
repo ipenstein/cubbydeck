@@ -13,7 +13,9 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 ✨ Highlights & Widgets im Überblick:
 
-• Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl und drei wählbaren Oberflächen, vom durchscheinenden Mica bis zum warmen Papier.
+• Modulares Layout: Stelle dir dein Dashboard aus einzelnen Kacheln (Cubbies) genau so zusammen, wie du es brauchst – inklusive eigenem Layout je Spaltenanzahl.
+
+• Dein Look: Nimm durchscheinendes Mica oder warmes Papier, in hell oder dunkel. Die Akzentfarbe passt sich auf Wunsch deinem Hintergrundbild an, und die Schriftgröße stellst du in drei Stufen ein.
 
 • Lesezeichen & App-Launcher: Organisiere deine wichtigsten Links übersichtlich als Liste, Kacheln oder kompaktes App-Raster. Sortiere sie per Drag-and-Drop und verwalte deine Ordner direkt auf dem Board.
 
@@ -47,7 +49,9 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 ✨ Key Features & Widgets:
 
-• Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count and three surface styles, from translucent mica to warm paper.
+• Modular Grid Layout: Arrange and resize your personal widget cards (cubbies) to fit your workflow—with separate layouts for each column count.
+
+• Your Look: Pick translucent mica or warm paper, in light or dark. The accent color can follow your background image, and the text comes in three sizes.
 
 • Bookmarks & App Launcher: Keep your favorite sites organized as a list, tiles, or a compact icon grid. Sort them by drag and drop and manage your folders right on the board.
 

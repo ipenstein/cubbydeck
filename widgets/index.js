@@ -3,7 +3,7 @@
  *
  * type, label, icon   identity; label is a message key, icon a name from lib/dom.js. The messages <label>Short and
  *                     <label>Long describe the widget in the menus and in its settings.
- * color, header       defaults for new widgets
+ * header              whether new widgets show their header
  * scrollable          true if the user can set the height, the content then scrolls
  * fields              settings: { key, type: 'select' | 'checkbox' | 'number' | 'folder' | 'place', label, default,
  *                     options (select), min and max (number) }

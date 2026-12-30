@@ -110,7 +110,6 @@ await step('settings', async () => {
   await W('Stream').getByRole('button', { name: 'Widget einstellen' }).click();
   const d = p.locator('dialog[open]');
   await d.getByLabel('Darstellung').selectOption('icons');
-  await d.locator('[value=pink]').check();
   await d.getByLabel('Titel').fill('TV');
   await d.getByRole('button', { name: 'Speichern' }).click();
   await p.waitForTimeout(300);

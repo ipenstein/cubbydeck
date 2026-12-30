@@ -24,7 +24,6 @@ export default {
   shareable: true,
   label: 'widgetFeeds',
   icon: 'feed',
-  color: 'orange',
   header: true,
   scrollable: true,
   fields: [

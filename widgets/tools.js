@@ -424,7 +424,6 @@ export default {
   type: 'tools',
   label: 'widgetTools',
   icon: 'wrench',
-  color: 'slate',
   header: true,
   scrollable: true,
   fields: [],

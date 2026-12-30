@@ -8,22 +8,18 @@
   --text: light-dark(#1b2422, #e6ecea);
   --muted: light-dark(#56635f, #a3b0ac);
   --accent: light-dark(#12737a, #63c3c6);
-  --on-accent: light-dark(#ffffff, #0c1f20);
+  --accent-fill: #12737a;
+  --on-accent: #ffffff;
   --danger: light-dark(#a92f27, #ff9d93);
-  font: 14px/1.45 system-ui, sans-serif;
+  font: 16px/1.45 system-ui, sans-serif;
   color: var(--text);
 }
+/* Text sizes are in rem. The large figures of clock and timer stay as they are. */
+:root[data-text="small"] { font-size: 14px; }
+:root[data-text="large"] { font-size: 18px; }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
-[data-color="slate"] { --tint: #3f4e5c; }
-[data-color="red"] { --tint: #b3372f; }
-[data-color="orange"] { --tint: #a9540f; }
-[data-color="green"] { --tint: #3f7a35; }
-[data-color="teal"] { --tint: #12737a; }
-[data-color="blue"] { --tint: #1f67a8; }
-[data-color="violet"] { --tint: #6a4fa3; }
-[data-color="pink"] { --tint: #a63d72; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -39,7 +35,7 @@ p, .tooltip, .notice, .med { text-wrap: pretty; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); cursor: pointer; }
 .button:hover { border-color: var(--control-line); }
-.button.primary { border-color: transparent; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.button.primary { border-color: transparent; background: var(--accent-fill); color: var(--on-accent); font-weight: 600; }
 .button.primary:hover { filter: brightness(1.1); }
 .button.danger { color: var(--danger); }
 .button:disabled { opacity: .6; cursor: default; }
@@ -49,7 +45,7 @@ p, .tooltip, .notice, .med { text-wrap: pretty; }
 
 .stack { display: grid; gap: 14px; }
 .field { display: grid; gap: 5px; }
-.field > span, legend { color: var(--muted); font-size: 13px; }
+.field > span, legend { color: var(--muted); font-size: 0.9062rem; }
 .field input:not([type="color"], [type="file"], [type="range"]), .field select { width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--panel); }
 .field input[type="color"] { width: 64px; height: 36px; padding: 2px; }
 .check { display: flex; align-items: center; gap: 8px; }

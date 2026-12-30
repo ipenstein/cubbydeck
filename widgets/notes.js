@@ -6,7 +6,6 @@ export default {
   type: 'notes',
   label: 'widgetNotes',
   icon: 'note',
-  color: 'orange',
   header: true,
   scrollable: true,
   fields: [{ key: 'markdown', type: 'checkbox', label: 'markdown', default: true }],

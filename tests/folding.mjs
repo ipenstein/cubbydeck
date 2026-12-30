@@ -98,16 +98,16 @@ await step('without a header', async () => {
 });
 await step('no jump without a header', async () => {
   const results = {};
-  for (const look of ['quiet', 'muted', 'strong']) {
+  for (const surface of ['mica', 'paper']) {
     for (const height of [undefined, 0.4]) {
-      await p.evaluate(async ([look, height]) => {
+      await p.evaluate(async ([surface, height]) => {
         const { board } = await chrome.storage.local.get('board');
         const bar = Object.values(board.widgets).find((w) => w.config.view === 'tiles');
-        board.settings.look = look;
+        board.settings.surface = surface;
         Object.assign(bar, { header: false, collapsed: true });
         for (const items of Object.values(board.profiles[0].layouts)) for (const item of items.flat()) if (item.id === bar.id) item.height = height;
         await chrome.storage.local.set({ board: { ...board, by: 'test' } });
-      }, [look, height]);
+      }, [surface, height]);
       await p.reload();
       await p.waitForSelector('.widget');
       await p.waitForTimeout(400);
@@ -127,14 +127,14 @@ await step('no jump without a header', async () => {
       const end = frames.at(-1);
       const last = frames.findLast((f) => Math.abs(f[0] - end[0]) > 0.01 || Math.abs(f[1] - end[1]) > 0.01);
       const jump = Math.max(Math.abs(last[0] - end[0]), Math.abs(last[1] - end[1]));
-      results[`${look} ${height ?? 'auto'}`] = Math.round(jump * 10) / 10;
+      results[`${surface} ${height ?? 'auto'}`] = Math.round(jump * 10) / 10;
     }
   }
-  ok(Object.values(results).every((x) => x < 8), 'ends smoothly in every style', J(results));
+  ok(Object.values(results).every((x) => x < 8), 'ends smoothly on every surface', J(results));
   await p.evaluate(async () => {
     const { board } = await chrome.storage.local.get('board');
     const bar = Object.values(board.widgets).find((w) => w.config.view === 'tiles');
-    board.settings.look = 'quiet';
+    board.settings.surface = 'mica';
     Object.assign(bar, { header: true, collapsed: false });
     for (const items of Object.values(board.profiles[0].layouts)) for (const item of items.flat()) if (item.id === bar.id) delete item.height;
     await chrome.storage.local.set({ board: { ...board, by: 'test' } });

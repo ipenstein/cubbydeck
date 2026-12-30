@@ -6,7 +6,9 @@ import { draggable } from './lib/drag.js';
 import { initTooltips } from './lib/tooltip.js';
 import { exportFile, lastExport, openBoardSettings } from './settings.js';
 import { isBackupDue, onBackupChanged, postpone } from './lib/backup.js';
+import { accentStyle, colorTone } from './lib/accent.js';
 import { imageTone } from './lib/tone.js';
+import { blurredCopies, shadeFor } from './lib/blur.js';
 import { WIDGETS } from './widgets/index.js';
 import * as store from './lib/store.js';
 import { LockedError } from './lib/vault.js';
@@ -58,7 +60,7 @@ function mount(widget) {
     })));
   const el = h('section', {
     class: `widget type-${widget.type}${widget.header || collapsed ? '' : ' bare'}${collapsed ? ' collapsed' : ''}`,
-    dataset: { id, color: widget.color },
+    dataset: { id },
     'aria-label': title.textContent,
   }, header, body, h('div', { class: 'resizer', title: t('resize'), onpointerdown: (e) => startResize(e, id) }),
     def.scrollable ? heightHandle(id) : '');
@@ -210,12 +212,13 @@ function sync() {
   const { settings, widgets } = store.getState();
   const items = currentLayout();
   document.documentElement.dataset.theme = settings.theme;
-  if (!store.isTrial() && store.isLatest()) localStorage.setItem('theme', settings.theme);
-  board.dataset.look = settings.look;
+  document.documentElement.dataset.text = settings.textSize;
+  if (!store.isTrial() && store.isLatest()) {
+    localStorage.setItem('theme', settings.theme);
+    localStorage.setItem('textSize', settings.textSize);
+  }
   document.body.dataset.surface = settings.surface;
-  document.body.classList.toggle('glass', settings.surface === 'mica' || (settings.surface === 'smooth' && settings.opacity < 100));
-  document.body.classList.toggle('outlined', settings.outline);
-  document.body.style.setProperty('--opacity', `${settings.opacity}%`);
+  document.body.style.setProperty('--cover', `${settings.cover}%`);
 
   for (const [id, entry] of mounted) {
     if (entry.json === contentKey(widgets[id])) continue;
@@ -282,7 +285,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 async function applyBackground() {
-  const { background, backgroundColor, gradient, surface } = store.getState().settings;
+  const { accent, background, backgroundColor, gradient, surface } = store.getState().settings;
   const turn = applyBackground.turn = (applyBackground.turn ?? 0) + 1;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
   if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
@@ -298,10 +301,20 @@ async function applyBackground() {
 
   // Paper takes on a little of the color behind it.
   let tone = background === 'color' ? backgroundColor : '';
-  if (image && surface === 'paper') tone = await imageTone(image);
+  if (image && (surface === 'paper' || accent === 'auto')) tone = await imageTone(image);
   if (turn !== applyBackground.turn) return;
   style.setProperty('--tone', tone);
-  document.body.classList.toggle('toned', Boolean(tone));
+  document.body.classList.toggle('toned', Boolean(tone) && surface === 'paper');
+
+  const colors = accentStyle(accent, background === 'color' ? colorTone(backgroundColor) : tone, surface);
+  for (const [name, value] of Object.entries(colors)) document.documentElement.style.setProperty(name, value);
+  if (!store.isTrial() && store.isLatest()) localStorage.setItem('accent', JSON.stringify(colors)); // for theme.js
+
+  // What shines through mica
+  style.setProperty('--shade', background === 'color' ? shadeFor(backgroundColor, gradient) : 0);
+  const copies = image && surface === 'mica' ? await blurredCopies(image) : null;
+  if (turn !== applyBackground.turn) return;
+  for (const scheme of ['light', 'dark']) style.setProperty(`--blurred-${scheme}`, copies ? `url("${copies[scheme]}")` : 'none');
 }
 
 /* ---------- Moving and resizing widgets ---------- */
@@ -468,11 +481,6 @@ async function widgetForm(widget) {
   const def = WIDGETS[widget.type];
   const title = h('input', { type: 'text', value: widget.title, placeholder: t(def.label) });
   const header = checkbox(t('showHeader'), widget.header);
-  const colors = h('fieldset', { class: 'colors' }, h('legend', {}, t('color')), store.COLORS.map((color) => {
-    const input = h('input', { type: 'radio', name: 'color', value: color, 'aria-label': color });
-    input.checked = color === widget.color;
-    return h('label', { dataset: { color } }, input);
-  }));
 
   const readers = {};
   const controls = [];
@@ -505,14 +513,13 @@ async function widgetForm(widget) {
     }
   }
   return {
-    content: [...controls, field(t('title'), title), header.el, colors],
+    content: [...controls, field(t('title'), title), header.el],
     async values() {
       const config = {};
       for (const [key, read] of Object.entries(readers)) config[key] = await read();
       return {
         title: title.value.trim(),
         header: header.input.checked,
-        color: colors.querySelector(':checked').value,
         config,
       };
     },

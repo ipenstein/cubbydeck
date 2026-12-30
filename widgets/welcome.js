@@ -19,7 +19,6 @@ export default {
   type: 'welcome',
   label: 'widgetWelcome',
   icon: 'info',
-  color: 'green',
   header: true,
   scrollable: true,
   fields: [],

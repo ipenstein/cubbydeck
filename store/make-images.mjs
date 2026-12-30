@@ -4,7 +4,7 @@
  * Writes store/images/<language>-1.png to -5.png (1280 x 800), or with "art" the promo tile and icons/128.png.
  */
 import http from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { start } from '../tests/helpers.mjs';
 
@@ -100,8 +100,20 @@ if (what === 'art') {
 
   const place = { name: L('Freiburg', 'Oxford'), lat: 48, lon: 7.85 };
   const photo = (name) => `data:image/jpeg;base64,${readFileSync(path.join(import.meta.dirname, `wallpapers/${name}.jpg`), 'base64')}`;
+  /** One picture of two, divided by a slanted line. */
+  const halves = async (left, right) => {
+    const page = await ctx.newPage();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const url = (image) => `data:image/png;base64,${image.toString('base64')}`;
+    await page.setContent(`<style>body{margin:0;overflow:hidden}img,svg{position:absolute;inset:0}.right{clip-path:polygon(700px 0,100% 0,100% 100%,580px 100%)}path{stroke:#fff;stroke-width:5;filter:drop-shadow(0 0 8px #0006)}</style>
+      <img src="${url(left)}"><img class="right" src="${url(right)}"><svg width="1280" height="800"><path d="M700 -5 580 805"/></svg>`);
+    await page.waitForTimeout(300);
+    const result = await page.screenshot();
+    await page.close();
+    return result;
+  };
   let opened = [];
-  /** columns: lists of [type, color, config, content, title] */
+  /** columns: lists of [type, config, content, title] */
   const show = async (number, settings, columns, scheme, then = async () => {}, extra = {}) => {
     await p.emulateMedia({ colorScheme: scheme });
     await p.evaluate(async ([s, cols, more]) => {
@@ -110,9 +122,9 @@ if (what === 'art') {
       const widgets = {};
       const items = [];
       const data = {};
-      cols.forEach((list, col) => list.forEach(([type, color, config, content, title]) => {
+      cols.forEach((list, col) => list.forEach(([type, config, content, title]) => {
         const id = crypto.randomUUID();
-        widgets[id] = { ...store.createWidget(type), id, color, title: title ?? '' };
+        widgets[id] = { ...store.createWidget(type), id, title: title ?? '' };
         widgets[id].config = { ...widgets[id].config, ...config };
         items.push({ id, col, span: 1 });
         if (content) data[id] = content;
@@ -125,7 +137,7 @@ if (what === 'art') {
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
       else await chrome.storage.local.remove('pomodoro');
-    }, [{ columns: 'auto', background: 'color', gradient: true, look: 'quiet', ...settings }, columns, { ...extra, photo: extra.wallpaper && photo(extra.wallpaper), names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
+    }, [{ columns: 'auto', background: 'color', gradient: true, ...settings }, columns, { ...extra, photo: extra.wallpaper && photo(extra.wallpaper), names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
     if (extra.tabs) {
       opened = await Promise.all(['garten', 'rezepte', 'musik'].map(async (host) => {
         const page = await ctx.newPage();
@@ -134,14 +146,22 @@ if (what === 'art') {
       }));
       await p.bringToFront();
     }
-    await p.reload();
-    await p.waitForSelector('.widget');
-    await useFont(p);
-    await p.mouse.move(640, 3);
-    await p.waitForTimeout(900);
-    await then();
-    await p.waitForTimeout(300);
-    await p.screenshot({ path: path.join(OUT, `${what}-${number}.png`) });
+    const picture = async () => {
+      await p.reload();
+      await p.waitForSelector('.widget');
+      await useFont(p);
+      await p.mouse.move(640, 3);
+      await p.waitForTimeout(900);
+      await then();
+      await p.waitForTimeout(300);
+      return p.screenshot();
+    };
+    let result = await picture();
+    if (extra.split) {
+      await p.emulateMedia({ colorScheme: scheme === 'dark' ? 'light' : 'dark' });
+      result = await halves(result, await picture());
+    }
+    writeFileSync(path.join(OUT, `${what}-${number}.png`), result);
     await Promise.all(opened.splice(0).map((page) => page.close()));
   };
 
@@ -149,9 +169,9 @@ if (what === 'art') {
     const { listFolders } = await import(chrome.runtime.getURL('/lib/bookmarks.js'));
     return Object.fromEntries((await listFolders()).map((x) => [x.id, x.path]));
   });
-  const clock = ['clock', 'slate', { date: true, place }];
-  const bar = ['bookmarks', 'teal', { folderId: '1', view: 'tiles' }];
-  const folder = (i, color, view = 'list') => ['bookmarks', color, { folderId: ids[i], view }];
+  const clock = ['clock', { date: true, place }];
+  const bar = ['bookmarks', { folderId: '1', view: 'tiles' }];
+  const folder = (i, view = 'list') => ['bookmarks', { folderId: ids[i], view }];
   const shopping = L('## Heute\n- [x] Pflanzen gießen\n- [ ] Tickets buchen\n- [ ] Bei **Jonas** melden\n\n> Schlüssel liegt bei den Nachbarn.', '## Today\n- [x] Water the plants\n- [ ] Book the tickets\n- [ ] Call **Jonas** back\n\n> The neighbours have the key.');
   const hour = 3600000;
   const news = (name, list) => ({ at: NOW, title: name, items: list.map(([title, h], i) => ({ title, link: `${site(name.toLowerCase().replace(/\W/g, ''))}${i}`, date: NOW - h * hour })) });
@@ -187,25 +207,23 @@ if (what === 'art') {
     { id: 's2', title: L('Gruß', 'Sign-off'), text: L('Viele Grüße und einen schönen Tag', 'Kind regards and have a nice day') },
     { id: 's3', title: L('Kundennummer', 'Customer number'), text: '0000', hidden: true }] };
 
-  await show(1, { surface: 'mica', outline: true, background: 'image' }, [
-    [clock, ['search', 'slate', {}], ['notes', 'orange', { markdown: true }, shopping]],
-    [bar, ['feeds', 'green', { count: 4 }, feedData]],
-    [folder(0, 'violet'), folder(1, 'orange'), folder(2, 'blue')]], 'dark', async () => {
-    await p.locator('#profile-button').click();
-  }, { folderPaths, feeds, wallpaper: 'mountains' });
-  await show(2, { surface: 'mica', outline: true, backgroundColor: '#5b4a8a' }, [
-    [['feeds', 'orange', { count: 10 }, feedData]],
-    [['parking', 'blue', {}, parked]],
-    [clock, bar, folder(2, 'violet')]], 'dark', async () => {
+  await show(1, { surface: 'mica', background: 'image' }, [
+    [clock, ['search', {}], ['notes', { markdown: true }, shopping]],
+    [bar, ['feeds', { count: 4 }, feedData]],
+    [folder(0), folder(1), folder(2)]], 'light', undefined, { folderPaths, feeds, wallpaper: 'mountains', split: true });
+  await show(2, { surface: 'mica', backgroundColor: '#5b4a8a' }, [
+    [['feeds', { count: 10 }, feedData]],
+    [['parking', {}, parked]],
+    [clock, bar]], 'dark', async () => {
     await p.bringToFront();
     await p.waitForTimeout(500);
   }, { folderPaths, feeds, tabs: true });
-  await show(3, { surface: 'mica', outline: true, background: 'image' }, [
-    [['medication', 'pink', {}, meds], ['search', 'slate', {}]],
-    [['pomodoro', 'red', {}], folder(0, 'violet'), folder(1, 'green')],
-    [clock, ['notes', 'teal', { markdown: true }, shopping], folder(2, 'blue')]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
-  await show(4, { surface: 'mica', outline: true, backgroundColor: '#24506e' }, [
-    [['tools', 'teal', { }]], [['tools', 'violet', {}]], [['tools', 'orange', {}]]], 'dark', async () => {
+  await show(3, { surface: 'mica', background: 'image' }, [
+    [['medication', {}, meds], ['search', {}]],
+    [['pomodoro', {}], folder(0), folder(1)],
+    [clock, ['notes', { markdown: true }, shopping], folder(2)]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
+  await show(4, { surface: 'mica', textSize: 'small', backgroundColor: '#24506e' }, [
+    [['tools', { }]], [['tools', {}]], [['tools', {}]]], 'dark', async () => {
     const tools = p.locator('.type-tools');
     const pick = (i, name) => tools.nth(i).getByRole('tab', { name, exact: true }).click();
     await pick(0, 'JSON');
@@ -217,9 +235,9 @@ if (what === 'art') {
     await p.evaluate(() => document.activeElement.blur());
   }, { folderPaths });
   await show(5, { surface: 'paper', background: 'image' }, [
-    [clock, ['snippets', 'blue', {}, snippets], folder(0, 'violet')],
-    [bar, ['notes', 'orange', { markdown: true }, shopping]],
-    [['habits', 'green', {}, habits], folder(1, 'orange')]], 'light', undefined, { folderPaths, wallpaper: 'fog' });
+    [clock, ['snippets', {}, snippets], folder(0)],
+    [bar, ['notes', { markdown: true }, shopping]],
+    [['habits', {}, habits], folder(1)]], 'dark', undefined, { folderPaths, wallpaper: 'slope' });
 }
 await ctx.close();
 web.closeAllConnections();

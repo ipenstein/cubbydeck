@@ -63,16 +63,17 @@ async function arrangeBoard() {
   const { board } = await chrome.storage.local.get('board');
   const widgets = Object.values(board.widgets).filter((w) => w.type !== 'welcome');
   const type = (name) => widgets.find((w) => w.type === name).id;
-  const list = (color) => widgets.find((w) => w.config.view === 'list' && w.color === color).id;
+  const ofFolder = new Map();
+  for (const w of widgets.filter((x) => x.config.view === 'list')) ofFolder.set((await chrome.bookmarks.get(w.config.folderId))[0].title, w.id);
+  const list = (title) => ofFolder.get(title);
   const bar = widgets.find((w) => w.config.view === 'tiles').id;
   board.widgets = Object.fromEntries(widgets.map((w) => [w.id, w]));
-  Object.assign(board.settings, { surface: 'smooth', outline: false });
   const [profile] = board.profiles;
   profile.layouts = {
     3: [
       [type('clock'), type('notes')],
-      [type('search'), bar, list('violet')],
-      [list('teal'), list('orange')],
+      [type('search'), bar, list('Games')],
+      [list('Home'), list('Stream')],
     ],
   };
   profile.base = 3;

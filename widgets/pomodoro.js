@@ -12,7 +12,6 @@ export default {
   type: 'pomodoro',
   label: 'widgetPomodoro',
   icon: 'timer',
-  color: 'red',
   header: true,
   fields: [
     { key: 'focus', type: 'number', label: 'pomodoroFocusMinutes', default: 25, min: 1, max: 180 },

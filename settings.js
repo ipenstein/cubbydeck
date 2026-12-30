@@ -2,6 +2,7 @@ import { h, t, checkbox, field, icon, iconButton, select } from './lib/dom.js';
 import { formDialog, FormError, guard, tabbed, toast } from './lib/ui.js';
 import { daysSinceExport, markSaved } from './lib/backup.js';
 import * as store from './lib/store.js';
+import { ACCENTS } from './lib/accent.js';
 
 const MAX_IMAGE_EDGE = 2560;
 
@@ -81,6 +82,23 @@ function pageColorPicker(selected, gradient) {
   showGradient();
   const set = (value) => { input.value = value; mark(); showGradient(); };
   return { input, set, el: h('fieldset', {}, h('legend', {}, t('bgColor')), list, h('label', { class: 'own-color' }, input, t('colorOwn'))) };
+}
+
+/** Accent colors to choose from. The first one follows the background. */
+function accentPicker() {
+  const radio = (value, swatch) => {
+    const label = t(`accent${value[0].toUpperCase()}${value.slice(1)}`);
+    const input = h('input', { type: 'radio', name: 'accent', value, 'aria-label': label, ...(value !== 'auto' && { 'data-tip': label }) });
+    input.style.setProperty('--swatch', swatch);
+    return input;
+  };
+  const auto = radio('auto', 'conic-gradient(from 30deg, #e5484d, #ffc53d, #30a46c, #0090ff, #8e4ec6, #e5484d)');
+  const inputs = [auto, ...Object.entries(ACCENTS).map(([name, [, dark, fill]]) => radio(name, ['apricot', 'amber'].includes(name) ? fill : `light-dark(${fill}, color-mix(in oklab, ${fill} 55%, ${dark}))`))];
+  return {
+    el: h('fieldset', {}, h('legend', {}, t('accent')), h('div', { class: 'accents' }, h('label', {}, auto, t('accentAuto')), inputs.slice(1))),
+    get value() { return inputs.find((x) => x.checked).value; },
+    set(value) { for (const x of inputs) x.checked = x.value === value; },
+  };
 }
 
 /** Name and icon of a profile: { content, values() }. */
@@ -177,14 +195,14 @@ export async function openBoardSettings(tab) {
   const width = h('input', { type: 'number', min, max, step: 10, value: settings.columnWidth });
   const widthField = field(t('columnWidth'), width);
   const theme = select([['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]], settings.theme);
-  const look = select([['quiet', t('lookQuiet')], ['muted', t('lookMuted')], ['strong', t('lookStrong')]], settings.look);
-  const surface = select([['smooth', t('surfaceSmooth')],['mica', t('surfaceMica')], ['paper', t('surfacePaper')]], settings.surface);
-  const opacity = h('input', { type: 'range', min: store.OPACITY.min, max: store.OPACITY.max, step: 5, value: settings.opacity });
+  const textSize = select([['small', t('textSmall')], ['medium', t('textMedium')], ['large', t('textLarge')]], settings.textSize);
+  const accent = accentPicker();
+  const surface = select([['mica', t('surfaceMica')], ['paper', t('surfacePaper')]], settings.surface);
+  const cover = h('input', { type: 'range', min: store.COVER.min, max: store.COVER.max, step: 5, value: settings.cover });
   const percent = h('output', {});
-  const showPercent = () => { percent.textContent = `${opacity.value} %`; };
-  opacity.addEventListener('input', showPercent);
-  const opacityField = field(t('opacity'), h('span', { class: 'range' }, opacity, percent));
-  const outline = checkbox(t('outline'), settings.outline);
+  const showPercent = () => { percent.textContent = `${cover.value} %`; };
+  cover.addEventListener('input', showPercent);
+  const coverField = field(t('opacity'), h('span', { class: 'range' }, cover, percent));
   const background = select([['default', t('bgDefault')], ['color', t('bgColor')], ['image', t('bgImage')]], settings.background);
   const image = h('input', { type: 'file', accept: 'image/*' });
   const gradient = checkbox(t('gradient'), settings.gradient);
@@ -193,7 +211,7 @@ export async function openBoardSettings(tab) {
   const imageField = field(t('bgChoose'), image);
   const showFields = () => {
     widthField.hidden = columns.value !== 'auto';
-    opacityField.hidden = surface.value !== 'smooth';
+    coverField.hidden = surface.value !== 'mica';
     colorField.hidden = background.value !== 'color';
     imageField.hidden = background.value !== 'image';
   };
@@ -204,14 +222,14 @@ export async function openBoardSettings(tab) {
   /** Shows the given appearance in the controls. */
   const fill = (s) => {
     theme.value = s.theme;
-    look.value = s.look;
+    textSize.value = s.textSize;
+    accent.set(s.accent);
     surface.value = s.surface;
-    opacity.value = s.opacity;
-    outline.input.checked = s.outline;
+    cover.value = s.cover;
+    showPercent();
     background.value = s.background;
     gradient.input.checked = s.gradient;
     color.set(s.backgroundColor);
-    showPercent();
     showFields();
   };
   fill(settings);
@@ -254,9 +272,9 @@ export async function openBoardSettings(tab) {
     isChanged: () => newImage !== null || JSON.stringify([values(), ownLook.input.checked]) !== before,
   });
   const tabs = tabbed([
-    ['general', t('tabGeneral'), [field(t('theme'), theme), scopes[0], field(t('columns'), columns), widthField]],
+    ['general', t('tabGeneral'), [field(t('theme'), theme), field(t('textSize'), textSize), accent.el, scopes[0], field(t('columns'), columns), widthField]],
     ['widgets', t('tabWidgets'), [
-      field(t('look'), look), field(t('surface'), surface), opacityField, outline.el, scopes[1]]],
+      field(t('surface'), surface), coverField, scopes[1]]],
     ['page', t('tabPage'), [field(t('background'), background), colorField, imageField, scopes[2]]],
     ['profiles', t('tabProfiles'), [h('p', {}, t('profileIntro')), profiles.list, profiles.add, ownLookField]],
     ['backup', t('backup'), [
@@ -275,10 +293,10 @@ export async function openBoardSettings(tab) {
     columns: columns.value === 'auto' ? 'auto' : Number(columns.value),
     columnWidth: validWidth() ? width.valueAsNumber : settings.columnWidth,
     theme: theme.value,
-    look: look.value,
+    textSize: textSize.value,
+    accent: accent.value,
     surface: surface.value,
-    opacity: opacity.valueAsNumber,
-    outline: outline.input.checked,
+    cover: cover.valueAsNumber,
     background: background.value,
     backgroundColor: color.input.value,
     gradient: gradient.input.checked,

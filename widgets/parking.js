@@ -20,7 +20,6 @@ export default {
   shareable: true,
   label: 'widgetParking',
   icon: 'parking',
-  color: 'teal',
   header: true,
   scrollable: true,
   confirmRemove: 'parkingRemove',

@@ -9,7 +9,6 @@ export default {
   type: 'bookmarks',
   label: 'widgetBookmarks',
   icon: 'bookmark',
-  color: 'blue',
   header: true,
   scrollable: true,
   fields: [

@@ -79,10 +79,10 @@ await step('place of the weather', async () => {
   // Several changes at once, seen from another tab
   await p.evaluate(async () => {
     const store = await import(chrome.runtime.getURL('/lib/store.js'));
-    await Promise.all(['teal', 'red', 'pink'].map((color) => store.update((s) => { Object.values(s.widgets).find((w) => w.type === 'clock').color = color; })));
+    await Promise.all(['teal', 'red', 'pink'].map((color) => store.update((s) => { Object.values(s.widgets).find((w) => w.type === 'clock').title = color; })));
   });
   await other.waitForTimeout(400);
-  ok((await other.locator('.type-clock').getAttribute('data-color')) === 'pink' && (await other.locator('.weather').textContent()).includes('Musterstadt'), 'other tab follows and keeps it');
+  ok((await other.locator('.type-clock h2').textContent()) === 'pink' && (await other.locator('.weather').textContent()).includes('Musterstadt'), 'other tab follows and keeps it');
   await other.close();
   const exported = await p.evaluate(async () => JSON.stringify(await (await import(chrome.runtime.getURL('/lib/store.js'))).exportBoard()));
   ok(exported.includes('Musterstadt'), 'backup contains it');

@@ -23,5 +23,5 @@ ok(
 );
 if (!many && w >= 1700) ok(sh <= hh, 'all visible without scrolling', sh);
 const look = await p.evaluate(() => [document.body.dataset.surface, document.body.className, document.body.dataset.background].join());
-ok(look === 'mica,glass outlined mesh,default', 'mica on the default gradient', look);
+ok(look === 'mica,mesh,default', 'mica on the default gradient', look);
 await ctx.close();

@@ -37,7 +37,6 @@ export default {
   shareable: true,
   label: 'widgetSnippets',
   icon: 'clipboard',
-  color: 'blue',
   header: true,
   scrollable: true,
   confirmRemove: 'snippetsRemove',
