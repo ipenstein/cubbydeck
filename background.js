@@ -84,6 +84,13 @@ chrome.storage.onChanged.addListener((changes, area) => {
   });
 });
 
+// The events of calendars go with the last widget that shows them.
+chrome.storage.onChanged.addListener(async (changes, area) => {
+  const board = area === 'local' && changes.board?.newValue;
+  if (!board || Object.values(board.widgets ?? {}).some((w) => w.type === 'calendar')) return;
+  if ((await chrome.storage.local.get('calendars')).calendars) await chrome.storage.local.remove('calendars');
+});
+
 chrome.notifications.onClicked.addListener((id) => {
   if (!id.startsWith('pomodoro-')) return;
   chrome.notifications.clear(id);

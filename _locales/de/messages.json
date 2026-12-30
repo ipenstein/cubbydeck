@@ -1558,7 +1558,7 @@
     "message": "Leer beginnen"
   },
   "profileStartHint": {
-    "message": "Notizen werden mitkopiert und sind danach getrennt. Medikamente, geparkte Tabs und Feeds teilen sich beide Profile."
+    "message": "Notizen werden mitkopiert und sind danach getrennt. Medikamente, geparkte Tabs, Feeds und Kalender teilen sich beide Profile."
   },
   "profileCreate": {
     "message": "Anlegen"
@@ -2166,5 +2166,145 @@
   },
   "quickKeyClose": {
     "message": "schließen"
+  },
+  "widgetCalendar": {
+    "message": "Kalender"
+  },
+  "widgetCalendarShort": {
+    "message": "Deine nächsten Termine auf einen Blick."
+  },
+  "widgetCalendarLong": {
+    "message": "Zeigt Termine aus Kalendern, die einen Link im iCal-Format anbieten, zum Beispiel Google Kalender oder Feiertage. Ändern kannst du sie hier nicht."
+  },
+  "calendarMonth": {
+    "message": "Monatsansicht zeigen"
+  },
+  "calendarDays": {
+    "message": "Tage in der Liste"
+  },
+  "calendarAdd": {
+    "message": "Kalender hinzufügen"
+  },
+  "calendarManage": {
+    "message": "Kalender verwalten"
+  },
+  "calendarAddresses": {
+    "message": "Kalender-Links, einer pro Zeile"
+  },
+  "calendarHint": {
+    "message": "In Google Kalender: Einstellungen, links den Kalender wählen, dann unter „Kalender integrieren“ die „Privatadresse im iCal-Format“ kopieren. Jeder Kalender hat einen eigenen Link."
+  },
+  "calendarSecret": {
+    "message": "Wer den Link kennt, kann den Kalender lesen. CubbyDeck speichert ihn verschlüsselt und lädt die Termine direkt von dort."
+  },
+  "calendarInvalidLine": {
+    "message": "Mindestens eine Zeile ist keine Webadresse."
+  },
+  "calendarNoAccess": {
+    "message": "Ohne Zugriff auf die Seite lassen sich die Termine nicht laden."
+  },
+  "calendarExists": {
+    "message": "Diese Kalender sind schon dabei."
+  },
+  "calendarNone": {
+    "message": "Der Link führt nicht zu einem Kalender im iCal-Format. Bei Google endet er auf „.ics“."
+  },
+  "calendarSomeFailed": {
+    "message": "Hinzugefügt: $P1$. Die übrigen Links stehen noch oben: $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "calendarMine": {
+    "message": "Mein Kalender"
+  },
+  "calendarColor": {
+    "message": "Farbe von $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarNameOf": {
+    "message": "Name von $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarVisible": {
+    "message": "Im Widget zeigen"
+  },
+  "calendarEmpty": {
+    "message": "Noch keine Kalender. Füge den Link zu deinem Google Kalender oder einem anderen hinzu."
+  },
+  "calendarAccessMissing": {
+    "message": "Zum Laden fehlt der Zugriff auf die Seiten deiner Kalender."
+  },
+  "calendarFree": {
+    "message": "Keine Termine"
+  },
+  "calendarAllDay": {
+    "message": "Ganztägig"
+  },
+  "calendarUntil": {
+    "message": "bis $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarFrom": {
+    "message": "ab $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarNoTitle": {
+    "message": "(ohne Titel)"
+  },
+  "calendarOne": {
+    "message": "$P1$ Termin",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarMany": {
+    "message": "$P1$ Termine",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarBack": {
+    "message": "Kommende Termine zeigen"
+  },
+  "calendarJoin": {
+    "message": "Videokonferenz öffnen"
+  },
+  "calendarOpenGoogle": {
+    "message": "In Google Kalender öffnen"
+  },
+  "calendarOpenPage": {
+    "message": "Webseite zum Termin"
+  },
+  "previousMonth": {
+    "message": "Vorheriger Monat"
+  },
+  "nextMonth": {
+    "message": "Nächster Monat"
   }
 }

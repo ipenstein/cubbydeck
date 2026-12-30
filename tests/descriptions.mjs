@@ -25,7 +25,7 @@ await step('menus', async () => {
   await p.locator('[popovertarget=add-menu]').click();
   const buttons = await add.locator('button').evaluateAll((all) => all.map((el) => ({
     text: el.querySelector('small').textContent, description: el.getAttribute('aria-description'), cut: el.scrollWidth > el.clientWidth })));
-  ok(buttons.length === 12 && buttons.every((b) => b.text && b.text === b.description && !b.cut), 'each entry has a description', JSON.stringify(buttons));
+  ok(buttons.length === 13 && buttons.every((b) => b.text && b.text === b.description && !b.cut), 'each entry has a description', JSON.stringify(buttons));
   ok(isInside(await add.boundingBox()), 'fits into the window');
   await add.locator('button').first().focus();
   await p.keyboard.press('ArrowRight');
@@ -37,7 +37,7 @@ await step('menus', async () => {
   await p.keyboard.press('Escape');
   await p.mouse.click(700, 890, { button: 'right' });
   await p.waitForTimeout(150);
-  ok(await context.locator('small').count() === 12 && isInside(await context.boundingBox()), 'right-click menu too');
+  ok(await context.locator('small').count() === 13 && isInside(await context.boundingBox()), 'right-click menu too');
   await p.keyboard.press('Escape');
 });
 

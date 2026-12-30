@@ -1558,7 +1558,7 @@
     "message": "Start empty"
   },
   "profileStartHint": {
-    "message": "Notes are copied and separate from then on. Medication, parked tabs and feeds are shared by both profiles."
+    "message": "Notes are copied and separate from then on. Medication, parked tabs, feeds and calendars are shared by both profiles."
   },
   "profileCreate": {
     "message": "Create"
@@ -2166,5 +2166,145 @@
   },
   "quickKeyClose": {
     "message": "close"
+  },
+  "widgetCalendar": {
+    "message": "Calendar"
+  },
+  "widgetCalendarShort": {
+    "message": "Your upcoming events at a glance."
+  },
+  "widgetCalendarLong": {
+    "message": "Shows events from calendars that offer a link in iCal format, such as Google Calendar or public holidays. You can’t change them here."
+  },
+  "calendarMonth": {
+    "message": "Show the month"
+  },
+  "calendarDays": {
+    "message": "Days in the list"
+  },
+  "calendarAdd": {
+    "message": "Add calendars"
+  },
+  "calendarManage": {
+    "message": "Manage calendars"
+  },
+  "calendarAddresses": {
+    "message": "Calendar links, one per line"
+  },
+  "calendarHint": {
+    "message": "In Google Calendar: open the settings, choose the calendar on the left and copy the “Secret address in iCal format” under “Integrate calendar”. Each calendar has a link of its own."
+  },
+  "calendarSecret": {
+    "message": "Anyone who knows the link can read the calendar. CubbyDeck stores it encrypted and loads the events directly from there."
+  },
+  "calendarInvalidLine": {
+    "message": "At least one line isn’t a web address."
+  },
+  "calendarNoAccess": {
+    "message": "The events can’t be loaded without access to the site."
+  },
+  "calendarExists": {
+    "message": "These calendars are already there."
+  },
+  "calendarNone": {
+    "message": "The link doesn’t lead to a calendar in iCal format. At Google, it ends with “.ics”."
+  },
+  "calendarSomeFailed": {
+    "message": "Added: $P1$. The other links are still above: $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "calendarMine": {
+    "message": "My calendar"
+  },
+  "calendarColor": {
+    "message": "Color of $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarNameOf": {
+    "message": "Name of $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarVisible": {
+    "message": "Show in the widget"
+  },
+  "calendarEmpty": {
+    "message": "No calendars yet. Add the link to your Google Calendar or another one."
+  },
+  "calendarAccessMissing": {
+    "message": "Access to the sites of your calendars is missing."
+  },
+  "calendarFree": {
+    "message": "No events"
+  },
+  "calendarAllDay": {
+    "message": "All day"
+  },
+  "calendarUntil": {
+    "message": "until $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarFrom": {
+    "message": "from $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarNoTitle": {
+    "message": "(no title)"
+  },
+  "calendarOne": {
+    "message": "$P1$ event",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarMany": {
+    "message": "$P1$ events",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "calendarBack": {
+    "message": "Show upcoming events"
+  },
+  "calendarJoin": {
+    "message": "Open video meeting"
+  },
+  "calendarOpenGoogle": {
+    "message": "Open in Google Calendar"
+  },
+  "calendarOpenPage": {
+    "message": "Web page of the event"
+  },
+  "previousMonth": {
+    "message": "Previous month"
+  },
+  "nextMonth": {
+    "message": "Next month"
   }
 }

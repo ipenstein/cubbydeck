@@ -1,6 +1,6 @@
 # CubbyDeck
 
-A new tab page for Chromium browsers (version 123 and later): a board of widgets with bookmarks, search, clock and weather, notes, snippets, RSS feeds, medication, habits, a pomodoro timer, tab parking and small developer tools. Available in English and German.
+A new tab page for Chromium browsers (version 123 and later): a board of widgets with bookmarks, search, clock and weather, notes, snippets, calendar, RSS feeds, medication, habits, a pomodoro timer, tab parking and small developer tools. Available in English and German.
 
 No account, no ads, no tracking, no server. Everything you enter stays in your browser profile, see the [privacy policy](https://ipenstein.github.io/cubbytab-privacy/).
 
@@ -23,10 +23,11 @@ After changing the code, click the reload button of the extension on `chrome://e
 - There is no build step and no dependency, only the tests need Playwright.
 - Bookmarks stay in the browser. A bookmark widget shows a folder, sorts it by drag and drop and manages its subfolders.
 - The number of columns follows the width of the window or is fixed. Each profile remembers an arrangement per number of columns. Widgets can span several columns (`lib/layout.js`).
-- Everything is stored in `chrome.storage.local` (structure: `lib/store.js`). The contents of widgets, the place for the weather, weather data and cached feeds are encrypted with AES-GCM (`lib/vault.js`). The key can't be extracted and is kept in IndexedDB of the same browser profile, so this doesn't protect against someone with full access to your user account. Layout, settings, names of profiles and background images are not encrypted. Exported boards are readable unless you protect them with a password (`lib/locked-file.js`).
-- Profiles share one pool of widgets, their arrangements tell which belong to them (`lib/board.js`). `getState()` and `update()` in `lib/store.js` only show the current profile. Copying a profile copies its widgets with their contents, except those marked as `shareable` (medication, habits, snippets, parked tabs, feeds), which both profiles then use.
+- Everything is stored in `chrome.storage.local` (structure: `lib/store.js`). The contents of widgets, the place for the weather, weather data, cached feeds and calendar events are encrypted with AES-GCM (`lib/vault.js`). The key can't be extracted and is kept in IndexedDB of the same browser profile, so this doesn't protect against someone with full access to your user account. Layout, settings, names of profiles and background images are not encrypted. Exported boards are readable unless you protect them with a password (`lib/locked-file.js`).
+- Profiles share one pool of widgets, their arrangements tell which belong to them (`lib/board.js`). `getState()` and `update()` in `lib/store.js` only show the current profile. Copying a profile copies its widgets with their contents, except those marked as `shareable` (medication, habits, snippets, parked tabs, feeds, calendars), which both profiles then use.
 - To add a type of widget, create a module in `widgets/` and list it in `widgets/index.js`, which describes the interface.
 - Alt+K searches bookmarks, notes and snippets of all profiles (`quick-search.js`, `lib/find.js`). It is a shortcut of the browser, so it also works on other pages.
+- Calendars are read from iCal links (`lib/calendars.js`). `lib/ical.js` works out repeated events and time zones. It is read-only and has no logins.
 - The pomodoro timer runs in `background.js`. The sounds are computed in `lib/sounds.js` and played by `audio.html`, there are no audio files.
 - Texts are in `_locales/en` and `_locales/de`.
 - The weather comes from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use only). It receives the search text and coordinates rounded to about 1 km, and only if you choose a place.
@@ -61,7 +62,7 @@ Weather service and search engine are simulated. `node weather.mjs real` asks th
 | `notifications` | Tells when a focus time or break is over |
 | `offscreen` | Invisible page that plays the sounds |
 | `tabs`, `tabGroups` (asked for when needed) | Titles, addresses and groups of open tabs for tab parking |
-| Access to single websites (asked for when needed) | Load the feeds you add |
+| Access to single websites (asked for when needed) | Load the feeds and calendars you add |
 | `activeTab` | Title and address of the page when you click the extension icon |
 
 ## License
