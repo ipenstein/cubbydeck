@@ -1,4 +1,5 @@
 import { storeAllLate } from './lib/vault.js';
+import { startReminders } from './lib/reminders.js';
 import { audibleSound, change, finish, onChange, read, reset, timeLeft } from './lib/pomodoro.js';
 
 /*
@@ -10,6 +11,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
   // A page has closed before it could encrypt its last change.
   if (area === 'session' && Object.values(changes).some((c) => c.newValue !== undefined)) storeAllLate();
 });
+
+startReminders();
 
 const END = 'pomodoro-end';
 const MINUTE = 'pomodoro-minute';
@@ -50,7 +53,7 @@ async function notify(state) {
   const next = { focus: 'pomodoroNextFocus', short: 'pomodoroNextShort', long: 'pomodoroNextLong' }[state.phase];
   // Windows replaces a notification with the same id silently as long as the old one is in its notification
   // center. So each gets its own id, and the previous one is removed.
-  for (const id of Object.keys(await chrome.notifications.getAll())) await chrome.notifications.clear(id);
+  for (const id of Object.keys(await chrome.notifications.getAll())) if (id.startsWith('pomodoro-')) await chrome.notifications.clear(id);
   await chrome.notifications.create(`pomodoro-${state.finished.at}`, {
     type: 'basic', iconUrl: 'icons/128.png', silent: true, title: t(over), message: t(next, state.plan[state.phase]),
   });
@@ -88,7 +91,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 chrome.storage.onChanged.addListener(async (changes, area) => {
   const board = area === 'local' && changes.board?.newValue;
   if (!board || Object.values(board.widgets ?? {}).some((w) => w.type === 'calendar')) return;
-  if ((await chrome.storage.local.get('calendars')).calendars) await chrome.storage.local.remove('calendars');
+  if ((await chrome.storage.local.get('calendars')).calendars) await chrome.storage.local.remove(['calendars', 'reminded']);
 });
 
 chrome.notifications.onClicked.addListener((id) => {

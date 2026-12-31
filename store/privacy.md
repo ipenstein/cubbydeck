@@ -2,7 +2,7 @@
 
 *Deutsche Fassung weiter unten.*
 
-Last updated: 30 December 2026
+Last updated: 31 December 2026
 Contact: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck is a browser extension that replaces the new tab page with a board of widgets. It has no user accounts, no advertising and no analytics. The developer runs no server and receives none of your data.
@@ -27,7 +27,7 @@ Requests are only made for functions you use. Like any website, the services see
 
 - **Weather:** Open-Meteo receives the text of your place search and, after you have chosen a place, its coordinates rounded to about one kilometre. See https://open-meteo.com/en/terms
 - **Feeds:** CubbyDeck loads the feeds you add directly from their websites. No cookies are sent. Chrome asks you for access to each of these sites.
-- **Calendars:** CubbyDeck loads the calendars you add directly from the address you enter, for example from Google. Nothing is sent there except the address itself, and no cookies. Chrome asks you for access to each of these sites. Your events are not passed on to anyone.
+- **Calendars:** CubbyDeck loads the calendars you add directly from the address you enter, for example from Google. Nothing is sent there except the address itself, and no cookies. Chrome asks you for access to each of these sites. If you turn on reminders for a calendar, it is also loaded while no board is open. Your events are not passed on to anyone, reminders appear as notifications on your computer.
 - **Web search:** Your search goes to the default search engine set in Chrome.
 
 Your data is not sold, not passed on to others and not used for advertising. The use of information received from Google APIs and Chrome permissions complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.
@@ -48,7 +48,7 @@ Removing a widget deletes its contents. Events are deleted with the last calenda
 
 # CubbyDeck: Datenschutzerklärung
 
-Stand: 30. Dezember 2026
+Stand: 31. Dezember 2026
 Kontakt: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck ist eine Browser-Erweiterung, die die Seite „Neuer Tab“ durch ein Board mit Widgets ersetzt. Es gibt keine Benutzerkonten, keine Werbung und keine Statistik. Der Entwickler betreibt keinen Server und erhält keine deiner Daten.
@@ -73,7 +73,7 @@ Anfragen gibt es nur für Funktionen, die du nutzt. Wie bei jeder Webseite sehen
 
 - **Wetter:** Open-Meteo erhält den Text deiner Ortssuche und nach der Auswahl die auf etwa einen Kilometer gerundeten Koordinaten. Siehe https://open-meteo.com/en/terms
 - **Feeds:** CubbyDeck lädt die Feeds, die du hinzufügst, direkt von deren Webseiten. Cookies werden nicht mitgeschickt. Chrome fragt dich für jede dieser Seiten nach dem Zugriff.
-- **Kalender:** CubbyDeck lädt die Kalender, die du hinzufügst, direkt von der eingetragenen Adresse, zum Beispiel von Google. Dorthin wird nur die Adresse selbst übertragen, keine Cookies. Chrome fragt dich für jede dieser Seiten nach dem Zugriff. Deine Termine werden an niemanden weitergegeben.
+- **Kalender:** CubbyDeck lädt die Kalender, die du hinzufügst, direkt von der eingetragenen Adresse, zum Beispiel von Google. Dorthin wird nur die Adresse selbst übertragen, keine Cookies. Chrome fragt dich für jede dieser Seiten nach dem Zugriff. Schaltest du für einen Kalender Erinnerungen ein, wird er auch geladen, während kein Board offen ist. Deine Termine werden an niemanden weitergegeben, Erinnerungen erscheinen als Benachrichtigung auf deinem Rechner.
 - **Websuche:** Deine Suche geht an die Standardsuchmaschine, die in Chrome eingestellt ist.
 
 Deine Daten werden nicht verkauft, nicht an andere weitergegeben und nicht für Werbung verwendet. Die Verwendung von Informationen aus Google-APIs und Chrome-Berechtigungen entspricht der Richtlinie zu Nutzerdaten des Chrome Web Store einschließlich der Anforderungen zur eingeschränkten Verwendung.

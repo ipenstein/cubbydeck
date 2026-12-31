@@ -2354,5 +2354,27 @@
   },
   "bgNew": {
     "message": "New background image"
+  },
+  "calendarRemind": {
+    "message": "Reminder before events of $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remindNever": {
+    "message": "No reminder"
+  },
+  "remindMinutes": {
+    "message": "$P1$ minutes before",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remindHour": {
+    "message": "1 hour before"
   }
 }

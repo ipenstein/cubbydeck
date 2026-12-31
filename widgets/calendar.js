@@ -1,12 +1,14 @@
-import { h, t, icon, iconButton, field, checkbox } from '../lib/dom.js';
+import { h, t, icon, iconButton, field, checkbox, select } from '../lib/dom.js';
 import { ACCENTS, swatchOf as colorOf } from '../lib/accent.js';
 import { colorPicker } from '../lib/color-picker.js';
 import { addDays, toDate, toDay, weekOf } from '../lib/days.js';
 import { askAccess, FeedError, hasAccess } from '../lib/remote.js';
 import { formDialog, FormError, guard, toast } from '../lib/ui.js';
 import * as calendars from '../lib/calendars.js';
+import { MINUTES } from '../lib/reminders.js';
 
-/* Content: { calendars: [{ url, name, color, hidden }] }, color is a key of ACCENTS. */
+/* Content: { calendars: [{ url, name, color, hidden, remind }] }, color is a key of ACCENTS, remind the minutes before
+   an event, 0 for no reminder. */
 
 const lang = chrome.i18n.getUILanguage();
 const CHECK_EVERY = 5 * 60000; // ms
@@ -25,7 +27,7 @@ function normalize(raw) {
   const seen = new Set();
   return (Array.isArray(raw?.calendars) ? raw.calendars : [])
     .filter((c) => typeof c?.url === 'string' && /^https?:/.test(c.url) && URL.canParse(c.url) && !seen.has(c.url) && seen.add(c.url))
-    .map((c) => ({ url: c.url, name: String(c.name ?? ''), color: Object.hasOwn(ACCENTS, c.color ?? '') ? c.color : COLORS[0], hidden: c.hidden === true }));
+    .map((c) => ({ url: c.url, name: String(c.name ?? ''), color: Object.hasOwn(ACCENTS, c.color ?? '') ? c.color : COLORS[0], hidden: c.hidden === true, remind: MINUTES.includes(c.remind) ? c.remind : 0 }));
 }
 
 /** Name to begin with. Google calls the main calendar like the address of its owner. */
@@ -131,7 +133,7 @@ export default {
               const next = [...all];
               for (const { url } of found) {
                 const color = COLORS.find((c) => !next.some((x) => x.color === c)) ?? COLORS[next.length % COLORS.length];
-                next.push({ url, name: firstName(loaded[url].name, url), color, hidden: false });
+                next.push({ url, name: firstName(loaded[url].name, url), color, hidden: false, remind: 0 });
               }
               return next;
             });
@@ -148,11 +150,17 @@ export default {
 
     function manage() {
       const colors = {}; // url -> picker
-      const rows = h('div', { class: 'calendar-rows' }, list.map(({ url, name, color, hidden }) => {
+      const rows = h('div', { class: 'calendar-rows' }, list.map(({ url, name, color, hidden, remind }) => {
         colors[url] = colorPicker(t('calendarColor', name), color);
+        const reminder = select(MINUTES.map((n) => [n, n === 0 ? t('remindNever') : n === 60 ? t('remindHour') : t('remindMinutes', n)]), remind);
+        reminder.setAttribute('aria-label', t('calendarRemind', name));
         const row = h('div', { dataset: { url } },
           colors[url].el, h('input', { type: 'text', value: name, 'aria-label': t('calendarNameOf', name) }),
-          iconButton('close', t('feedRemove', name), () => row.remove()), checkbox(t('calendarVisible'), !hidden).el);
+          iconButton('close', t('feedRemove', name), () => row.remove()), checkbox(t('calendarVisible'), !hidden).el, reminder);
+        const visible = row.querySelector('[type="checkbox"]');
+        const update = () => { reminder.disabled = !visible.checked; };
+        visible.addEventListener('change', update);
+        update();
         return row;
       }));
       formDialog({
@@ -162,6 +170,7 @@ export default {
         onSubmit: async () => {
           const values = Object.fromEntries([...rows.children].map((row) => [row.dataset.url, {
             name: row.querySelector('[type="text"]').value.trim(), color: colors[row.dataset.url].value, hidden: !row.querySelector('[type="checkbox"]').checked,
+            remind: Number(row.querySelector('select').value),
           }]));
           const shown = urls();
           // A calendar added in another tab meanwhile isn't in the form and stays.
