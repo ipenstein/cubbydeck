@@ -120,6 +120,35 @@ await step('sound', async () => {
   ok((await audio())?.playing === null && !(await widget.getByLabel('Lautstärke').isVisible()), 'off');
 });
 
+await step('recordings', async () => {
+  const all = await p.evaluate(async () => {
+    const { SOUNDS } = await import(chrome.runtime.getURL('/lib/pomodoro.js'));
+    const context = new OfflineAudioContext(2, 1, 48000);
+    return Promise.all(SOUNDS.filter((x) => x !== 'noise').map(async (name) => {
+      const buffer = await context.decodeAudioData(await (await fetch(chrome.runtime.getURL(`/sounds/${name}.ogg`))).arrayBuffer());
+      const [left, right] = [buffer.getChannelData(0), buffer.getChannelData(1)];
+      const rms = Math.sqrt(left.reduce((sum, x) => sum + x * x, 0) / left.length);
+      let [biggest, differs] = [0, false];
+      for (let i = 1; i < left.length; i += 1) { biggest = Math.max(biggest, Math.abs(left[i] - left[i - 1])); differs ||= Math.abs(left[i] - right[i]) > 0.01; }
+      return { name, seconds: buffer.duration, rms, seam: Math.abs(left[0] - left.at(-1)) <= biggest, differs };
+    }));
+  });
+  ok(all.length === 7 && all.every((x) => x.seconds > 25 && x.rms > 0.06 && x.rms < 0.16 && x.seam && x.differs), 'same loudness, no seam, stereo', JSON.stringify(all));
+  for (const [label, name] of [['Bach', 'stream'], ['Wald', 'forest'], ['Wind', 'wind'], ['Feuer', 'fire'], ['Café', 'cafe'], ['Weißes Rauschen', 'noise']]) {
+    await press(label);
+    await p.waitForTimeout(500);
+    ok((await audio())?.playing === name, `plays: ${name}`);
+  }
+  await widget.getByRole('button', { name: 'Regen' }).click();
+  await widget.getByRole('button', { name: 'Wald' }).click();
+  await widget.getByRole('button', { name: 'Meer' }).click();
+  await p.waitForTimeout(1500);
+  ok((await audio())?.playing === 'sea', 'the last one counts when changing quickly');
+  await press('Meer');
+  await p.waitForTimeout(300);
+  ok((await audio())?.playing === null, 'off again');
+});
+
 await step('settings', async () => {
   await press('Zurücksetzen').catch(() => {});
   await widget.getByRole('button', { name: 'Widget einstellen' }).click();

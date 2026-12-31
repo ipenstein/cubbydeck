@@ -17,6 +17,7 @@
  * ctx.setTitle(text)       title shown while the user hasn't set one
  * ctx.setActions(...els)   extra buttons in the header
  * ctx.openSettings()       opens the settings of this widget
+ * ctx.focusMode(options)   shows something in the middle of the window instead of the board, see focus-mode.js
  */
 import bookmarks from './bookmarks.js';
 import search from './search.js';

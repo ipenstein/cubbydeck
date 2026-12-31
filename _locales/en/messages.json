@@ -2309,5 +2309,26 @@
   },
   "nextMonth": {
     "message": "Next month"
+  },
+  "focusEnter": {
+    "message": "Focus mode"
+  },
+  "focusLeave": {
+    "message": "Leave focus mode"
+  },
+  "sound_stream": {
+    "message": "Stream"
+  },
+  "sound_forest": {
+    "message": "Forest"
+  },
+  "sound_wind": {
+    "message": "Wind"
+  },
+  "sound_fire": {
+    "message": "Fire"
+  },
+  "sound_cafe": {
+    "message": "Café"
   }
 }

@@ -225,6 +225,7 @@ await step('narrow dark', async () => {
 });
 await step('remove asks', async () => {
   await btn(w, 'Widget entfernen').click();
+  await d.waitFor(); // looks first whether there is anything to lose
   ok(await d.getByText('werden gelöscht').isVisible(), 'asks first');
   await btn(d, 'Abbrechen').click();
   ok((await w.count()) === 1, 'kept');

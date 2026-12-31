@@ -6,6 +6,7 @@ import { draggable } from './lib/drag.js';
 import { initTooltips } from './lib/tooltip.js';
 import { exportFile, lastExport, openBoardSettings } from './settings.js';
 import { quickSearch } from './quick-search.js';
+import { enterFocus, leaveFocus } from './focus-mode.js';
 import { isBackupDue, onBackupChanged, postpone } from './lib/backup.js';
 import { accentStyle, colorTone } from './lib/accent.js';
 import { imageTone } from './lib/tone.js';
@@ -87,6 +88,7 @@ function mount(widget) {
     replaceFolders: store.replaceFolders,
     setActions: (...els) => actions.replaceChildren(...els),
     openSettings: () => openWidgetSettings(id),
+    focusMode: (options) => enterFocus({ source: () => el, ...options }),
   };
   guard(async () => {
     let cleanup;
@@ -272,6 +274,7 @@ const switchProfile = (id) => guard(() => store.switchTo(id));
 
 /** Brings a widget into view, also from another profile. line: the one to show in a note. */
 async function showWidget(id, profileId, line) {
+  leaveFocus();
   if (!mounted.has(id)) await store.switchTo(profileId);
   if (!mounted.has(id)) return;
   if (store.getState().widgets[id].collapsed) await store.update((s) => { s.widgets[id].collapsed = false; });
@@ -327,6 +330,7 @@ document.addEventListener('keydown', (event) => {
   if (profiles.length < 2 || !chosen) return;
   event.preventDefault();
   document.querySelectorAll('.menu:popover-open').forEach((menu) => menu.hidePopover());
+  leaveFocus();
   switchProfile(chosen.id);
 });
 

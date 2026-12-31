@@ -1,4 +1,4 @@
-import { makeSound } from './lib/sounds.js';
+import { makeNoise } from './lib/noise.js';
 
 /*
  * Invisible page that plays sound for background.js, which can't do it itself. That way it goes on when the
@@ -6,16 +6,19 @@ import { makeSound } from './lib/sounds.js';
  */
 const FADE = 0.9; // s
 const context = new AudioContext();
-const buffers = {};
-let current = null; // { name, source, gain }
+let current = null; // { name, gain, level, source once it is loaded }
+let last = null; // { name, buffer: a promise }, only one as a decoded recording takes almost 20 MB
 
+async function load(name) {
+  if (name !== 'noise') return context.decodeAudioData(await (await fetch(`sounds/${name}.ogg`)).arrayBuffer());
+  const channels = makeNoise(context.sampleRate);
+  const buffer = context.createBuffer(2, channels[0].length, context.sampleRate);
+  channels.forEach((data, i) => buffer.copyToChannel(data, i));
+  return buffer;
+}
 function bufferOf(name) {
-  if (!buffers[name]) {
-    const channels = makeSound(name, context.sampleRate);
-    buffers[name] = context.createBuffer(2, channels[0].length, context.sampleRate);
-    channels.forEach((data, i) => buffers[name].copyToChannel(data, i));
-  }
-  return buffers[name];
+  if (last?.name !== name) last = { name, buffer: load(name) };
+  return last.buffer;
 }
 
 function fade(gain, value) {
@@ -27,21 +30,31 @@ function play(name, volume) {
   // Hearing isn't linear, the square makes the slider feel even.
   const level = volume ** 2 * 2;
   if (current?.name === name) {
-    if (current) fade(current.gain, level);
+    if (current) {
+      current.level = level;
+      if (current.source) fade(current.gain, level);
+    }
     return;
   }
   if (current) {
     fade(current.gain, 0);
-    current.source.stop(context.currentTime + FADE);
+    current.source?.stop(context.currentTime + FADE);
     current = null;
   }
   if (!name) return;
-  const gain = new GainNode(context, { gain: 0 });
-  const source = new AudioBufferSourceNode(context, { buffer: bufferOf(name), loop: true });
-  source.connect(gain).connect(context.destination);
-  source.start();
-  fade(gain, level);
-  current = { name, source, gain };
+  const mine = { name, gain: new GainNode(context, { gain: 0 }), level, source: null };
+  current = mine;
+  bufferOf(name).then((buffer) => {
+    if (current !== mine) return; // something else has been chosen meanwhile
+    mine.source = new AudioBufferSourceNode(context, { buffer, loop: true });
+    mine.source.connect(mine.gain).connect(context.destination);
+    mine.source.start();
+    fade(mine.gain, mine.level);
+  }).catch((error) => {
+    console.error(error);
+    last = null;
+    if (current === mine) current = null;
+  });
 }
 
 /** Soft bell: rising when a break begins, falling when it is over. */
@@ -66,5 +79,5 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message.target !== 'audio') return;
   if (message.ring) ring(message.ring === 'focus');
   if ('sound' in message) play(message.sound, message.volume); // without it, only the answer is wanted
-  respond({ state: context.state, playing: current?.name ?? null });
+  respond({ state: context.state, playing: current?.source ? current.name : null });
 });
