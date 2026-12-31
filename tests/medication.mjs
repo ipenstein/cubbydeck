@@ -144,6 +144,28 @@ await step('two tabs', async () => {
   await w.getByRole('checkbox', { name: /Präparat A/ }).check();
   await p.waitForTimeout(200);
 });
+await step('warning colors', async () => {
+  const border = () => w.locator('.notice.low').first().evaluate((el) => getComputedStyle(el).borderColor);
+  const danger = await p.evaluate(() => { const x = document.createElement('i'); x.style.color = 'var(--danger)'; document.body.append(x); const { color } = getComputedStyle(x); x.remove(); return color; });
+  ok(await w.locator('.notice.bad').count() === 0 && await border() !== danger, 'a low stock is no alarm');
+  const change = (amount) => p.evaluate(async (n) => {
+    const s = await import(chrome.runtime.getURL('/lib/store.js'));
+    const { id } = Object.values(s.getState().widgets).find((x) => x.type === 'medication');
+    const data = await s.getData(id);
+    const item = data.meds.find((x) => x.name === 'Präparat A');
+    const before = item.stock;
+    item.stock = n;
+    await s.setData(id, data);
+    return before;
+  }, amount);
+  const before = await change(0);
+  await p.reload();
+  await w.locator('.notice').first().waitFor();
+  ok(await w.locator('.notice.bad').count() === 1 && await w.locator('.notice.bad').evaluate((el) => getComputedStyle(el).borderColor) === danger, 'an empty one is');
+  await change(before);
+  await p.reload();
+  await w.locator('.notice.low').first().waitFor();
+});
 await step('pack', async () => {
   await w
     .locator('.notice.low')

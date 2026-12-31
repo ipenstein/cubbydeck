@@ -184,5 +184,24 @@ await step('readable', async () => {
   }
 });
 
+await step('checkboxes', async () => {
+  const r = await p.evaluate(() => {
+    const box = Object.assign(document.createElement('input'), { type: 'checkbox' });
+    document.querySelector('.widget-body').append(box);
+    const paint = () => { const { appearance, backgroundColor } = getComputedStyle(box); return { appearance, backgroundColor, mark: getComputedStyle(box, '::before').content }; };
+    const off = paint();
+    box.checked = true;
+    const on = paint();
+    const probe = document.createElement('i');
+    probe.style.color = 'var(--accent-fill)';
+    document.body.append(probe);
+    const accent = getComputedStyle(probe).color;
+    probe.remove();
+    box.remove();
+    return { off, on, accent };
+  });
+  ok(r.off.appearance === 'none' && r.off.mark === 'none' && r.on.mark !== 'none' && r.on.backgroundColor === r.accent, 'take the accent color', JSON.stringify(r));
+});
+
 ok(!errors.length, 'no errors', JSON.stringify(errors));
 await ctx.close();

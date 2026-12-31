@@ -329,7 +329,7 @@ legend { margin-bottom: 6px; padding: 0; }
 .toast { position: relative; display: flex; align-items: center; gap: 14px; overflow: hidden; max-width: calc(100vw - 40px); padding: 10px 16px; border-radius: var(--radius-m); background: var(--text); color: var(--panel); box-shadow: var(--shadow-float); pointer-events: auto; }
 .toast > :not(.toast-progress) { position: relative; }
 .toast-progress { position: absolute; inset: 0; background: color-mix(in srgb, currentColor 18%, transparent); transform-origin: left; }
-.toast button { padding: 2px 4px; border: 0; background: none; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.toast button { padding: 2px 4px; border: 0; background: none; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .toast button:focus-visible { outline-color: currentColor; }
 
 /* Tooltip for icon buttons and titles that are cut off (lib/tooltip.js) */
@@ -346,12 +346,14 @@ legend { margin-bottom: 6px; padding: 0; }
 .day-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .notice { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-s); }
 .notice > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.notice.low { border-color: var(--danger); }
-.notice.low > .icon { color: var(--danger); }
+.notice.low { border-color: light-dark(#b9770e, #c08a2e); }
+.notice.low > .icon { color: light-dark(#9a5f00, #f0b549); }
+.notice.bad { border-color: var(--danger); }
+.notice.bad > .icon { color: var(--danger); }
 .intakes { margin-top: 10px; }
-.intakes h3 { display: flex; align-items: center; gap: 8px; min-height: 30px; margin: 0; padding: 0 8px; border-bottom: 1px solid var(--line); font-size: var(--text-s); font-weight: 600; }
+.intakes h3 { display: flex; align-items: center; gap: 8px; min-height: 30px; margin: 0; padding: 0 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--text-s); font-weight: 400; }
 .intakes h3 em { color: var(--danger); font-style: normal; }
-.intakes h3 .button { margin: 0 -8px 2px auto; }
+.intakes h3 .button { margin: 0 -8px 2px auto; color: var(--text); }
 .intakes .check, .needed, .med { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 4px 8px; }
 .intakes .check { cursor: pointer; }
 .intakes .check input { flex: none; width: 18px; height: 18px; }
@@ -387,7 +389,7 @@ legend { margin-bottom: 6px; padding: 0; }
 .week button:disabled { cursor: default; opacity: .35; }
 .weekday-names { justify-content: flex-end; padding-right: 4px; color: var(--muted); font-size: var(--text-xs); }
 .weekday-names > * { height: 20px; }
-.weekday-names .today { color: var(--text); font-weight: 700; }
+.weekday-names .today { color: var(--text); font-weight: 600; }
 
 /* Snippets */
 .snippets { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -659,7 +661,7 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .day:hover { background: var(--raised); }
 .day.other { color: var(--quiet); }
 .day.other .dots { opacity: .6; }
-.day.now { color: var(--accent); font-weight: 700; }
+.day.now { color: var(--accent); font-weight: 600; }
 .day[aria-pressed="true"] { background: var(--accent-fill); color: var(--on-accent); }
 .dots { position: absolute; right: 0; bottom: 5px; left: 0; display: flex; justify-content: center; gap: 3px; height: 5px; }
 .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--color); }
@@ -719,7 +721,7 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .quick-text { display: grid; flex: 1; min-width: 0; }
 .quick-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .quick-text small { color: var(--muted); font-size: var(--text-s); }
-.quick-text mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.quick-text mark { background: none; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .quick-action { flex: none; color: var(--muted); font-size: var(--text-s); }
 [aria-selected="false"] > .quick-action { visibility: hidden; }
 .quick-hint { display: flex; flex: none; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 10px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-s); }

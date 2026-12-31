@@ -27,6 +27,8 @@ await step('menus', async () => {
     text: el.querySelector('small').textContent, description: el.getAttribute('aria-description'), cut: el.scrollWidth > el.clientWidth })));
   ok(buttons.length === 13 && buttons.every((b) => b.text && b.text === b.description && !b.cut), 'each entry has a description', JSON.stringify(buttons));
   ok(isInside(await add.boundingBox()), 'fits into the window');
+  const lines = await add.locator('small').evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))));
+  ok(Math.max(...lines) <= 2, 'descriptions take two lines at most', lines.join());
   await add.locator('button').first().focus();
   await p.keyboard.press('ArrowRight');
   const right = await focused();

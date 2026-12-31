@@ -97,7 +97,7 @@ function mount(widget) {
       cleanup = await def.render(ctx);
     } catch (error) {
       if (!(error instanceof LockedError)) throw error;
-      body.replaceChildren(h('div', { class: 'notice low' }, icon('warning'), h('span', {}, error.message)));
+      body.replaceChildren(h('div', { class: 'notice bad' }, icon('warning'), h('span', {}, error.message)));
     }
     if (!cleanup) return;
     if (alive) cleanups.push(cleanup);

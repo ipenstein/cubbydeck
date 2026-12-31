@@ -57,7 +57,7 @@ await step('settings', async () => {
   await gear();
   await d.getByLabel('Spalten').selectOption('2');
   await d.getByLabel('Farbschema').selectOption('dark');
-  await settingsTab(p, 'Hintergrund');
+  await settingsTab(p, 'Aussehen');
   await d.getByLabel('Hintergrund der Seite').selectOption('image');
   await d.getByRole('button', { name: 'Speichern' }).click();
   ok(await d.getByText('Wähle eine Bilddatei aus').isVisible(), 'image required');

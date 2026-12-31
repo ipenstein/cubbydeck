@@ -251,7 +251,7 @@ function profileList({ onLeave, onChange, isChanged }) {
   return { list, add, paint };
 }
 
-/** tab: 'general' (default), 'widgets', 'page', 'profiles' or 'backup'. The board shows changes at once, saving keeps them. */
+/** tab: 'look' (default), 'profiles' or 'backup'. The board shows changes at once, saving keeps them. */
 export async function openBoardSettings(tab) {
   const { settings } = store.getState();
   const hasImage = Boolean(await store.getBackgroundImage());
@@ -303,17 +303,15 @@ export async function openBoardSettings(tab) {
 
   const ownLook = checkbox('', store.hasOwnLook());
   const ownLookField = h('div', { class: 'own-look' }, ownLook.el, h('p', { class: 'hint' }, t('profileOwnLookHint')));
-  const scopes = [0, 1, 2].map(() => h('p', { class: 'hint' }));
+  const scope = h('p', { class: 'hint' });
   const showScope = () => {
     const profiles = store.getProfiles();
     const { name } = profiles.find((p) => p.current);
     const several = profiles.length > 1 || ownLook.input.checked;
     ownLook.el.querySelector('span').textContent = t('profileOwnLook', name);
     ownLookField.hidden = !several;
-    for (const scope of scopes) {
-      scope.hidden = !several;
-      scope.textContent = ownLook.input.checked ? t('lookScopeOwn', name) : t('lookScopeShared');
-    }
+    scope.hidden = !several;
+    scope.textContent = ownLook.input.checked ? t('lookScopeOwn', name) : t('lookScopeShared');
   };
   ownLook.input.addEventListener('change', () => {
     if (!ownLook.input.checked) fill(store.sharedSettings());
@@ -339,10 +337,12 @@ export async function openBoardSettings(tab) {
     isChanged: () => newImage !== null || JSON.stringify([values(), ownLook.input.checked]) !== before,
   });
   const tabs = tabbed([
-    ['general', t('tabGeneral'), [field(t('theme'), theme), field(t('textSize'), textSize), accent.el, scopes[0], field(t('columns'), columns), widthField]],
-    ['widgets', t('tabWidgets'), [
-      field(t('surface'), surface), coverField, scopes[1]]],
-    ['page', t('tabPage'), [field(t('background'), background), colorField, imageField, scopes[2]]],
+    ['look', t('tabLook'), [
+      h('div', { class: 'columns' }, field(t('theme'), theme), field(t('textSize'), textSize)),
+      accent.el,
+      h('div', { class: 'columns' }, field(t('surface'), surface), coverField),
+      h('div', { class: 'columns' }, field(t('columns'), columns), widthField),
+      field(t('background'), background), colorField, imageField, scope]], // last, as it can get longer
     ['profiles', t('tabProfiles'), [h('p', {}, t('profileIntro')), profiles.list, profiles.add, ownLookField]],
     ['backup', t('backup'), [
       h('p', {}, t('exportText')),
@@ -391,7 +391,7 @@ export async function openBoardSettings(tab) {
     submit: t('save'),
     onSubmit: async () => {
       if (columns.value === 'auto' && !validWidth()) {
-        tabs.show('general');
+        tabs.show('look');
         throw new FormError(t('columnWidthInvalid', min, max));
       }
       if (background.value === 'image') {
@@ -399,7 +399,7 @@ export async function openBoardSettings(tab) {
           await reading;
           if (!newImage && !hasImage) throw new FormError(t('bgMissing'));
         } catch (error) {
-          tabs.show('page');
+          tabs.show('look');
           throw error;
         }
       }

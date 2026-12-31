@@ -69,6 +69,12 @@ p, .tooltip, .notice, .med { text-wrap: pretty; }
 .field > span, legend { color: var(--muted); font-size: var(--text-s); }
 .field input:not([type="color"], [type="file"], [type="range"]), .field select { width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--control-line); border-radius: var(--radius-s); background: var(--panel); }
 .field input[type="color"] { width: 64px; height: 36px; padding: 2px; }
+/* Like the other controls, as those of the browser stand out in gray on tinted widgets */
+input[type="checkbox"] { appearance: none; display: grid; place-items: center; border: 1px solid var(--control-line); border-radius: 5px; background: var(--field, var(--panel)); cursor: pointer; }
+input[type="checkbox"]:hover { border-color: var(--text); }
+input[type="checkbox"]:checked { border-color: transparent; background: var(--accent-fill); }
+input[type="checkbox"]:checked::before { content: ""; width: 84%; height: 84%; background: var(--on-accent); clip-path: polygon(9% 52%, 21% 40%, 39% 58%, 79% 17%, 91% 29%, 39% 81%); }
+@media (forced-colors: active) { input[type="checkbox"] { appearance: auto; } }
 .check { display: flex; align-items: center; gap: 8px; }
 .check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 .form-error { margin: 0; color: var(--danger); }

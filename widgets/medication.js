@@ -305,7 +305,8 @@ export default {
           h('button', { type: 'button', class: 'button small', dataset: { key: 'past' }, onclick: () => show(past.day) }, t('catchUp'))));
       }
       for (const item of data.meds.filter((m) => med.isLow(data, m, current))) {
-        parts.push(h('div', { class: 'notice low' }, icon('warning'),
+        const isEmpty = med.stockRange(data, item, current)?.days === 0 || item.stock <= 0;
+        parts.push(h('div', { class: `notice low${isEmpty ? ' bad' : ''}` }, icon('warning'),
           h('span', {}, h('strong', {}, item.name), h('br'), stockText(item)), packButton(item)));
       }
 

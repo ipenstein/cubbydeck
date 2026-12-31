@@ -24,10 +24,10 @@
     "message": "Columns"
   },
   "columnsAuto": {
-    "message": "Automatic by window width"
+    "message": "Automatic"
   },
   "columnWidth": {
-    "message": "Minimum column width (pixels)"
+    "message": "Minimum width (pixels)"
   },
   "columnWidthInvalid": {
     "message": "Enter a minimum width from $MIN$ to $MAX$.",
@@ -56,10 +56,10 @@
     "message": "Widget background"
   },
   "surfaceMica": {
-    "message": "Mica (translucent, with a fine outline)"
+    "message": "Mica, translucent"
   },
   "surfacePaper": {
-    "message": "Paper (warm colors, fine grain)"
+    "message": "Paper, warm"
   },
   "background": {
     "message": "Page background"
@@ -1060,7 +1060,7 @@
     "message": "Tools"
   },
   "widgetToolsShort": {
-    "message": "Small helpers for web development, such as JSON and colors."
+    "message": "Small helpers for web development."
   },
   "widgetToolsLong": {
     "message": "For formatting, converting, checking and generating, for example JSON, color contrast or passwords. Everything is worked out on your computer and nothing is saved."
@@ -1484,15 +1484,6 @@
   "pageHoney": {
     "message": "Honey"
   },
-  "tabGeneral": {
-    "message": "General"
-  },
-  "tabWidgets": {
-    "message": "Widgets"
-  },
-  "tabPage": {
-    "message": "Background"
-  },
   "backupOpen": {
     "message": "Open backup"
   },
@@ -1602,7 +1593,7 @@
     "message": "Theme, text size, accent color, widgets and background then only apply to this profile."
   },
   "lookScopeOwn": {
-    "message": "Only applies to the profile “$name$”.",
+    "message": "Only applies to the profile “$name$”. The columns apply to all.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1610,7 +1601,7 @@
     }
   },
   "lookScopeShared": {
-    "message": "Applies to all profiles without their own appearance."
+    "message": "Applies to all profiles without their own appearance, the columns to all."
   },
   "iconLayers": {
     "message": "Layers"
@@ -2339,5 +2330,11 @@
   },
   "pomodoroSounds": {
     "message": "Sounds"
+  },
+  "tabLook": {
+    "message": "Appearance"
+  },
+  "popupTitle": {
+    "message": "Add this page"
   }
 }
