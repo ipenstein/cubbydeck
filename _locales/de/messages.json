@@ -611,6 +611,14 @@
   "addPack": {
     "message": "Neue Packung zum Bestand hinzufügen"
   },
+  "addPackCount": {
+    "message": "Packung + $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "packAdded": {
     "message": "$P1$ zu „$P2$“ hinzugefügt",
     "placeholders": {
@@ -950,7 +958,7 @@
     }
   },
   "parkingNoTabs": {
-    "message": "Keine Tabs zum Parken"
+    "message": "Keine offenen Tabs zum Parken."
   },
   "parkingNothing": {
     "message": "In diesem Fenster gibt es keine Tabs zum Parken."
@@ -1101,6 +1109,14 @@
   },
   "base64Binary": {
     "message": "Der Inhalt ist kein Text, sondern enthält Binärdaten."
+  },
+  "example": {
+    "message": "z. B. $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "regexPattern": {
     "message": "Regulärer Ausdruck"
@@ -1598,7 +1614,7 @@
     }
   },
   "lookScopeShared": {
-    "message": "Gilt für alle Profile ohne eigenes Aussehen, die Spalten für alle."
+    "message": "Gilt für Profile ohne eigenes Aussehen. Die Spalten gelten für alle."
   },
   "iconLayers": {
     "message": "Ebenen"

@@ -24,6 +24,33 @@ await step('quiet headers', async () => {
   ok((await style(close, 'opacity')) !== '0', 'icons appear for the keyboard');
 });
 
+await step('focus on the page', async () => {
+  for (const scheme of ['light', 'dark']) {
+    await p.emulateMedia({ colorScheme: scheme });
+    for (const name of ['Widget hinzufügen', 'Einstellungen']) {
+      const button = p.locator('#toolbar').getByRole('button', { name });
+      await p.keyboard.press('Shift');
+      await button.focus();
+      // The weakest contrast on any gray: the better one of the two rings counts.
+      const worst = await button.evaluate((el) => {
+        const light = (color) => {
+          const c = new OffscreenCanvas(1, 1).getContext('2d');
+          c.fillStyle = color;
+          c.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...c.getImageData(0, 0, 1, 1).data].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const s = getComputedStyle(el);
+        const rings = [s.outlineColor, s.boxShadow.match(/^(\w+\(.*?\))/)?.[1] ?? 'transparent'].map(light);
+        const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        return Math.min(...Array.from({ length: 101 }, (_, i) => Math.max(...rings.map((ring) => contrast(ring, i / 100)))));
+      });
+      ok(worst >= 3, `ring of "${name}" stands out on every page color, ${scheme}`, worst);
+    }
+  }
+  await p.emulateMedia({ colorScheme: null });
+});
+
 await step('grip', async () => {
   const grip = home.locator('.grip');
   await away();

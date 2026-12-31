@@ -611,6 +611,14 @@
   "addPack": {
     "message": "Add a new pack to the stock"
   },
+  "addPackCount": {
+    "message": "Pack + $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "packAdded": {
     "message": "$P1$ added to “$P2$”",
     "placeholders": {
@@ -950,7 +958,7 @@
     }
   },
   "parkingNoTabs": {
-    "message": "No tabs to park"
+    "message": "No open tabs to park."
   },
   "parkingNothing": {
     "message": "There are no tabs to park in this window."
@@ -1101,6 +1109,14 @@
   },
   "base64Binary": {
     "message": "The content isn't text but binary data."
+  },
+  "example": {
+    "message": "e.g. $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "regexPattern": {
     "message": "Regular expression"
@@ -1598,7 +1614,7 @@
     }
   },
   "lookScopeShared": {
-    "message": "Applies to all profiles without their own appearance, the columns to all."
+    "message": "Applies to profiles without their own appearance. The columns apply to all."
   },
   "iconLayers": {
     "message": "Layers"

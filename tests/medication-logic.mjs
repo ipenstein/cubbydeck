@@ -76,6 +76,8 @@ eq(d.meds[0].stock, 4, 'recording twice counts once');
 d = mk({ doses: { a: 1 }, stock: 5, track: false });
 m.record(d, T, 'x', 'x|a', 1);
 eq([d.meds[0].stock, m.isLow(d, d.meds[0], T)], [5, false], 'untracked');
+eq([9, 4, 3, 2, 0].map((stock) => { const x = mk({ doses: { a: 1 }, stock }); return m.isUrgent(x, x.meds[0], T); }), [false, false, true, true, true], 'urgent in the last three days');
+eq([1, 0].map((stock) => { const x = mk({ rhythm: 'needed', doses: {}, stock }); return m.isUrgent(x, x.meds[0], T); }), [false, true], 'as needed: only when empty');
 d = mk({ doses: { a: 1 } });
 eq(m.openPastDay(d, T), { day: '2026-12-25', count: 1 }, 'past open');
 m.record(d, '2026-12-25', 'x', 'x|a', 0);

@@ -216,8 +216,11 @@ export default {
         return;
       }
       const { length } = await parking.parkableTabs();
-      parkButton.replaceChildren(icon('parking'), length ? t('parkingParkCount', count(length)) : t('parkingNoTabs'));
-      parkButton.disabled = chooseButton.disabled = !length;
+      if (!length) {
+        top.replaceChildren(h('p', { class: 'none' }, t('parkingNoTabs')));
+        return;
+      }
+      parkButton.replaceChildren(icon('parking'), t('parkingParkCount', count(length)));
       if (!parkButton.isConnected) top.replaceChildren(parkButton, chooseButton);
     }
 
