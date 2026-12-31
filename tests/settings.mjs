@@ -24,9 +24,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 await step('tabs', async () => {
   await open();
-  ok(await dialog.getByLabel('Farbschema').isVisible() && !(await dialog.getByLabel('Hintergrund der Widgets').isVisible()), 'starts with the first');
+  ok(await dialog.getByLabel('Farbschema').isVisible() && !(await dialog.getByText('Ein Import ersetzt').isVisible()), 'starts with the first');
   const heights = [];
-  for (const name of ['Widgets', 'Hintergrund', 'Sicherung', 'Allgemein']) {
+  for (const name of ['Profile', 'Sicherung', 'Aussehen']) {
     await settingsTab(p, name);
     heights.push((await dialog.boundingBox()).height);
   }
@@ -45,12 +45,10 @@ await step('preview', async () => {
   await dialog.getByLabel('Farbschema').selectOption('dark');
   await dialog.getByRole('combobox', { name: /^Spalten/ }).selectOption('2');
   await dialog.getByRole('radio', { name: 'Violett' }).check();
-  await settingsTab(p, 'Widgets');
   await dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ }).selectOption('paper');
-  await settingsTab(p, 'Hintergrund');
   await dialog.getByLabel('Hintergrund der Seite').selectOption('color');
   await dialog.getByLabel('Sanfter Farbverlauf').check();
-  await dialog.getByRole('radio', { name: 'Petrol' }).click();
+  await dialog.locator('.page-colors').getByRole('radio', { name: 'Petrol' }).click();
   await p.waitForTimeout(300);
   const now = await look();
   ok(same(now, { theme: 'dark', accent: '#6e56cf', surface: 'paper', mesh: true, color: 'rgb(31, 111, 120)', image: 'radial-gradient(at 1', columns: '2' }), 'shown at once', JSON.stringify(now));
@@ -90,9 +88,8 @@ await step('mistakes in another tab of the dialog', async () => {
   await press('Speichern');
   ok(await dialog.getByLabel('Mindestbreite').isVisible() && await dialog.getByText('von 200 bis 1000').isVisible(), 'shows the field');
   await dialog.getByLabel('Mindestbreite').fill('360');
-  await settingsTab(p, 'Hintergrund');
   await dialog.getByLabel('Hintergrund der Seite').selectOption('image');
-  await settingsTab(p, 'Widgets');
+  await settingsTab(p, 'Profile');
   await press('Speichern');
   ok(await dialog.locator('input[type=file][accept="image/*"]').isVisible(), 'and the one for a missing picture');
 });
@@ -104,7 +101,7 @@ await step('picture', async () => {
   await press('Abbrechen');
   const kept = await p.evaluate(async () => (await chrome.storage.local.get('backgroundImage')).backgroundImage);
   ok((await look()).image.startsWith('radial-gradient') && kept === undefined, 'gone after cancelling');
-  await open('Hintergrund');
+  await open('Aussehen');
   await dialog.getByLabel('Hintergrund der Seite').selectOption('image');
   await dialog.locator('input[type=file][accept="image/*"]').setInputFiles(ICON);
   await press('Speichern');
@@ -115,7 +112,7 @@ await step('picture', async () => {
 });
 
 await step('version', async () => {
-  await open('Allgemein');
+  await open('Aussehen');
   const version = await p.evaluate(() => chrome.runtime.getManifest().version);
   ok(await dialog.locator('footer small').textContent() === `Version ${version}`, 'shown at the bottom');
   await press('Abbrechen');

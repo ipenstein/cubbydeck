@@ -40,6 +40,19 @@ body::after { content: ""; position: fixed; inset: 0 auto auto 0; z-index: -2; w
   #backup-reminder { flex: 1 0 100%; box-sizing: border-box; }
   #backup-reminder .label { flex: 1; }
 }
+/* Minimized widget */
+.pill { position: relative; display: flex; align-items: center; height: 34px; margin-right: auto; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); }
+.pill:has(~ #backup-reminder) { margin-right: 0; }
+.pill button { height: 100%; padding: 0; border: 0; border-radius: 17px; background: none; cursor: pointer; }
+.pill-toggle { position: relative; display: grid; place-items: center; width: 32px; }
+.pill-toggle .progress-ring { position: absolute; inset: 2px; width: 28px; height: 28px; }
+.pill-toggle .icon { display: block; width: 13px; height: 13px; stroke-width: 2.4; }
+.pill-toggle:hover .icon { color: var(--accent); }
+.pill .pill-time { padding: 0 14px 0 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pill.paused .pill-time { color: var(--muted); }
+.pill.changed { animation: changed .9s ease-out 3; }
+@keyframes changed { from { box-shadow: 0 0 0 0 var(--phase); } to { box-shadow: 0 0 0 10px transparent; } }
+@media (prefers-reduced-motion: reduce) { .pill.changed { animation-duration: 1ms; } }
 .menu { position: fixed; min-width: 200px; max-height: calc(100dvh - 16px); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--panel); color: inherit; box-shadow: var(--shadow-menu); }
 .menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius-s); background: none; text-align: left; cursor: pointer; }
 .menu button:is(:hover, :focus-visible) { background: var(--raised); }
@@ -153,7 +166,7 @@ body { --blurred: var(--blurred-light, none); }
   --raised: color-mix(in oklab, var(--text) 7%, var(--panel));
   --line: color-mix(in oklab, var(--text) 17%, var(--panel));
   --edge: light-dark(rgb(0 0 0 / .12), rgb(255 255 255 / .14));
-  & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder) {
+  & .widget, & #toolbar > :is(.button, .icon-button, #backup-reminder, .pill) {
     --glass: light-dark(color-mix(in srgb, var(--panel) calc(72% + .28 * var(--cover)), transparent), color-mix(in srgb, var(--panel) var(--cover), rgb(255 255 255 / .035)));
     --veil: light-dark(transparent, rgb(0 0 0 / var(--shade, 0)));
     background: linear-gradient(var(--glass) 0 0), linear-gradient(var(--veil) 0 0), var(--blurred) center / cover fixed no-repeat;
@@ -168,7 +181,7 @@ body { --blurred: var(--blurred-light, none); }
     outline-offset: -1px;
     color: var(--text);
   }
-  & #toolbar > :is(.button, .icon-button, #backup-reminder):not(:hover) { border-color: var(--edge); }
+  & #toolbar > :is(.button, .icon-button, #backup-reminder, .pill):not(:hover) { border-color: var(--edge); }
   & .widget.ghost { background: color-mix(in srgb, var(--panel) 90%, transparent); } /* it passes over other widgets */
   & .sized .crumb:not(:hover) { background: color-mix(in srgb, var(--panel) 50%, transparent); backdrop-filter: blur(14px); }
 }
@@ -268,7 +281,7 @@ li.drop-into > .entry, .crumb.drop-into, .empty.drop-into { border-radius: var(-
 .note-view li { margin: 2px 0; }
 .note-view .task { margin-left: -22px; list-style: none; }
 .note-view .task label { display: flex; align-items: baseline; gap: 8px; cursor: pointer; }
-.note-view .task input { flex: none; width: 14px; height: 14px; margin: 0; translate: 0 2px; accent-color: var(--accent); }
+.note-view .task input { flex: none; width: 14px; height: 14px; border-radius: 3px; margin: 0; translate: 0 2px; accent-color: var(--accent); }
 .note-view .task > :is(ul, ol) { padding-left: 44px; }
 .note-view .done > label > span { color: var(--muted); text-decoration: line-through; }
 .note-view a { color: var(--accent); }
@@ -316,7 +329,7 @@ legend { margin-bottom: 6px; padding: 0; }
 .toast { position: relative; display: flex; align-items: center; gap: 14px; overflow: hidden; max-width: calc(100vw - 40px); padding: 10px 16px; border-radius: var(--radius-m); background: var(--text); color: var(--panel); box-shadow: var(--shadow-float); pointer-events: auto; }
 .toast > :not(.toast-progress) { position: relative; }
 .toast-progress { position: absolute; inset: 0; background: color-mix(in srgb, currentColor 18%, transparent); transform-origin: left; }
-.toast button { padding: 2px 4px; border: 0; background: none; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.toast button { padding: 2px 4px; border: 0; background: none; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .toast button:focus-visible { outline-color: currentColor; }
 
 /* Tooltip for icon buttons and titles that are cut off (lib/tooltip.js) */
@@ -333,12 +346,14 @@ legend { margin-bottom: 6px; padding: 0; }
 .day-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .notice { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-s); }
 .notice > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.notice.low { border-color: var(--danger); }
-.notice.low > .icon { color: var(--danger); }
+.notice.low { border-color: light-dark(#b9770e, #c08a2e); }
+.notice.low > .icon { color: light-dark(#9a5f00, #f0b549); }
+.notice.bad { border-color: var(--danger); }
+.notice.bad > .icon { color: var(--danger); }
 .intakes { margin-top: 10px; }
-.intakes h3 { display: flex; align-items: center; gap: 8px; min-height: 30px; margin: 0; padding: 0 8px; border-bottom: 1px solid var(--line); font-size: var(--text-s); font-weight: 600; }
+.intakes h3 { display: flex; align-items: center; gap: 8px; min-height: 30px; margin: 0; padding: 0 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--text-s); font-weight: 400; }
 .intakes h3 em { color: var(--danger); font-style: normal; }
-.intakes h3 .button { margin: 0 -8px 2px auto; }
+.intakes h3 .button { margin: 0 -8px 2px auto; color: var(--text); }
 .intakes .check, .needed, .med { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 4px 8px; }
 .intakes .check { cursor: pointer; }
 .intakes .check input { flex: none; width: 18px; height: 18px; }
@@ -374,7 +389,7 @@ legend { margin-bottom: 6px; padding: 0; }
 .week button:disabled { cursor: default; opacity: .35; }
 .weekday-names { justify-content: flex-end; padding-right: 4px; color: var(--muted); font-size: var(--text-xs); }
 .weekday-names > * { height: 20px; }
-.weekday-names .today { color: var(--text); font-weight: 700; }
+.weekday-names .today { color: var(--text); font-weight: 600; }
 
 /* Snippets */
 .snippets { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -452,7 +467,7 @@ legend { margin-bottom: 6px; padding: 0; }
 
 /* Pomodoro */
 .type-pomodoro { --phase: var(--focus-phase); }
-.type-pomodoro [data-phase="short"], .type-pomodoro [data-phase="long"] { --phase: var(--accent); }
+:is(.type-pomodoro [data-phase], .type-pomodoro[data-phase]):is([data-phase="short"], [data-phase="long"]) { --phase: var(--accent); }
 .type-pomodoro .widget-body { container-type: inline-size; }
 .pomodoro-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; color: var(--muted); }
 .pomodoro-rounds { display: flex; gap: 6px; }
@@ -467,7 +482,38 @@ legend { margin-bottom: 6px; padding: 0; }
 .pomodoro-sounds { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .pomodoro-sounds [aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
 .pomodoro-sounds .waiting { color: var(--accent); }
-.pomodoro-sounds input { flex: 1; min-width: 80px; max-width: 200px; height: 24px; margin-left: 8px; accent-color: var(--accent); }
+.pomodoro-sounds { gap: 6px 2px; }
+.pomodoro-sounds input:disabled { opacity: .4; }
+.menu .pomodoro-sounds { width: 286px; margin: 0 4px 4px; padding: 0; border: 0; }
+.menu .pomodoro-sounds .icon-button { justify-content: center; padding: 0; }
+.pomodoro-sounds input { flex: 1 1 100%; min-width: 80px; height: 24px; margin: 0 4px; accent-color: var(--accent); }
+
+.pomodoro-sizes { display: flex; gap: 2px; margin-left: auto; color: var(--muted); }
+
+/* Focus mode (focus-mode.js): one card in the middle, the board is gone */
+.focusing { overflow: hidden; }
+.focusing > body > :is(#toolbar, #board) { visibility: hidden; }
+.focus-stage { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 16px; overflow: auto; }
+.focus-stage.blurred { background: linear-gradient(light-dark(rgb(255 255 255 / .1), rgb(0 0 0 / .28)) 0 0), var(--focus) center / cover no-repeat; }
+.focus-stage > .focus-card { position: relative; width: min(400px, 100%); }
+.focus-buttons { position: absolute; z-index: 1; top: 14px; right: 20px; display: flex; gap: 8px; }
+.focus-buttons .icon-button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--panel); }
+.focus-card > .widget-body { display: grid; justify-items: center; gap: 24px; padding: 36px 28px 28px; }
+.pomodoro-ring { position: relative; display: grid; align-content: center; justify-items: center; gap: 6px; width: min(300px, 100%, 52vh); aspect-ratio: 1; container-type: inline-size; color: var(--muted); }
+.pomodoro-ring .progress-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.progress-ring { rotate: -90deg; }
+.progress-ring circle { fill: none; stroke: color-mix(in srgb, var(--text) 14%, transparent); }
+.progress-ring .done { stroke: var(--phase); stroke-dasharray: 1; stroke-linecap: round; }
+.pomodoro-ring .pomodoro-time { padding: 0; color: var(--text); font-size: 27cqi; line-height: 1.05; }
+.pomodoro-ring .pomodoro-rounds { min-height: 8px; margin-top: 8px; }
+.focus-card .pomodoro-controls { justify-content: center; }
+.focus-card .pomodoro-controls .button { min-width: 9rem; min-height: 40px; }
+.focus-card .pomodoro-controls .icon-button { width: 40px; height: 40px; }
+.focus-card .pomodoro-sounds { justify-content: center; width: 100%; margin: 0; padding-top: 16px; }
+
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+/* The card is taller than the widget. Both keep their proportions, while the frame around them changes its size. */
+::view-transition-group(stage) { z-index: 1; overflow: clip; border-radius: var(--radius-l); }
 
 /* Tab parking */
 .parking-top { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 6px; }
@@ -615,7 +661,7 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .day:hover { background: var(--raised); }
 .day.other { color: var(--quiet); }
 .day.other .dots { opacity: .6; }
-.day.now { color: var(--accent); font-weight: 700; }
+.day.now { color: var(--accent); font-weight: 600; }
 .day[aria-pressed="true"] { background: var(--accent-fill); color: var(--on-accent); }
 .dots { position: absolute; right: 0; bottom: 5px; left: 0; display: flex; justify-content: center; gap: 3px; height: 5px; }
 .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--color); }
@@ -675,7 +721,7 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .quick-text { display: grid; flex: 1; min-width: 0; }
 .quick-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .quick-text small { color: var(--muted); font-size: var(--text-s); }
-.quick-text mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.quick-text mark { background: none; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .quick-action { flex: none; color: var(--muted); font-size: var(--text-s); }
 [aria-selected="false"] > .quick-action { visibility: hidden; }
 .quick-hint { display: flex; flex: none; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 10px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-s); }

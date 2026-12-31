@@ -24,10 +24,10 @@
     "message": "Spalten"
   },
   "columnsAuto": {
-    "message": "Automatisch nach Fensterbreite"
+    "message": "Automatisch"
   },
   "columnWidth": {
-    "message": "Mindestbreite einer Spalte (Pixel)"
+    "message": "Mindestbreite (Pixel)"
   },
   "columnWidthInvalid": {
     "message": "Gib für die Mindestbreite einen Wert von $MIN$ bis $MAX$ ein.",
@@ -56,10 +56,10 @@
     "message": "Hintergrund der Widgets"
   },
   "surfaceMica": {
-    "message": "Mica (durchscheinend, mit feiner Kontur)"
+    "message": "Mica, durchscheinend"
   },
   "surfacePaper": {
-    "message": "Papier (warme Farben, feine Körnung)"
+    "message": "Papier, warm"
   },
   "background": {
     "message": "Hintergrund der Seite"
@@ -172,7 +172,7 @@
     }
   },
   "emptyBoard": {
-    "message": "Dein Board ist leer. Füge oben rechts oder per Rechtsklick ein Widget hinzu."
+    "message": "Dein Board ist leer. Füge mit dem Plus oben rechts oder per Rechtsklick ein Widget hinzu."
   },
   "widgetBookmarks": {
     "message": "Lesezeichen"
@@ -782,7 +782,7 @@
     "message": "Board anpassen"
   },
   "welcome_arrange_text": {
-    "message": "Ziehe Widgets an ihrer Kopfzeile an einen anderen Platz. Am rechten Rand änderst du die Breite, am unteren die Höhe. Neue Widgets fügst du oben rechts oder per Rechtsklick auf den Hintergrund hinzu."
+    "message": "Ziehe Widgets an ihrer Kopfzeile an einen anderen Platz. Am rechten Rand änderst du die Breite, am unteren die Höhe. Neue Widgets fügst du mit dem Plus oben rechts oder per Rechtsklick auf den Hintergrund hinzu."
   },
   "welcome_footer": {
     "message": "Leiste am unteren Rand ausblenden"
@@ -806,7 +806,7 @@
     "message": "Pomodoro"
   },
   "widgetPomodoroShort": {
-    "message": "Konzentriert arbeiten mit festen Pausen und ruhigen Geräuschen."
+    "message": "In festen Abschnitten arbeiten, mit ruhigen Geräuschen."
   },
   "widgetPomodoroLong": {
     "message": "Du arbeitest eine feste Zeit an einer Sache, dann folgt eine kurze Pause und nach mehreren Runden eine lange. Auf Wunsch laufen dabei Regen, Meer oder weißes Rauschen."
@@ -1060,7 +1060,7 @@
     "message": "Werkzeuge"
   },
   "widgetToolsShort": {
-    "message": "Kleine Helfer für Webentwicklung, etwa JSON und Farben."
+    "message": "Kleine Helfer für die Webentwicklung."
   },
   "widgetToolsLong": {
     "message": "Zum Formatieren, Umrechnen, Prüfen und Erzeugen, zum Beispiel von JSON, Farbkontrasten oder Passwörtern. Alles wird auf deinem Rechner berechnet und nicht gespeichert."
@@ -1484,15 +1484,6 @@
   "pageHoney": {
     "message": "Honig"
   },
-  "tabGeneral": {
-    "message": "Allgemein"
-  },
-  "tabWidgets": {
-    "message": "Widgets"
-  },
-  "tabPage": {
-    "message": "Hintergrund"
-  },
   "backupOpen": {
     "message": "Sicherung öffnen"
   },
@@ -1602,7 +1593,7 @@
     "message": "Farbschema, Schriftgröße, Akzentfarbe, Widgets und Hintergrund gelten dann nur für dieses Profil."
   },
   "lookScopeOwn": {
-    "message": "Gilt nur für das Profil „$name$“.",
+    "message": "Gilt nur für das Profil „$name$“. Die Spalten gelten für alle.",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -1610,7 +1601,7 @@
     }
   },
   "lookScopeShared": {
-    "message": "Gilt für alle Profile ohne eigenes Aussehen."
+    "message": "Gilt für alle Profile ohne eigenes Aussehen, die Spalten für alle."
   },
   "iconLayers": {
     "message": "Ebenen"
@@ -2309,5 +2300,41 @@
   },
   "nextMonth": {
     "message": "Nächster Monat"
+  },
+  "focusEnter": {
+    "message": "Fokusmodus"
+  },
+  "focusLeave": {
+    "message": "Fokusmodus beenden"
+  },
+  "sound_stream": {
+    "message": "Bach"
+  },
+  "sound_forest": {
+    "message": "Wald"
+  },
+  "sound_wind": {
+    "message": "Wind"
+  },
+  "sound_fire": {
+    "message": "Feuer"
+  },
+  "sound_cafe": {
+    "message": "Café"
+  },
+  "minimize": {
+    "message": "Minimieren"
+  },
+  "pomodoroOpen": {
+    "message": "Widget öffnen"
+  },
+  "pomodoroSounds": {
+    "message": "Geräusche"
+  },
+  "tabLook": {
+    "message": "Aussehen"
+  },
+  "popupTitle": {
+    "message": "Seite hinzufügen"
   }
 }

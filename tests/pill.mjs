@@ -1,0 +1,173 @@
+import { start, ok, step } from './helpers.mjs';
+
+const { ctx, p, errors } = await start('pill');
+const widget = p.locator('#board .type-pomodoro');
+const pill = p.locator('#toolbar .pill');
+const card = p.locator('.focus-card');
+const menu = p.locator('.menu.popup.placed:popover-open');
+const wait = (ms = 700) => p.waitForTimeout(ms);
+const stored = () => p.evaluate(async () => (await chrome.storage.local.get('pomodoro')).pomodoro);
+const minimized = () => p.evaluate(async () => Object.values((await chrome.storage.local.get('board')).board.widgets).find((w) => w.type === 'pomodoro').minimized);
+const place = () => p.evaluate(async () => { const { board } = await chrome.storage.local.get('board'); const { id } = Object.values(board.widgets).find((w) => w.type === 'pomodoro'); return JSON.stringify(board.profiles[0].layouts); });
+const time = pill.locator('.pill-time');
+const choose = async (name) => {
+  await pill.click({ button: 'right' });
+  await menu.waitFor();
+  await menu.getByRole('button', { name, exact: true }).click();
+  await wait();
+};
+
+await step('minimize and open', async () => {
+  await p.getByRole('button', { name: 'Widget hinzufügen' }).click();
+  await p.locator('#add-menu').getByRole('button', { name: 'Pomodoro', exact: true }).click();
+  await wait(1700);
+  const before = await place();
+  const [notes] = [await p.locator('.type-notes').boundingBox()];
+  await widget.getByRole('button', { name: 'Minimieren' }).click();
+  await wait();
+  ok(await widget.count() === 0 && await pill.isVisible(), 'the widget turns into a pill');
+  const [box, board] = [await pill.boundingBox(), await p.locator('#board').boundingBox()];
+  ok(box.x === board.x && box.height === 34 && box.y + box.height < board.y, 'at the top left', JSON.stringify(box));
+  ok(await time.textContent() === '25:00' && await time.evaluate((el) => el === document.activeElement), 'shows the time and has the focus');
+  ok(await place() === before && Boolean(notes), 'its place is remembered');
+  await p.reload();
+  await pill.waitFor();
+  await wait(300);
+  ok(await widget.count() === 0, 'stays minimized');
+  await time.click();
+  await wait();
+  ok(await pill.count() === 0 && await widget.isVisible() && await place() === before, 'a click brings the widget back to its place');
+  ok(await minimized() === undefined && await p.evaluate(() => ![...document.querySelectorAll('*')].some((x) => x.style.viewTransitionName)), 'nothing is left behind');
+});
+
+await step('timer', async () => {
+  await widget.getByRole('button', { name: 'Minimieren' }).click();
+  await wait();
+  ok(await pill.evaluate((el) => el.classList.contains('paused')), 'looks paused');
+  await pill.getByRole('button', { name: 'Starten' }).click();
+  await wait(1300);
+  ok(/^24:5\d$/.test(await time.textContent()) && (await stored()).endsAt !== null, 'starts and counts', await time.textContent());
+  ok(await pill.locator('circle.done').evaluate((el) => Number(el.style.strokeDashoffset)) < 1, 'the ring fills up');
+  await pill.getByRole('button', { name: 'Anhalten' }).click();
+  await wait(300);
+  ok((await stored()).endsAt === null && await pill.getByRole('button', { name: 'Fortsetzen' }).isVisible(), 'pauses');
+  await pill.getByRole('button', { name: 'Fortsetzen' }).click();
+  await wait(300);
+  await p.evaluate(async () => { const { pomodoro } = await chrome.storage.local.get('pomodoro'); await chrome.storage.local.set({ pomodoro: { ...pomodoro, endsAt: Date.now() + 300 } }); });
+  await wait(900);
+  ok(await time.textContent() === '05:00' && await pill.getAttribute('data-phase') === 'short', 'goes on to the break by itself');
+  ok(await pill.evaluate((el) => el.classList.contains('changed')), 'and draws attention');
+});
+
+await step('context menu', async () => {
+  await pill.click({ button: 'right' });
+  await menu.waitFor();
+  const items = (await menu.getByRole('button').allTextContents()).filter(Boolean);
+  ok(items.join() === 'Starten,Abschnitt überspringen,Zurücksetzen,Widget öffnen,Fokusmodus,Widget einstellen', 'offers the rest', items.join());
+  await wait(900);
+  ok(await p.locator('.tooltip:popover-open').count() === 0, 'no tooltip over it');
+  await p.keyboard.press('Escape');
+  await choose('Abschnitt überspringen');
+  ok((await stored()).phase === 'focus', 'skips');
+  await pill.click({ button: 'right' });
+  await menu.waitFor();
+  const height = (await menu.boundingBox()).height;
+  await menu.getByRole('button', { name: 'Bach' }).click();
+  await wait(300);
+  ok((await stored()).sound === 'stream' && await menu.isVisible() && await menu.getByRole('button', { name: 'Bach' }).getAttribute('aria-pressed') === 'true', 'all sounds, the menu stays open');
+  await menu.getByLabel('Lautstärke').fill('20');
+  await wait(200);
+  ok((await stored()).volume === 0.2 && (await menu.boundingBox()).height === height, 'volume, and nothing jumps');
+  const focused = () => p.evaluate(() => document.activeElement.getAttribute('aria-label') ?? document.activeElement.textContent);
+  const walk = [];
+  await menu.getByRole('button', { name: 'Zurücksetzen' }).focus();
+  for (const key of ['ArrowDown', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowUp']) { await p.keyboard.press(key); walk.push(await focused()); }
+  ok(walk.join() === 'Bach,Wald,Wind,Wald,Lautstärke,Widget öffnen,Lautstärke,Bach', 'arrow keys reach everything, the sounds are one stop', walk.join());
+  await menu.getByRole('button', { name: 'Bach' }).click();
+  await wait(300);
+  ok((await stored()).sound === null && (await menu.boundingBox()).height === height && await menu.getByLabel('Lautstärke').isDisabled(), 'off again, the slider stays but rests');
+  await p.keyboard.press('Escape');
+  await choose('Widget einstellen');
+  const dialog = p.locator('dialog[open]');
+  await dialog.getByLabel('Fokuszeit (Minuten)').fill('40');
+  await dialog.getByRole('button', { name: 'Speichern' }).click();
+  await wait();
+  ok(await time.textContent() === '40:00' && await widget.count() === 0, 'settings apply, it stays minimized', await time.textContent());
+  await choose('Widget einstellen');
+  await dialog.getByLabel('Fokuszeit (Minuten)').fill('25');
+  await dialog.getByRole('button', { name: 'Speichern' }).click();
+  await wait();
+  await pill.getByRole('button', { name: 'Starten' }).click();
+  await wait(300);
+  await choose('Zurücksetzen');
+  ok((await stored()).round === 1 && await time.textContent() === '25:00', 'resets');
+  await choose('Widget öffnen');
+  ok(await widget.isVisible() && await pill.count() === 0, 'opens the widget');
+});
+
+await step('focus mode', async () => {
+  await widget.getByRole('button', { name: 'Fokusmodus' }).click();
+  await wait();
+  await p.getByRole('button', { name: 'Minimieren' }).click();
+  await wait();
+  ok(await card.count() === 0 && await pill.isVisible() && await p.locator('#board').isVisible() && await minimized() === 'focus', 'can be minimized');
+  await time.click();
+  await wait();
+  ok(await card.isVisible() && await card.locator('.pomodoro-time').textContent() === '25:00', 'a click opens it again');
+  await p.keyboard.press('Escape');
+  await wait();
+  ok(await card.count() === 0 && await widget.isVisible() && await pill.count() === 0, 'leaving it leads to the widget');
+  await widget.getByRole('button', { name: 'Minimieren' }).click();
+  await wait();
+  await choose('Fokusmodus');
+  ok(await card.isVisible(), 'also from the context menu');
+  await p.getByRole('button', { name: 'Minimieren' }).click();
+  await wait();
+  ok(await pill.isVisible() && await card.count() === 0, 'and back');
+});
+
+await step('other tabs, profiles and the reminder', async () => {
+  const other = await ctx.newPage();
+  await other.goto('chrome://newtab/');
+  await other.locator('.pill').waitFor();
+  await other.locator('.pill .pill-time').click({ button: 'right' });
+  await other.locator('.menu.popup.placed:popover-open').getByRole('button', { name: 'Widget öffnen' }).click();
+  await other.waitForTimeout(600);
+  await other.close();
+  await p.bringToFront();
+  await wait(300);
+  ok(await widget.isVisible() && await pill.count() === 0, 'all tabs follow');
+  await widget.getByRole('button', { name: 'Minimieren' }).click();
+  await wait();
+  await p.evaluate(async () => {
+    const s = await import(chrome.runtime.getURL('/lib/store.js'));
+    const w = Object.values(s.getState().widgets).find((x) => x.type === 'notes');
+    await s.setData(w.id, 'wichtig');
+    await chrome.storage.local.set({ backup: { since: Date.now() - 40 * 86400000 } });
+  });
+  await p.reload();
+  await p.locator('#backup-reminder').waitFor();
+  await pill.waitFor();
+  const [a, b] = [await pill.boundingBox(), await p.locator('#backup-reminder').boundingBox()];
+  ok(a.x < b.x && a.x + a.width <= b.x && a.y === b.y, 'the reminder is beside it', JSON.stringify([a, b]));
+  await p.setViewportSize({ width: 340, height: 700 });
+  await p.evaluate(() => { document.documentElement.dataset.text = 'large'; });
+  await wait(300);
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && (await pill.boundingBox()).x >= 0, 'fits into a narrow window');
+  const boxes = await p.locator('#toolbar > :not(.menu):visible').evaluateAll((all) => all.map((el) => el.getBoundingClientRect()).map(({ left, right, top, bottom }) => ({ left, right, top, bottom })));
+  ok(boxes.every((x, i) => x.left >= 0 && x.right <= 340 && boxes.every((y, j) => i === j || x.right <= y.left || y.right <= x.left || x.bottom <= y.top || y.bottom <= x.top)), 'nothing overlaps', JSON.stringify(boxes));
+  await p.setViewportSize({ width: 1500, height: 900 });
+  const works = await p.evaluate(async () => {
+    const s = await import(chrome.runtime.getURL('/lib/store.js'));
+    await s.addProfile({ name: 'Leer', icon: 'home', copy: false });
+    await s.switchTo(s.getProfiles()[1].id);
+    return true;
+  });
+  await p.reload();
+  await p.locator('#profile-button').waitFor();
+  await wait(300);
+  ok(works && await pill.count() === 0, 'belongs to its profile');
+});
+
+ok(!errors.length, 'no errors', JSON.stringify(errors));
+await ctx.close();

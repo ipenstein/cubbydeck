@@ -6,6 +6,7 @@ import { draggable } from './lib/drag.js';
 import { initTooltips } from './lib/tooltip.js';
 import { exportFile, lastExport, openBoardSettings } from './settings.js';
 import { quickSearch } from './quick-search.js';
+import { enterFocus, leaveFocus, morph } from './focus-mode.js';
 import { isBackupDue, onBackupChanged, postpone } from './lib/backup.js';
 import { accentStyle, colorTone } from './lib/accent.js';
 import { imageTone } from './lib/tone.js';
@@ -87,14 +88,16 @@ function mount(widget) {
     replaceFolders: store.replaceFolders,
     setActions: (...els) => actions.replaceChildren(...els),
     openSettings: () => openWidgetSettings(id),
+    minimize: () => guard(() => minimize(id)),
+    focusMode: (options) => enterFocus({ source: () => el, minimize: () => toPill(id, 'focus'), ...options }),
   };
-  guard(async () => {
+  const ready = guard(async () => {
     let cleanup;
     try {
       cleanup = await def.render(ctx);
     } catch (error) {
       if (!(error instanceof LockedError)) throw error;
-      body.replaceChildren(h('div', { class: 'notice low' }, icon('warning'), h('span', {}, error.message)));
+      body.replaceChildren(h('div', { class: 'notice bad' }, icon('warning'), h('span', {}, error.message)));
     }
     if (!cleanup) return;
     if (alive) cleanups.push(cleanup);
@@ -106,8 +109,56 @@ function mount(widget) {
     json: contentKey(widget),
     collapsed,
     bare: !widget.header, // only shows its header while collapsed
+    ready, // resolves once the content is there
     destroy: () => { alive = false; cleanups.forEach((fn) => fn()); sizes.unobserve(el); el.remove(); },
   };
+}
+
+/* ---------- Minimized widgets ---------- */
+
+let pill = null; // { id, el, json, ready, destroy } of the minimized widget in the toolbar
+
+/** Shows the first minimized widget of the board, as all of them would show the same timer. */
+function showPill(widgets) {
+  const widget = widgets.find((w) => w.minimized);
+  const json = widget && JSON.stringify(widget);
+  if (pill?.json === json) return;
+  pill?.destroy();
+  pill = null;
+  if (!widget) return;
+  const { id, config, minimized, title, type } = widget;
+  const def = WIDGETS[type];
+  const el = h('div', { class: `pill type-${type}`, role: 'group', 'aria-label': title || t(def.label) });
+  const open = () => guard(() => morph(el, () => fromPill(id), { glide: true }));
+  const focusMode = (options) => enterFocus({ source: () => el, back: () => fromPill(id), minimize: () => toPill(id, 'focus'), ...options });
+  let cleanup = null;
+  let alive = true;
+  const ready = guard(async () => {
+    cleanup = await def.pill({ el, config, minimized, open, openSettings: () => openWidgetSettings(id), focusMode });
+    if (!alive) cleanup();
+  });
+  document.querySelector('#toolbar').prepend(el);
+  pill = { id, el, json, ready, destroy: () => { alive = false; el.remove(); cleanup?.(); } };
+}
+
+/** Both change the board and return the element that is there afterwards. from: what a click opens again. */
+async function toPill(id, from) {
+  await store.update((s) => { if (s.widgets[id]) s.widgets[id].minimized = from; });
+  await pill?.ready;
+  return pill?.el;
+}
+async function fromPill(id) {
+  await store.update((s) => { if (s.widgets[id]) delete s.widgets[id].minimized; });
+  const entry = mounted.get(id);
+  await entry?.ready;
+  position();
+  entry?.el.scrollIntoView({ block: 'nearest' });
+  return entry?.el;
+}
+async function minimize(id) {
+  let target;
+  await morph(mounted.get(id)?.el, async () => (target = await toPill(id, 'widget')), { glide: true });
+  target?.querySelector('.focus-target')?.focus({ preventScroll: true, focusVisible: false });
 }
 
 /* ---------- Board ---------- */
@@ -228,7 +279,8 @@ function sync() {
   }
 
   if (!preview) board.dataset.columns = visibleCount();
-  items.filter((o) => widgets[o.id]).forEach(({ id }, index) => {
+  showPill(items.flatMap((o) => widgets[o.id] ?? []));
+  items.filter((o) => widgets[o.id] && !widgets[o.id].minimized).forEach(({ id }, index) => {
     if (!mounted.has(id)) mounted.set(id, mount(widgets[id]));
     const { el } = mounted.get(id);
     if (board.children[index] !== el) board.insertBefore(el, board.children[index] ?? null);
@@ -272,6 +324,7 @@ const switchProfile = (id) => guard(() => store.switchTo(id));
 
 /** Brings a widget into view, also from another profile. line: the one to show in a note. */
 async function showWidget(id, profileId, line) {
+  leaveFocus();
   if (!mounted.has(id)) await store.switchTo(profileId);
   if (!mounted.has(id)) return;
   if (store.getState().widgets[id].collapsed) await store.update((s) => { s.widgets[id].collapsed = false; });
@@ -327,6 +380,7 @@ document.addEventListener('keydown', (event) => {
   if (profiles.length < 2 || !chosen) return;
   event.preventDefault();
   document.querySelectorAll('.menu:popover-open').forEach((menu) => menu.hidePopover());
+  leaveFocus();
   switchProfile(chosen.id);
 });
 
@@ -704,13 +758,15 @@ async function showReminder() {
   const old = document.querySelector('#backup-reminder');
   if (!text) old?.remove();
   if (!text || old) return;
-  document.querySelector('#toolbar').prepend(h('div', { id: 'backup-reminder', role: 'status' },
+  const reminder = h('div', { id: 'backup-reminder', role: 'status' },
     icon('info'), h('span', { class: 'label', 'data-tip': true }, text),
     h('button', { type: 'button', onclick: () => guard(exportFile) }, t('backupNow')),
     iconButton('close', t('backupLater'), () => guard(async () => {
       await postpone();
       toast(t('backupPostponed'), { label: t('backupOff'), run: () => store.setReminder(0) });
-    }))));
+    })));
+  if (pill) pill.el.after(reminder);
+  else document.querySelector('#toolbar').prepend(reminder);
 }
 
 function buildToolbar() {
@@ -727,7 +783,7 @@ function buildToolbar() {
   });
   document.querySelector('#toolbar').append(
     h('button', { type: 'button', class: 'button', id: 'profile-button', popovertarget: 'profile-menu', hidden: true }),
-    h('button', { type: 'button', class: 'button', popovertarget: 'add-menu' }, icon('plus'), t('addWidget')),
+    iconButton('plus', t('addWidget'), null, { popovertarget: 'add-menu' }),
     iconButton('settings', t('boardSettings'), () => guard(() => openBoardSettings())),
     menu, profiles);
 }

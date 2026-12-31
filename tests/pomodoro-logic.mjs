@@ -1,6 +1,6 @@
 import { ok } from './helpers.mjs';
 import * as p from '../lib/pomodoro.js';
-import { makeSound } from '../lib/sounds.js';
+import { makeNoise } from '../lib/noise.js';
 
 const MINUTE = 60000;
 const fresh = (plan) => p.normalize({ plan });
@@ -53,12 +53,12 @@ p.toggleSound(s, 'sea');
 same(s.sound, null, 'and once more turns it off');
 same(p.normalize({ phase: 'x', sound: '../a', volume: 7, endsAt: 'a' }).phase, 'focus', 'broken data survives');
 
-for (const name of p.SOUNDS) {
-  const [left, right] = makeSound(name, 24000);
+{
+  const [left, right] = makeNoise(24000);
   const rms = Math.sqrt(left.reduce((sum, x) => sum + x * x, 0) / left.length);
   const peak = left.reduce((max, x) => Math.max(max, Math.abs(x)), 0);
   const biggest = left.reduce((max, x, i) => (i ? Math.max(max, Math.abs(x - left[i - 1])) : 0), 0);
-  ok(rms > 0.08 && rms < 0.14 && peak < 0.9 && !left.some(Number.isNaN), `${name}: level`, `${rms} ${peak}`);
-  ok(Math.abs(left[0] - left.at(-1)) <= biggest, `${name}: no jump where the loop starts again`);
-  ok(left.some((x, i) => Math.abs(x - right[i]) > 0.01), `${name}: stereo`);
+  ok(rms > 0.08 && rms < 0.14 && peak < 0.9 && !left.some(Number.isNaN), 'noise: level', `${rms} ${peak}`);
+  ok(Math.abs(left[0] - left.at(-1)) <= biggest, 'noise: no jump where the loop starts again');
+  ok(left.some((x, i) => Math.abs(x - right[i]) > 0.01), 'noise: stereo');
 }

@@ -37,7 +37,9 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 • Kalender: Sieh deine nächsten Termine aus Google Kalender oder anderen Kalendern mit iCal-Link, als Liste und in einer kleinen Monatsansicht.
 
-• Pomodoro, Feeds & Wetter: Bleib fokussiert mit dem integrierten Pomodoro-Timer (inkl. Hintergrundgeräuschen), lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Wetter (Open-Meteo) und Suche im Blick.
+• Pomodoro mit Fokusmodus: Blende alles außer dem Timer aus und arbeite zu Regen, Meeresrauschen oder Kaminfeuer. Für nebenbei schrumpft der Timer zu einer kleinen Anzeige am oberen Rand.
+
+• Feeds & Wetter: Lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Wetter (Open-Meteo) und Suche im Blick.
 
 🔒 Fokus auf Geschwindigkeit & Privatsphäre:
 
@@ -77,7 +79,9 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 • Calendar: See your upcoming events from Google Calendar or other calendars with an iCal link, as a list and in a small month view.
 
-• Pomodoro, Feeds & Weather: Stay focused with a built-in Pomodoro timer (with ambient sounds), follow RSS/Atom feeds chronologically, and keep the time, current weather (Open-Meteo), and search at hand.
+• Pomodoro with Focus Mode: Hide everything but the timer and work to the sound of rain, waves, or a fire. When you only need a glance, the timer shrinks to a small display at the top.
+
+• Feeds & Weather: Follow RSS/Atom feeds chronologically and keep the time, current weather (Open-Meteo), and search at hand.
 
 🔒 Fast & Privacy-First:
 

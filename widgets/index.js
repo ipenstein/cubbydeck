@@ -9,6 +9,9 @@
  *                     options (select), min and max (number) }
  * shareable           true if the content is the same everywhere, e.g. medication: profiles then share one widget
  * confirmRemove       message key of a question asked before the widget and its content are deleted
+ * pill(ctx)           shows the widget minimized in the toolbar, may be missing. Fills ctx.el and gets ctx.config,
+ *                     ctx.minimized ('widget' or 'focus', what it was before), ctx.open(), ctx.openSettings()
+ *                     and ctx.focusMode(options)
  * render(ctx)         fills ctx.body, may return a cleanup function
  *
  * ctx.id                   id of this widget
@@ -17,6 +20,8 @@
  * ctx.setTitle(text)       title shown while the user hasn't set one
  * ctx.setActions(...els)   extra buttons in the header
  * ctx.openSettings()       opens the settings of this widget
+ * ctx.minimize()           minimizes a widget that has a pill
+ * ctx.focusMode(options)   shows something in the middle of the window instead of the board, see focus-mode.js
  */
 import bookmarks from './bookmarks.js';
 import search from './search.js';

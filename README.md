@@ -28,7 +28,7 @@ After changing the code, click the reload button of the extension on `chrome://e
 - To add a type of widget, create a module in `widgets/` and list it in `widgets/index.js`, which describes the interface.
 - Alt+K searches bookmarks, notes and snippets of all profiles (`quick-search.js`, `lib/find.js`). It is a shortcut of the browser, so it also works on other pages.
 - Calendars are read from iCal links (`lib/calendars.js`). `lib/ical.js` works out repeated events and time zones. It is read-only and has no logins.
-- The pomodoro timer runs in `background.js`. The sounds are computed in `lib/sounds.js` and played by `audio.html`, there are no audio files.
+- The pomodoro timer runs in `background.js`. `audio.html` plays the sounds, recordings in the public domain (`sounds/README.md`) and computed noise. The focus mode (`focus-mode.js`) shows only the timer and blurs the background.
 - Texts are in `_locales/en` and `_locales/de`.
 - The weather comes from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use only). It receives the search text and coordinates rounded to about 1 km, and only if you choose a place.
 

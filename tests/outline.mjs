@@ -15,7 +15,7 @@ await step('follows the surface', async () => {
     .map((x) => Object.values(x.getBoundingClientRect().toJSON()).join()).join('|')).join('\n'));
   const before = await sizes();
   await p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
-  await settingsTab(p, 'Widgets');
+  await settingsTab(p, 'Aussehen');
   const surface = dialog.getByRole('combobox', { name: /^Hintergrund der Widgets/ });
   ok((await surface.locator('option').evaluateAll((all) => all.map((o) => o.value))).join() === 'mica,paper', 'two surfaces');
   const cover = dialog.getByRole('slider', { name: /^Deckkraft/ });
