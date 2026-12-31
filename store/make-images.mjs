@@ -225,33 +225,27 @@ if (what === 'art') {
     { id: 's2', title: L('Gruß', 'Sign-off'), text: L('Viele Grüße und einen schönen Tag', 'Kind regards and have a nice day') },
     { id: 's3', title: L('Kundennummer', 'Customer number'), text: '0000', hidden: true }] };
 
-  await show(1, { surface: 'mica', background: 'image' }, [
+  await show(1, { surface: 'mica', accent: 'violet', background: 'image' }, [
     [clock, ['search', {}], ['notes', { markdown: true }, shopping]],
     [bar, ['feeds', { count: 4 }, feedData]],
-    [folder(0), folder(1), folder(2)]], 'light', undefined, { folderPaths, feeds, wallpaper: 'mountains', split: true });
-  await show(2, { surface: 'mica', backgroundColor: '#5b4a8a' }, [
+    [folder(0), folder(1), folder(2)]], 'light', undefined, { folderPaths, feeds, wallpaper: 'reflection', split: true });
+  await show(2, { surface: 'mica', accent: 'violet', background: 'image' }, [[['pomodoro', {}], clock], [bar], [folder(0), folder(1)]], 'dark', async () => {
+    await p.getByRole('button', { name: L('Fokusmodus', 'Focus mode') }).click();
+    await p.waitForTimeout(900);
+    await p.mouse.move(640, 790);
+    await p.evaluate(() => document.activeElement.blur());
+  }, { folderPaths, wallpaper: 'reflection', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'forest', muted: false } });
+  await show(3, { surface: 'mica', backgroundColor: '#5b4a8a' }, [
     [['feeds', { count: 10 }, feedData]],
     [['parking', {}, parked]],
     [clock, ['calendar', { days: 2 }, calendarData]]], 'dark', async () => {
     await p.bringToFront();
     await p.waitForTimeout(500);
   }, { folderPaths, feeds, calendars, tabs: true });
-  await show(3, { surface: 'mica', background: 'image' }, [
+  await show(4, { surface: 'mica', background: 'image' }, [
     [['medication', {}, meds], ['search', {}]],
     [['pomodoro', {}], folder(0), folder(1)],
     [clock, ['notes', { markdown: true }, shopping], folder(2)]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
-  await show(4, { surface: 'mica', textSize: 'small', backgroundColor: '#24506e' }, [
-    [['tools', { }]], [['tools', {}]], [['tools', {}]]], 'dark', async () => {
-    const tools = p.locator('.type-tools');
-    const pick = (i, name) => tools.nth(i).getByRole('tab', { name, exact: true }).click();
-    await pick(0, 'JSON');
-    await tools.nth(0).locator('textarea').fill('{"name":"CubbyDeck","widgets":10}');
-    await tools.nth(0).getByRole('button', { name: L('Formatieren', 'Format') }).click();
-    await pick(1, L('Kontrast', 'Contrast'));
-    await pick(2, 'Generator');
-    await p.mouse.move(640, 3);
-    await p.evaluate(() => document.activeElement.blur());
-  }, { folderPaths });
   await show(5, { surface: 'paper', background: 'image' }, [
     [clock, ['snippets', {}, snippets], folder(0)],
     [bar, ['notes', { markdown: true }, shopping]],
