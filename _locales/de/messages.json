@@ -205,10 +205,10 @@
     "message": "Notizen"
   },
   "widgetNotesShort": {
-    "message": "Gedanken und Listen festhalten, auch mit Markdown."
+    "message": "Gedanken und Listen festhalten, auch auf mehreren Zetteln."
   },
   "widgetNotesLong": {
-    "message": "Klicke in die Notiz und schreibe los, gespeichert wird von selbst. Mit Markdown werden daraus Überschriften, Listen und Aufgaben zum Abhaken."
+    "message": "Klicke in die Notiz und schreibe los, gespeichert wird von selbst. Über das Plus legst du weitere Notizen an, die sich stapeln. Jede kann einen Titel und eine Farbe haben. Ziehe Notizen in ein anderes Notizen-Widget oder auf eine freie Stelle."
   },
   "folder": {
     "message": "Ordner"
@@ -308,9 +308,6 @@
   },
   "markdown": {
     "message": "Markdown formatieren"
-  },
-  "notesPlaceholderMarkdown": {
-    "message": "Notiz schreiben, auch mit Markdown …"
   },
   "noteView": {
     "message": "Notiz, Eingabetaste zum Bearbeiten"
@@ -2424,6 +2421,85 @@
   },
   "timerAt": {
     "message": "$P1$ Uhr",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteAdd": {
+    "message": "Neue Notiz"
+  },
+  "noteNew": {
+    "message": "Leere Notiz"
+  },
+  "noteDelete": {
+    "message": "Notiz löschen"
+  },
+  "noteColor": {
+    "message": "Farbe der Notiz"
+  },
+  "noteNoColor": {
+    "message": "Ohne Farbe"
+  },
+  "cheatIntro": {
+    "message": "Schreib los oder nutze Markdown:"
+  },
+  "cheatHeading": {
+    "message": "Überschrift, ## für kleinere"
+  },
+  "cheatHeadingSample": {
+    "message": "Titel"
+  },
+  "cheatList": {
+    "message": "Liste, 1. mit Nummern"
+  },
+  "cheatListSample": {
+    "message": "Punkt"
+  },
+  "cheatTask": {
+    "message": "Aufgabe zum Abhaken"
+  },
+  "cheatTaskSample": {
+    "message": "Text"
+  },
+  "cheatBold": {
+    "message": "Fett, auch mit Strg+B"
+  },
+  "cheatBoldSample": {
+    "message": "fett"
+  },
+  "cheatItalic": {
+    "message": "Kursiv, auch mit Strg+I"
+  },
+  "cheatItalicSample": {
+    "message": "kursiv"
+  },
+  "cheatCode": {
+    "message": "Code, ``` für mehrere Zeilen"
+  },
+  "cheatCodeSample": {
+    "message": "Code"
+  },
+  "cheatQuote": {
+    "message": "Zitat"
+  },
+  "cheatQuoteSample": {
+    "message": "Text"
+  },
+  "noteMoved": {
+    "message": "„$P1$“ verschoben",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteJoined": {
+    "message": "Notiz in den Stapel gelegt"
+  },
+  "notesJoined": {
+    "message": "$P1$ Notizen in den Stapel gelegt",
     "placeholders": {
       "p1": {
         "content": "$1"

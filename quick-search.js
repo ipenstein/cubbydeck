@@ -1,6 +1,7 @@
 import { h, t, icon } from './lib/dom.js';
 import { faviconUrl, nameOf } from './lib/bookmarks.js';
 import { readKept, upcoming } from './lib/calendars.js';
+import { nameOf as nameOfNote, parse as notesOf } from './lib/notes.js';
 import { best, excerpt, marked, wordsOf } from './lib/find.js';
 import { isPage, openTabs } from './lib/links.js';
 import { guard, toast } from './lib/ui.js';
@@ -41,8 +42,13 @@ async function readWidgets() {
       if (error instanceof LockedError) continue;
       throw error;
     }
-    if (widget.type === 'notes' && typeof content === 'string' && content.trim()) {
-      items.push({ kind: 'note', title: widget.title, text: content, id: widget.id, profile });
+    if (widget.type === 'notes') {
+      const all = notesOf(content);
+      for (const note of all) {
+        if (!note.text.trim() && !note.title) continue;
+        const about = [all.length > 1 ? nameOfNote(note) : note.title, widget.title || t('widgetNotes')].filter(Boolean).join(' · ');
+        items.push({ kind: 'note', title: [note.title, widget.title].filter(Boolean).join(' '), text: note.text, about, id: widget.id, note: note.id, profile });
+      }
     }
     if (widget.type === 'calendar') for (const x of calendarsOf(content)) if (!x.hidden) calendars.set(x.url, x);
     if (widget.type === 'snippets') {
@@ -72,7 +78,7 @@ function dateOf({ whole, at }) {
 
 let dialog = null;
 
-/** showWidget(id, profileId, line) brings a widget into view. A second call closes the box. */
+/** showWidget(id, profileId, line, note) brings a widget into view. A second call closes the box. */
 export function quickSearch(showWidget) {
   if (dialog?.open) {
     dialog.close();
@@ -136,10 +142,10 @@ export function quickSearch(showWidget) {
         await navigator.clipboard.writeText(copy);
         toast(t('snippetCopied', title));
       }),
-    note: ({ title, text: content, id, profile }) => {
+    note: ({ title, text: content, about, id, note, profile }) => {
       const { line, text: part } = excerpt(content, words);
-      const place = [title || t('widgetNotes'), !profile.current && profile.name].filter(Boolean).join(' · ');
-      return option(icon('note'), text(part), text(place), t('quickShow'), () => showWidget(id, profile.id, line));
+      const place = [about, !profile.current && profile.name].filter(Boolean).join(' · ');
+      return option(icon('note'), text(part || title), text(place), t('quickShow'), () => showWidget(id, profile.id, line, note));
     },
     event: ({ title, event }) => option(
       icon('calendar'), text(title), [dateOf(event), event.place && ' · ', ...text(event.place)], t('quickShow'), () => showEvent(event, event.first)),

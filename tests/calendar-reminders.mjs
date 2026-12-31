@@ -95,6 +95,7 @@ await step('moved events, without an open board', async () => {
   await wake('calendar-refresh');
   await wait(1500);
   ok(requests === before + 1, 'the background loads them again');
+  for (let i = 0; i < 40 && (await spied()).length < 2; i += 1) await wait(100);
   const last = (await spied()).at(-1);
   ok((await spied()).length === 2 && last.title === 'Später' && last.buttons?.[0].title === 'Videokonferenz öffnen', 'reminds at the new time', JSON.stringify(last));
   const [id] = (await shown()).slice(-1);

@@ -23,7 +23,7 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 • Kleine Entwicklerwerkzeuge: Formatiere JSON, prüfe den Kontrast zweier Farben oder erzeuge ein sicheres Passwort, ohne dafür eine andere Seite zu öffnen.
 
-• Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
+• Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest und stapele mehrere farbige Notizen in einem Widget.
 
 • Textbausteine: Bewahre häufig gebrauchte Texte auf und kopiere sie mit einem Klick.
 
@@ -65,7 +65,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 • Small Developer Tools: Format JSON, check the contrast of two colors, or generate a strong password without opening another site.
 
-• Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
+• Markdown Notes: Capture quick thoughts, snippets, or to-dos, and stack several colored notes in one widget.
 
 • Snippets: Keep texts you often need and copy them with one click.
 

@@ -68,6 +68,7 @@ async function arrangeBoard() {
   const list = (title) => ofFolder.get(title);
   const bar = widgets.find((w) => w.config.view === 'tiles').id;
   board.widgets = Object.fromEntries(widgets.map((w) => [w.id, w]));
+  board.widgets[type('notes')].header = true; // its buttons are always there then
   const [profile] = board.profiles;
   profile.layouts = {
     3: [

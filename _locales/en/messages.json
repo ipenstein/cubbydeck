@@ -205,10 +205,10 @@
     "message": "Notes"
   },
   "widgetNotesShort": {
-    "message": "Write down thoughts and lists, with Markdown too."
+    "message": "Keep thoughts and lists, on several sheets if you like."
   },
   "widgetNotesLong": {
-    "message": "Click into the note and start writing, it is saved by itself. Markdown turns it into headings, lists and tasks to check off."
+    "message": "Click the note and start writing, it is saved automatically. The plus adds more notes, which form a stack. Each can have a title and a color. Drag notes to another notes widget or to a free spot."
   },
   "folder": {
     "message": "Folder"
@@ -308,9 +308,6 @@
   },
   "markdown": {
     "message": "Format Markdown"
-  },
-  "notesPlaceholderMarkdown": {
-    "message": "Write a note, Markdown works too…"
   },
   "noteView": {
     "message": "Note, press Enter to edit"
@@ -2424,6 +2421,85 @@
   },
   "timerAt": {
     "message": "$P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteAdd": {
+    "message": "New note"
+  },
+  "noteNew": {
+    "message": "Empty note"
+  },
+  "noteDelete": {
+    "message": "Delete note"
+  },
+  "noteColor": {
+    "message": "Color of the note"
+  },
+  "noteNoColor": {
+    "message": "No color"
+  },
+  "cheatIntro": {
+    "message": "Start writing or use Markdown:"
+  },
+  "cheatHeading": {
+    "message": "Heading, ## for smaller ones"
+  },
+  "cheatHeadingSample": {
+    "message": "Title"
+  },
+  "cheatList": {
+    "message": "List, 1. with numbers"
+  },
+  "cheatListSample": {
+    "message": "Item"
+  },
+  "cheatTask": {
+    "message": "Task to check off"
+  },
+  "cheatTaskSample": {
+    "message": "Text"
+  },
+  "cheatBold": {
+    "message": "Bold, also with Ctrl+B"
+  },
+  "cheatBoldSample": {
+    "message": "bold"
+  },
+  "cheatItalic": {
+    "message": "Italic, also with Ctrl+I"
+  },
+  "cheatItalicSample": {
+    "message": "italic"
+  },
+  "cheatCode": {
+    "message": "Code, ``` for several lines"
+  },
+  "cheatCodeSample": {
+    "message": "code"
+  },
+  "cheatQuote": {
+    "message": "Quote"
+  },
+  "cheatQuoteSample": {
+    "message": "Text"
+  },
+  "noteMoved": {
+    "message": "“$P1$” moved",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteJoined": {
+    "message": "Note added to the stack"
+  },
+  "notesJoined": {
+    "message": "$P1$ notes added to the stack",
     "placeholders": {
       "p1": {
         "content": "$1"

@@ -79,6 +79,21 @@ await step('editing', async () => {
   ok((await text.inputValue()) !== '- eins\n- zwei\n3. drei\n4. vier', 'undo works');
 });
 
+await step('shortcuts', async () => {
+  await write('');
+  await text.click();
+  await p.keyboard.type('sehr wichtig');
+  await p.keyboard.press('Control+Shift+ArrowLeft');
+  await p.keyboard.press('Control+b');
+  ok((await text.inputValue()) === 'sehr **wichtig**', 'bold', await text.inputValue());
+  await p.keyboard.press('Control+i');
+  ok((await text.inputValue()) === 'sehr ***wichtig***', 'and italic', await text.inputValue());
+  await p.keyboard.press('Control+b');
+  ok((await text.inputValue()) === 'sehr *wichtig*', 'not bold', await text.inputValue());
+  await p.keyboard.press('Control+i');
+  ok((await text.inputValue()) === 'sehr wichtig', 'plain again', await text.inputValue());
+});
+
 await step('other tab', async () => {
   await write('hier');
   const other = await ctx.newPage();
@@ -91,11 +106,15 @@ await step('other tab', async () => {
 });
 
 await step('plain text', async () => {
-  await widget.getByRole('button', { name: 'Widget einstellen' }).click();
-  await p.locator('dialog[open]').getByLabel('Markdown formatieren').uncheck();
-  await p.locator('dialog[open]').getByRole('button', { name: 'Speichern' }).click();
+  const toggle = widget.getByRole('button', { name: 'Markdown formatieren' });
+  await toggle.click();
   await p.waitForTimeout(300);
   ok((await text.isVisible()) && (await text.inputValue()) === 'hier und **dort**', 'can be turned off');
+  ok(/mono/i.test(await text.evaluate((el) => getComputedStyle(el).fontFamily)) && await toggle.getAttribute('aria-pressed') === 'false', 'monospaced');
+  await p.reload();
+  await text.waitFor();
+  await toggle.click();
+  ok(await view.isVisible(), 'and on again after a reload');
   ok((await overlaps(p)) === 0, 'no overlaps');
 });
 

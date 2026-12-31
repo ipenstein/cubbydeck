@@ -14,12 +14,15 @@
  *                     and ctx.focusMode(options)
  * render(ctx)         fills ctx.body, may return a cleanup function
  *
+ * Fields with hidden: true are kept, but not shown in the settings.
+ *
  * ctx.id                   id of this widget
  * ctx.config               the settings from "fields"
  * ctx.data                 content of this widget: get(), set(value), onChange(fn)
  * ctx.setTitle(text)       title shown while the user hasn't set one
  * ctx.setActions(...els)   extra buttons in the header
  * ctx.openSettings()       opens the settings of this widget
+ * ctx.board                board.add(type, content, point) adds another widget, board.showSpot(point) shows where
  * ctx.minimize()           minimizes a widget that has a pill
  * ctx.focusMode(options)   shows something in the middle of the window instead of the board, see focus-mode.js
  */
