@@ -56,10 +56,10 @@
     "message": "Widget background"
   },
   "surfaceMica": {
-    "message": "Mica, translucent"
+    "message": "Mica"
   },
   "surfacePaper": {
-    "message": "Paper, warm"
+    "message": "Paper"
   },
   "background": {
     "message": "Page background"
@@ -2336,5 +2336,11 @@
   },
   "popupTitle": {
     "message": "Add this page"
+  },
+  "tint": {
+    "message": "Tint of the widgets"
+  },
+  "tintAccent": {
+    "message": "Like the accent color"
   }
 }

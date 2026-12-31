@@ -161,8 +161,8 @@ body { --blurred: var(--blurred-light, none); }
 :root[data-theme="dark"] > body { --blurred: var(--blurred-dark, none); }
 
 [data-surface="mica"] {
-  /* A touch of the accent color at a fixed lightness */
-  --panel: light-dark(oklch(from var(--accent-fill) .981 calc(c * .13) h), oklch(from var(--accent-fill) .27 calc(c * .24) h));
+  /* A touch of the accent or another chosen color at a fixed lightness */
+  --panel: light-dark(oklch(from var(--tint) .981 calc(c * .13) h), oklch(from var(--tint) .27 calc(c * .24) h));
   --raised: color-mix(in oklab, var(--text) 7%, var(--panel));
   --line: color-mix(in oklab, var(--text) 17%, var(--panel));
   --edge: light-dark(rgb(0 0 0 / .12), rgb(255 255 255 / .14));
@@ -699,6 +699,8 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .color-button:hover { background-color: var(--raised); }
 .color-palette { position: fixed; inset: auto; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--panel); box-shadow: var(--shadow-menu); }
 .color-palette:popover-open { display: grid; grid-template-columns: repeat(7, 28px); gap: 10px; }
+.color-palette > label { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.with-tint { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
 .color-palette:not(.placed) { visibility: hidden; }
 .color-palette input { appearance: none; width: 28px; height: 28px; margin: 0; border-radius: 50%; background: var(--color); cursor: pointer; }
 .color-palette input:checked { outline: 2px solid var(--text); outline-offset: 2px; }

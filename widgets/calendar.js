@@ -1,5 +1,6 @@
 import { h, t, icon, iconButton, field, checkbox } from '../lib/dom.js';
 import { ACCENTS, swatchOf as colorOf } from '../lib/accent.js';
+import { colorPicker } from '../lib/color-picker.js';
 import { addDays, toDate, toDay, weekOf } from '../lib/days.js';
 import { askAccess, FeedError, hasAccess } from '../lib/remote.js';
 import { formDialog, FormError, guard, toast } from '../lib/ui.js';
@@ -11,7 +12,6 @@ const lang = chrome.i18n.getUILanguage();
 const CHECK_EVERY = 5 * 60000; // ms
 const MAX_DOTS = 3;
 const COLORS = ['blue', 'green', 'orange', 'purple', 'red', 'cyan', 'amber', 'pink', 'teal', 'iris', 'bronze', 'violet', 'apricot', 'gray'];
-const colorName = (name) => t(`accent${name[0].toUpperCase()}${name.slice(1)}`);
 
 const today = () => toDay(new Date());
 const format = (date, options) => new Intl.DateTimeFormat(lang, options).format(date);
@@ -30,45 +30,6 @@ function normalize(raw) {
 
 /** Name to begin with. Google calls the main calendar like the address of its owner. */
 const firstName = (name, url) => (name.includes('@') ? t('calendarMine') : name.slice(0, 60) || new URL(url).hostname);
-
-/** Button in the current color that opens all others: { el, value }. */
-function colorPicker(name, color) {
-  const group = `color-${crypto.randomUUID()}`;
-  const button = h('button', { type: 'button', class: 'color-button' });
-  const show = (value) => {
-    button.style.setProperty('--color', colorOf(value));
-    button.setAttribute('aria-label', `${t('calendarColor', name)}: ${colorName(value)}`);
-    button.dataset.tip = colorName(value);
-  };
-  const inputs = Object.keys(ACCENTS).map((value) => {
-    const input = h('input', { type: 'radio', name: group, value, 'aria-label': colorName(value), 'data-tip': colorName(value) });
-    input.style.setProperty('--color', colorOf(value));
-    input.checked = value === color;
-    input.addEventListener('change', () => show(value));
-    return input;
-  });
-  const palette = h('div', { class: 'color-palette', popover: 'auto', role: 'radiogroup', 'aria-label': t('calendarColor', name) }, inputs);
-  // Arrow keys only try colors out, a click or Enter takes one.
-  palette.addEventListener('click', (event) => { if (event.target.matches('input') && event.detail) palette.hidePopover(); });
-  palette.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter') return;
-    event.preventDefault();
-    palette.hidePopover();
-  });
-  palette.addEventListener('toggle', (event) => {
-    if (event.newState !== 'open') return;
-    const box = button.getBoundingClientRect();
-    const below = box.bottom + 6 + palette.offsetHeight <= window.innerHeight - 8;
-    palette.style.top = `${below ? box.bottom + 6 : Math.max(8, box.top - 6 - palette.offsetHeight)}px`;
-    palette.style.left = `${Math.max(8, Math.min(box.left, document.documentElement.clientWidth - palette.offsetWidth - 8))}px`;
-    palette.classList.add('placed');
-    inputs.find((x) => x.checked).focus({ focusVisible: false });
-  });
-  palette.addEventListener('beforetoggle', () => palette.classList.remove('placed'));
-  button.popoverTargetElement = palette;
-  show(color);
-  return { el: h('span', { class: 'color-picker' }, button, palette), get value() { return inputs.find((x) => x.checked).value; } };
-}
 
 /** Text with its web addresses as links. */
 const withLinks = (text) => text.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)])/).map((part, i) => (i % 2
@@ -188,7 +149,7 @@ export default {
     function manage() {
       const colors = {}; // url -> picker
       const rows = h('div', { class: 'calendar-rows' }, list.map(({ url, name, color, hidden }) => {
-        colors[url] = colorPicker(name, color);
+        colors[url] = colorPicker(t('calendarColor', name), color);
         const row = h('div', { dataset: { url } },
           colors[url].el, h('input', { type: 'text', value: name, 'aria-label': t('calendarNameOf', name) }),
           iconButton('close', t('feedRemove', name), () => row.remove()), checkbox(t('calendarVisible'), !hidden).el);

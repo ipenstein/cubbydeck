@@ -143,6 +143,42 @@ await step('tints the widgets a little', async () => {
   await set({ surface: 'mica' });
 });
 
+await step('tint of its own', async () => {
+  const tint = () => p.evaluate(() => document.documentElement.style.getPropertyValue('--tint'));
+  await set({ accent: 'apricot', surface: 'mica', tint: undefined });
+  ok(await tint() === (await vars()).split('|')[1], 'like the accent by default');
+  await p.locator('#toolbar').getByRole('button', { name: 'Einstellungen' }).click();
+  const button = dialog.locator('.with-tint .color-button');
+  const palette = dialog.locator('.color-palette:popover-open');
+  ok(await button.getAttribute('aria-label') === 'Tönung der Widgets: Wie die Akzentfarbe', 'says what it is for', await button.getAttribute('aria-label'));
+  const height = (await dialog.boundingBox()).height;
+  await button.click();
+  await palette.waitFor();
+  ok(await palette.getByRole('radio').count() === 15 && await palette.getByRole('radio').first().isChecked(), 'all colors and the accent', String(await palette.getByRole('radio').count()));
+  const [box, outer] = [await palette.boundingBox(), p.viewportSize()];
+  ok(box.x >= 0 && box.x + box.width <= outer.width && box.y + box.height <= outer.height, 'inside the window');
+  await palette.getByRole('radio', { name: 'Violett' }).click();
+  await p.waitForTimeout(250);
+  ok(await tint() === '#6e56cf' && (await vars()).includes('#e0a676') && await palette.count() === 0, 'shown at once, buttons keep the accent', await tint());
+  await button.click();
+  await palette.getByText('Wie die Akzentfarbe').click();
+  await p.waitForTimeout(250);
+  ok(await tint() !== '#6e56cf' && await palette.count() === 0, 'and back by clicking the text');
+  await button.click();
+  await palette.getByRole('radio', { name: 'Blau' }).click();
+  await dialog.getByLabel('Hintergrund der Widgets').selectOption('paper');
+  ok(!await button.isVisible(), 'not for paper');
+  await dialog.getByLabel('Hintergrund der Widgets').selectOption('mica');
+  ok((await dialog.boundingBox()).height === height, 'the dialog keeps its height');
+  await dialog.getByRole('button', { name: 'Speichern' }).click();
+  await p.waitForTimeout(300);
+  await p.reload();
+  await p.locator('.widget').first().waitFor();
+  await p.waitForTimeout(400);
+  ok(await tint() === '#0076d4' && (await vars()).includes('#e0a676'), 'stays after saving', await tint());
+  await set({ tint: 'accent' });
+});
+
 await step('readable', async () => {
   const names = await p.evaluate(async () => Object.keys((await import(chrome.runtime.getURL('/lib/accent.js'))).ACCENTS));
   /** Contrast of the accent on a widget and of the text on a button. The widget lies on the least favorable background. */
@@ -170,6 +206,16 @@ await step('readable', async () => {
       if (text < 4.5 || button < 4.45) bad.push(`${name} ${text.toFixed(1)} ${button.toFixed(1)}`);
     };
     for (const accent of names) { await set({ accent }); await check(accent); }
+    // Every accent on widgets tinted with any other color, set directly as this is a lot
+    for (const accent of names) {
+      for (const tint of names) {
+        await p.evaluate(async ([a, b]) => {
+          const { accentStyle } = await import(chrome.runtime.getURL('/lib/accent.js'));
+          for (const [name, value] of Object.entries(accentStyle(a, '', 'mica', b))) document.documentElement.style.setProperty(name, value);
+        }, [accent, tint]);
+        await check(`${accent} on ${tint}`);
+      }
+    }
     for (let h = 0; h < 360; h += 30) {
       const backgroundColor = await p.evaluate((x) => {
         const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');

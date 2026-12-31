@@ -9,6 +9,7 @@
   --muted: light-dark(#56635f, #a3b0ac);
   --accent: light-dark(#12737a, #63c3c6);
   --accent-fill: #12737a;
+  --tint: var(--accent-fill); /* what mica takes on */
   --on-accent: #ffffff;
   --danger: light-dark(#a92f27, #ff9d93);
   --good: light-dark(#23672b, #8fd694);

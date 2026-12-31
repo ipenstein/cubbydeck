@@ -56,10 +56,10 @@
     "message": "Hintergrund der Widgets"
   },
   "surfaceMica": {
-    "message": "Mica, durchscheinend"
+    "message": "Mica"
   },
   "surfacePaper": {
-    "message": "Papier, warm"
+    "message": "Papier"
   },
   "background": {
     "message": "Hintergrund der Seite"
@@ -2336,5 +2336,11 @@
   },
   "popupTitle": {
     "message": "Seite hinzufügen"
+  },
+  "tint": {
+    "message": "Tönung der Widgets"
+  },
+  "tintAccent": {
+    "message": "Wie die Akzentfarbe"
   }
 }

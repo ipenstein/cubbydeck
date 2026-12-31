@@ -385,7 +385,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 async function applyBackground() {
-  const { accent, background, backgroundColor, gradient, surface } = store.getState().settings;
+  const { accent, background, backgroundColor, gradient, surface, tint } = store.getState().settings;
   const turn = applyBackground.turn = (applyBackground.turn ?? 0) + 1;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
   if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
@@ -406,7 +406,7 @@ async function applyBackground() {
   style.setProperty('--tone', tone);
   document.body.classList.toggle('toned', Boolean(tone) && surface === 'paper');
 
-  const colors = accentStyle(accent, background === 'color' ? colorTone(backgroundColor) : tone, surface);
+  const colors = accentStyle(accent, background === 'color' ? colorTone(backgroundColor) : tone, surface, tint);
   for (const [name, value] of Object.entries(colors)) document.documentElement.style.setProperty(name, value);
   if (!store.isTrial() && store.isLatest()) localStorage.setItem('accent', JSON.stringify(colors)); // for theme.js
 

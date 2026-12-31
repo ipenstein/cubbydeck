@@ -4,6 +4,7 @@ import { daysSinceExport, markSaved, wasProtected } from './lib/backup.js';
 import { lockText, PASSWORD_LENGTH, readLocked, unlock } from './lib/locked-file.js';
 import * as store from './lib/store.js';
 import { ACCENTS, swatchOf } from './lib/accent.js';
+import { colorPicker } from './lib/color-picker.js';
 
 const MAX_IMAGE_EDGE = 2560;
 
@@ -265,6 +266,7 @@ export async function openBoardSettings(tab) {
   const textSize = select([['small', t('textSmall')], ['medium', t('textMedium')], ['large', t('textLarge')]], settings.textSize);
   const accent = accentPicker();
   const surface = select([['mica', t('surfaceMica')], ['paper', t('surfacePaper')]], settings.surface);
+  const tint = colorPicker(t('tint'), settings.tint, { value: 'accent', label: t('tintAccent'), color: 'var(--accent-fill)' });
   const cover = h('input', { type: 'range', min: store.COVER.min, max: store.COVER.max, step: 5, value: settings.cover });
   const percent = h('output', {});
   const showPercent = () => { percent.textContent = `${cover.value} %`; };
@@ -279,6 +281,7 @@ export async function openBoardSettings(tab) {
   const showFields = () => {
     widthField.hidden = columns.value !== 'auto';
     coverField.hidden = surface.value !== 'mica';
+    tint.el.hidden = surface.value !== 'mica'; // paper has colors of its own
     colorField.hidden = background.value !== 'color';
     imageField.hidden = background.value !== 'image';
   };
@@ -292,6 +295,7 @@ export async function openBoardSettings(tab) {
     textSize.value = s.textSize;
     accent.set(s.accent);
     surface.value = s.surface;
+    tint.set(s.tint);
     cover.value = s.cover;
     showPercent();
     background.value = s.background;
@@ -340,7 +344,7 @@ export async function openBoardSettings(tab) {
     ['look', t('tabLook'), [
       h('div', { class: 'columns' }, field(t('theme'), theme), field(t('textSize'), textSize)),
       accent.el,
-      h('div', { class: 'columns' }, field(t('surface'), surface), coverField),
+      h('div', { class: 'columns' }, h('div', { class: 'with-tint' }, field(t('surface'), surface), tint.el), coverField),
       h('div', { class: 'columns' }, field(t('columns'), columns), widthField),
       field(t('background'), background), colorField, imageField, scope]], // last, as it can get longer
     ['profiles', t('tabProfiles'), [h('p', {}, t('profileIntro')), profiles.list, profiles.add, ownLookField]],
@@ -363,6 +367,7 @@ export async function openBoardSettings(tab) {
     textSize: textSize.value,
     accent: accent.value,
     surface: surface.value,
+    tint: tint.value,
     cover: cover.valueAsNumber,
     background: background.value,
     backgroundColor: color.input.value,
