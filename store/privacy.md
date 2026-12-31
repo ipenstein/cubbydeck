@@ -17,7 +17,7 @@ Everything is stored in your browser profile and stays there:
 - **Place for the weather**, if you choose one
 - **Medication data**, if you use that widget: medications, intake times, stock and the intakes you ticked off in the last 90 days. This is health data. The widget asks for your consent before you can enter anything.
 
-Contents of widgets, calendar events, medication data and the place are encrypted with AES-GCM (256 bits). The key is kept in the same browser profile, so someone with full access to your user account could still get to the data. Layout, settings, names of profiles and background images are not encrypted.
+Contents of widgets, timers, calendar events, medication data and the place are encrypted with AES-GCM (256 bits). The key is kept in the same browser profile, so someone with full access to your user account could still get to the data. Layout, settings, names of profiles and background images are not encrypted.
 
 Bookmarks remain in Chrome. CubbyDeck shows them and changes them only when you do so. If you have turned on Chrome sync, Google syncs bookmarks according to its own privacy policy.
 

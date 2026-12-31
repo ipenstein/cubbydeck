@@ -196,10 +196,10 @@
     "message": "Clock"
   },
   "widgetClockShort": {
-    "message": "Time and date, with the weather if you like."
+    "message": "Time, date and timers, with the weather if you like."
   },
   "widgetClockLong": {
-    "message": "Shows the time and date. Enter a place to add the current weather."
+    "message": "Shows the time and date. Enter a place to add the current weather. The timer button sets timers by minutes or time of day."
   },
   "widgetNotes": {
     "message": "Notes"
@@ -2379,5 +2379,55 @@
   },
   "quickEvents": {
     "message": "Events"
+  },
+  "timerNew": {
+    "message": "Set a timer"
+  },
+  "timerPlaceholder": {
+    "message": "e.g. 4 tea or 4:30 pm"
+  },
+  "timerMinutes": {
+    "message": "$P1$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timerHint": {
+    "message": "Minutes or a time of day, with a note if you like. Only rings while Chrome is running."
+  },
+  "timerInvalid": {
+    "message": "Enter minutes such as 10 or a time such as 4:30 pm."
+  },
+  "timerMore": {
+    "message": "$P1$ minutes more",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timerEnd": {
+    "message": "End"
+  },
+  "timerOver": {
+    "message": "Time is up"
+  },
+  "timerOverAt": {
+    "message": "Ended at $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timerAt": {
+    "message": "$P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -39,7 +39,7 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 • Pomodoro mit Fokusmodus: Blende alles außer dem Timer aus und arbeite zu Regen, Meeresrauschen oder Kaminfeuer. Für nebenbei schrumpft der Timer zu einer kleinen Anzeige am oberen Rand.
 
-• Feeds & Wetter: Lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Wetter (Open-Meteo) und Suche im Blick.
+• Feeds & Wetter: Lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Timer, Wetter (Open-Meteo) und Suche im Blick.
 
 🔒 Fokus auf Geschwindigkeit & Privatsphäre:
 
@@ -81,7 +81,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 • Pomodoro with Focus Mode: Hide everything but the timer and work to the sound of rain, waves, or a fire. When you only need a glance, the timer shrinks to a small display at the top.
 
-• Feeds & Weather: Follow RSS/Atom feeds chronologically and keep the time, current weather (Open-Meteo), and search at hand.
+• Feeds & Weather: Follow RSS/Atom feeds chronologically and keep the time, timers, current weather (Open-Meteo), and search at hand.
 
 🔒 Fast & Privacy-First:
 
@@ -106,9 +106,9 @@ CubbyDeck replaces the new tab page with a personal start page on which users ar
 | `favicon` | Shows the icons of bookmarks from the browser's own cache instead of requesting them from the web. |
 | `search` | The search widget runs searches with the default search engine the user has set in Chrome. |
 | `activeTab` | When the user clicks the extension icon, title and address of the current page fill in the form for a new bookmark. |
-| `alarms` | Ends the phases of the pomodoro timer when no board is open, and wakes the extension up for reminders of calendar events the user has turned on. |
-| `notifications` | Tells the user that a focus time or break has ended, and reminds of calendar events if the user has turned that on. |
-| `offscreen` | Plays the ambient sound and the bell of the pomodoro timer when no board is open. |
+| `alarms` | Ends the phases of the pomodoro timer and the timers of the clock when no board is open, and wakes the extension up for reminders of calendar events the user has turned on. |
+| `notifications` | Tells the user that a focus time, a break or a timer has ended, and reminds of calendar events if the user has turned that on. |
+| `offscreen` | Plays the ambient sound of the pomodoro timer and the bell of timers when no board is open. |
 | `tabs`, `tabGroups` (optional) | Only for the tab parking widget, requested there by a click. Reads titles, addresses and groups of open tabs to store them as a list and to restore them. |
 | Host permissions (optional) | Only for the feeds and calendar widgets. Requested for the single website whose RSS or Atom feed or iCal calendar the user adds, never for all websites. Used only to download the feed or calendar, or to find the feed on that site. |
 

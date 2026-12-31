@@ -1,5 +1,6 @@
 import { storeAllLate } from './lib/vault.js';
 import { startReminders } from './lib/reminders.js';
+import { startTimers } from './lib/timers.js';
 import { audibleSound, change, finish, onChange, read, reset, timeLeft } from './lib/pomodoro.js';
 
 /*
@@ -13,6 +14,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 startReminders();
+startTimers(() => sendToAudio({ ring: 'timer' }));
 
 const END = 'pomodoro-end';
 const MINUTE = 'pomodoro-minute';
@@ -41,7 +43,7 @@ async function sendToAudio(message) {
   if (!contexts.length) {
     if (!message.sound && !message.ring) return;
     opening ??= chrome.offscreen.createDocument({
-      url: 'audio.html', reasons: ['AUDIO_PLAYBACK'], justification: 'Ambient sound and bell of the pomodoro timer',
+      url: 'audio.html', reasons: ['AUDIO_PLAYBACK'], justification: 'Ambient sound of the pomodoro timer and the bell of timers',
     }).finally(() => { opening = null; });
     await opening;
   }

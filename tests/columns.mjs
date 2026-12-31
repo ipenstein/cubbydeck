@@ -24,7 +24,7 @@ await step('widths', async () => {
   ok(J(await size(1500)) === J(three), 'back to 3 unchanged');
   await size(2560);
   await p
-    .locator('.widget', { hasText: 'Notiz' })
+    .locator('.type-notes')
     .first()
     .locator('header')
     .dragTo(p.locator('#board'), { sourcePosition: { x: 80, y: 15 }, targetPosition: { x: 100, y: 500 } });
