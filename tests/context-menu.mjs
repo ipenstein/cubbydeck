@@ -40,7 +40,8 @@ await step('everywhere around the widgets', async () => {
     ok(await menu.isVisible(), name);
     await p.keyboard.press('Escape');
   }
-  await rightClick(1350, 30);
+  const plus = await p.locator('[popovertarget=add-menu]').boundingBox();
+  await rightClick(plus.x + 10, plus.y + 10);
   ok(!(await menu.isVisible()), 'not on the buttons');
   await p.keyboard.press('Escape');
   await rightClick(700, 30);

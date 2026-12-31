@@ -56,7 +56,7 @@ await step('leave', async () => {
   await wait();
   ok(await stage.count() === 0 && await board.isVisible(), 'so does the button');
   await enter();
-  await p.evaluate(() => { document.querySelector('.focus-leave').click(); document.querySelector('.focus-leave')?.click(); });
+  await p.evaluate(() => { const leave = () => document.querySelector('.focus-buttons button:last-child')?.click(); leave(); leave(); });
   await wait();
   ok(await stage.count() === 0, 'clicking twice does no harm');
 });

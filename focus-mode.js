@@ -4,44 +4,58 @@ import { guard } from './lib/ui.js';
 import * as store from './lib/store.js';
 
 /*
- * Shows one thing in the middle of the window while the board fades out and the background gets blurred. The widget it
- * comes from grows into it and shrinks back at the end, both with a view transition: the browser fades between two
- * pictures of the page, so nothing has to be drawn again and again.
+ * Shows one thing in the middle of the window while the board fades out and the background gets blurred. What it comes
+ * from grows into it and shrinks back at the end, both with a view transition: the browser fades between two pictures of
+ * the page, so nothing has to be drawn again and again.
  */
 let current = null; // { close }
 
 const page = document.documentElement;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Changes the page. The element from() turns into the one that to() returns afterwards. */
-async function morph(from, to, change) {
+/**
+ * Changes the page. An element turns into the one that change() returns afterwards. glide: the widgets on the board move
+ * to their new places, otherwise the board only fades.
+ */
+export async function morph(before, change, { glide = false } = {}) {
   if (still() || document.hidden || !document.startViewTransition) {
-    change();
+    await change();
     return;
   }
   const mark = (el, name) => { if (el) el.style.viewTransitionName = name; };
-  const before = from();
+  const markWidgets = (on) => {
+    if (glide) document.querySelectorAll('#board > .widget').forEach((el) => mark(el, on ? `widget-${el.dataset.id}` : ''));
+  };
+  markWidgets(true);
   mark(before, 'stage');
-  page.classList.add('changing-focus');
   let after;
-  const transition = document.startViewTransition(() => {
+  const transition = document.startViewTransition(async () => {
+    markWidgets(false);
     mark(before, '');
-    change();
-    after = to();
+    after = await change();
+    markWidgets(true);
     mark(after, 'stage');
   });
-  // It is skipped if the window changes meanwhile. The page is right in any case.
+  // The animation is skipped if the window changes meanwhile. The page is right in any case.
   transition.ready.catch(() => {});
-  await transition.finished.catch(() => {});
-  mark(after, '');
-  page.classList.remove('changing-focus');
+  try {
+    await transition.updateCallbackDone;
+    await transition.finished;
+  } finally {
+    markWidgets(false);
+    mark(after, '');
+  }
 }
 
+/** Puts the focus on the first button that is there, without a ring around it. */
+const focusOn = (...elements) => elements.find((el) => el?.isConnected)?.focus({ preventScroll: true, focusVisible: false });
+
 /**
- * source(): the widget it comes from, content: what to show, first: what gets the focus, onClose(): afterwards.
+ * source(): the element it comes from, content: what to show, first: what gets the focus, onClose(): afterwards.
+ * back(), minimize(): change the page when it ends or gets minimized, and return the element it then turns into.
  * Returns a function that ends it, close(false) without an animation.
  */
-export async function enterFocus({ source, label, content, first, onClose }) {
+export async function enterFocus({ source, label, content, first, onClose, back = source, minimize }) {
   if (current) return null;
   const mode = { close: () => {} };
   current = mode;
@@ -51,15 +65,17 @@ export async function enterFocus({ source, label, content, first, onClose }) {
   const soft = image ? await softCopy(image).catch(() => null) : null; // without it, the image stays sharp
   if (soft) await Object.assign(new Image(), { src: soft }).decode().catch(() => {}); // or it would be missing in the animation
 
-  const leave = iconButton('shrink', t('focusLeave'), () => mode.close(), { class: 'icon-button focus-leave' });
-  const card = h('section', { class: `widget focus-card ${source().classList.value.match(/type-\w+/)?.[0] ?? ''}`, 'aria-label': label }, content);
-  const stage = h('div', { class: `focus-stage${soft ? ' blurred' : ''}` }, leave, card);
+  const buttons = h('div', { class: 'focus-buttons' },
+    iconButton('minus', t('minimize'), () => leaveTo(minimize)),
+    iconButton('shrink', t('focusLeave'), () => mode.close()));
+  const type = source().classList.value.match(/type-\w+/)?.[0] ?? '';
+  const card = h('section', { class: `widget focus-card ${type}`, 'aria-label': label }, content);
+  const stage = h('div', { class: `focus-stage${soft ? ' blurred' : ''}` }, buttons, card);
   if (soft) stage.style.setProperty('--focus', `url("${soft}")`);
 
-  const rest = () => [document.querySelector('#toolbar'), document.querySelector('#board')];
   const show = (on) => {
     page.classList.toggle('focusing', on);
-    rest().forEach((el) => { el.inert = on; });
+    for (const id of ['toolbar', 'board']) document.getElementById(id).inert = on;
     if (on) document.body.append(stage);
     else stage.remove();
   };
@@ -68,27 +84,41 @@ export async function enterFocus({ source, label, content, first, onClose }) {
     event.preventDefault();
     mode.close();
   };
-
-  mode.close = (animated = true) => {
-    if (current !== mode) return;
+  const finish = () => {
+    show(false);
+    if (soft) URL.revokeObjectURL(soft);
+    onClose?.();
+  };
+  const isOver = () => {
+    if (current !== mode) return true;
     current = null;
     document.removeEventListener('keydown', onKey);
-    const finish = () => {
-      show(false);
-      if (soft) URL.revokeObjectURL(soft);
-      onClose?.();
-    };
-    if (!animated) {
-      finish();
-      return;
-    }
-    guard(async () => {
-      await morph(() => card, source, finish);
-      before?.focus({ preventScroll: true, focusVisible: false });
+    return false;
+  };
+
+  const leaveTo = (change) => guard(async () => {
+    if (isOver()) return;
+    let target;
+    await morph(card, async () => {
+      try {
+        target = await change();
+      } finally {
+        finish();
+      }
+      return target;
     });
+    focusOn(before, target?.querySelector('.focus-target'));
+  });
+  mode.close = (animated = true) => {
+    if (animated) leaveTo(back);
+    else if (!isOver()) finish();
   };
   document.addEventListener('keydown', onKey);
-  await morph(source, () => card, () => { show(true); first.focus({ preventScroll: true, focusVisible: false }); });
+  await morph(source(), () => {
+    show(true);
+    focusOn(first);
+    return card;
+  });
   return mode.close;
 }
 
