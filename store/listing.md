@@ -27,7 +27,7 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 • Textbausteine: Bewahre häufig gebrauchte Texte auf und kopiere sie mit einem Klick.
 
-• Schnellsuche: Drücke Alt+K und finde Lesezeichen, Notizen und Textbausteine an einer Stelle, auch von anderen Seiten aus.
+• Schnellsuche: Drücke Alt+K und finde Lesezeichen, Notizen, Textbausteine und Termine an einer Stelle, auch von anderen Seiten aus.
 
 • Profile: Lege getrennte Boards an, zum Beispiel für Arbeit und Privates, und wechsle oben rechts mit einem Klick zwischen ihnen.
 
@@ -69,7 +69,7 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 • Snippets: Keep texts you often need and copy them with one click.
 
-• Quick Search: Press Alt+K to find bookmarks, notes, and snippets in one place, even from other pages.
+• Quick Search: Press Alt+K to find bookmarks, notes, snippets, and events in one place, even from other pages.
 
 • Profiles: Set up separate boards, for example for work and private life, and switch between them with one click at the top right.
 

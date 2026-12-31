@@ -23,7 +23,8 @@ const longDay = (day) => format(toDate(day), { weekday: 'long', day: 'numeric', 
 const upper = (text) => text[0].toLocaleUpperCase(lang) + text.slice(1);
 const relative = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
 
-function normalize(raw) {
+/** The calendars in the content of a widget. */
+export function normalize(raw) {
   const seen = new Set();
   return (Array.isArray(raw?.calendars) ? raw.calendars : [])
     .filter((c) => typeof c?.url === 'string' && /^https?:/.test(c.url) && URL.canParse(c.url) && !seen.has(c.url) && seen.add(c.url))
@@ -52,7 +53,8 @@ function fullTime({ whole, start, end, first, last }) {
   return `${at(first, start)} – ${at(last, end)}`;
 }
 
-function showEvent(event, day) {
+/** Dialog with the details of an event. day: the one its page shows. */
+export function showEvent(event, day) {
   const page = calendars.pageOf(event.calendar.url, day) ?? event.link;
   const button = (address, name, label) => address && h('a', { class: 'button', href: address, target: '_blank', rel: 'noopener noreferrer' }, icon(name), label);
   const name = h('span', { class: 'calendar-name' }, event.calendar.name);

@@ -2121,7 +2121,7 @@
     "message": "Quick search"
   },
   "quickPlaceholder": {
-    "message": "Search bookmarks, notes and snippets"
+    "message": "Search bookmarks, notes, events and more"
   },
   "quickBookmarks": {
     "message": "Bookmarks"
@@ -2156,7 +2156,7 @@
     "message": "Find things quickly"
   },
   "welcome_search_text": {
-    "message": "Press **Alt+K** to search bookmarks, notes and snippets at once. This also works while you are on another page."
+    "message": "Press **Alt+K** to search bookmarks, notes, snippets and events at once. This also works while you are on another page."
   },
   "quickKeyClose": {
     "message": "close"
@@ -2376,5 +2376,8 @@
   },
   "remindHour": {
     "message": "1 hour before"
+  },
+  "quickEvents": {
+    "message": "Events"
   }
 }

@@ -1,17 +1,19 @@
 import { h, t, icon } from './lib/dom.js';
 import { faviconUrl, nameOf } from './lib/bookmarks.js';
+import { readKept, upcoming } from './lib/calendars.js';
 import { best, excerpt, marked, wordsOf } from './lib/find.js';
 import { isPage, openTabs } from './lib/links.js';
 import { guard, toast } from './lib/ui.js';
 import * as store from './lib/store.js';
 import { LockedError } from './lib/vault.js';
+import { normalize as calendarsOf, showEvent } from './widgets/calendar.js';
 
 /*
- * Search window for bookmarks, snippets and notes of all profiles, opened by a shortcut. The shortcut of the browser
+ * Search window for bookmarks, snippets, notes and upcoming events of all profiles, opened by a shortcut. The shortcut of the browser
  * (manifest.json, background.js) also works while the address bar has the focus. Nothing that is typed gets stored.
  */
-const LIMITS = { bookmark: 6, snippet: 4, note: 4 };
-const HEADINGS = { bookmark: 'quickBookmarks', snippet: 'widgetSnippets', note: 'widgetNotes' };
+const LIMITS = { bookmark: 6, snippet: 4, note: 4, event: 4 };
+const HEADINGS = { bookmark: 'quickBookmarks', snippet: 'widgetSnippets', note: 'widgetNotes', event: 'quickEvents' };
 
 const shortUrl = (url) => url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
 
@@ -30,7 +32,8 @@ async function readBookmarks() {
 
 async function readWidgets() {
   const items = [];
-  for (const { widget, profile } of store.everyWidget(['notes', 'snippets'])) {
+  const calendars = new Map(); // two widgets can show the same one
+  for (const { widget, profile } of store.everyWidget(['notes', 'snippets', 'calendar'])) {
     let content;
     try {
       content = await store.getData(widget.id);
@@ -41,6 +44,7 @@ async function readWidgets() {
     if (widget.type === 'notes' && typeof content === 'string' && content.trim()) {
       items.push({ kind: 'note', title: widget.title, text: content, id: widget.id, profile });
     }
+    if (widget.type === 'calendar') for (const x of calendarsOf(content)) if (!x.hidden) calendars.set(x.url, x);
     if (widget.type === 'snippets') {
       for (const { title, text, hidden } of Array.isArray(content?.snippets) ? content.snippets : []) {
         if (typeof text !== 'string') continue;
@@ -49,7 +53,21 @@ async function readWidgets() {
       }
     }
   }
+  if (calendars.size) {
+    const kept = await readKept();
+    for (const event of upcoming([...calendars.values()].map((x) => ({ ...x, kept: kept[x.url] })))) {
+      items.push({ kind: 'event', title: event.title || t('calendarNoTitle'), text: `${event.place}\n${event.text}`, at: event.at, event });
+    }
+  }
   return items;
+}
+
+/** When an event begins, like "Wed, 14 May, 14:30". The year only if it is another one. */
+function dateOf({ whole, at }) {
+  const other = new Date(at).getFullYear() !== new Date().getFullYear();
+  return new Intl.DateTimeFormat(chrome.i18n.getUILanguage(), {
+    weekday: 'short', day: 'numeric', month: 'short', ...(other && { year: 'numeric' }), ...(!whole && { hour: '2-digit', minute: '2-digit' }),
+  }).format(at);
 }
 
 let dialog = null;
@@ -123,6 +141,8 @@ export function quickSearch(showWidget) {
       const place = [title || t('widgetNotes'), !profile.current && profile.name].filter(Boolean).join(' · ');
       return option(icon('note'), text(part), text(place), t('quickShow'), () => showWidget(id, profile.id, line));
     },
+    event: ({ title, event }) => option(
+      icon('calendar'), text(title), [dateOf(event), event.place && ' · ', ...text(event.place)], t('quickShow'), () => showEvent(event, event.first)),
   };
 
   async function refresh() {

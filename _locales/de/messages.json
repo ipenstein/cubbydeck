@@ -2121,7 +2121,7 @@
     "message": "Schnellsuche"
   },
   "quickPlaceholder": {
-    "message": "Lesezeichen, Notizen und Textbausteine suchen"
+    "message": "Lesezeichen, Notizen, Termine und mehr suchen"
   },
   "quickBookmarks": {
     "message": "Lesezeichen"
@@ -2156,7 +2156,7 @@
     "message": "Schnell etwas finden"
   },
   "welcome_search_text": {
-    "message": "Drücke **Alt+K**, um Lesezeichen, Notizen und Textbausteine auf einmal zu durchsuchen. Das klappt auch, während du auf einer anderen Seite bist."
+    "message": "Drücke **Alt+K**, um Lesezeichen, Notizen, Textbausteine und Termine auf einmal zu durchsuchen. Das klappt auch, während du auf einer anderen Seite bist."
   },
   "quickKeyClose": {
     "message": "schließen"
@@ -2376,5 +2376,8 @@
   },
   "remindHour": {
     "message": "1 Stunde vorher"
+  },
+  "quickEvents": {
+    "message": "Termine"
   }
 }

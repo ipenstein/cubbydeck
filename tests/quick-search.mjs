@@ -153,6 +153,44 @@ await step('notes', async () => {
   ok(place && place.y > 0 && place.y < 900, 'expands the note and scrolls to the line', JSON.stringify(place));
 });
 
+await step('events', async () => {
+  await p.evaluate(async () => {
+    const s = await import(chrome.runtime.getURL('/lib/store.js'));
+    const { keep } = await import(chrome.runtime.getURL('/lib/calendars.js'));
+    const { addDays, toDay } = await import(chrome.runtime.getURL('/lib/days.js'));
+    const w = s.createWidget('calendar');
+    await s.update((d) => { d.widgets[w.id] = w; for (const l of Object.values(d.layouts)) l.push({ id: w.id, col: 0, span: 1 }); });
+    const [a, b] = ['https://calendar.google.com/calendar/ical/a/basic.ics', 'https://example.org/versteckt.ics'];
+    await s.setData(w.id, { calendars: [{ url: a, name: 'Privat', color: 'red' }, { url: b, name: 'Versteckt', color: 'blue', hidden: true }] });
+    const hour = 3600000;
+    const now = Date.now();
+    const today = toDay(new Date());
+    const about = { place: '', text: '', link: null, meeting: null };
+    await keep({
+      [a]: { at: now, name: '', details: [{ ...about, title: 'Chorprobe', place: 'Gemeindehaus' }, { ...about, title: 'Zahnarzt', text: 'Versichertenkarte' }, { ...about, title: 'Urlaub Chorfreunde' }],
+        events: [[0, now - 48 * hour, now - 47 * hour], [0, now + 48 * hour, now + 49 * hour], [0, now + 216 * hour, now + 217 * hour], [1, now - 3 * hour, now - 2 * hour], [1, now + 24 * hour, now + 25 * hour], [2, addDays(today, 1), addDays(today, 3)]] },
+      [b]: { at: now, name: '', details: [{ ...about, title: 'Chor geheim' }], events: [[0, now + hour, now + 2 * hour]] },
+    });
+  });
+  await p.reload();
+  await p.waitForSelector('.widget');
+  await wait(500);
+  await open();
+  await type('chor');
+  const found = await labels();
+  ok(found.filter((x) => x === 'Chorprobe').length === 1 && found.includes('Urlaub Chorfreunde') && !found.includes('Chor geheim'), 'upcoming ones, a series once, hidden calendars never', found.join());
+  const expected = new Intl.DateTimeFormat('de', { day: 'numeric', month: 'short' }).format(Date.now() + 48 * 3600000);
+  const about = await box.locator('[aria-selected="true"] small').textContent();
+  ok(await chosen() === 'Chorprobe' && about.includes(expected) && about.endsWith(' · Gemeindehaus'), 'with the next date and the place', about);
+  await type('versichertenk');
+  await p.keyboard.press('Enter');
+  const details = p.getByRole('dialog', { name: 'Zahnarzt' });
+  await details.waitFor();
+  ok(await details.getByText('Privat').isVisible() && await details.getByRole('link', { name: 'In Google Kalender öffnen' }).count() === 1, 'Enter shows the details');
+  await p.keyboard.press('Escape');
+  await wait(300);
+});
+
 await step('shortcut of the browser', async () => {
   const [worker] = ctx.serviceWorkers();
   const command = (page) => page.evaluate(() => chrome.tabs.getCurrent()).then((tab) =>
