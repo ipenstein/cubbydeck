@@ -91,13 +91,14 @@ await step('mistakes in another tab of the dialog', async () => {
   await dialog.getByLabel('Hintergrund der Seite').selectOption('image');
   await settingsTab(p, 'Profile');
   await press('Speichern');
-  ok(await dialog.locator('input[type=file][accept="image/*"]').isVisible(), 'and the one for a missing picture');
+  ok(await dialog.getByRole('button', { name: 'Bild auswählen', exact: true }).isVisible() && !await dialog.locator('.thumbnail').isVisible(), 'and the one for a missing picture');
 });
 
 await step('picture', async () => {
   await dialog.locator('input[type=file][accept="image/*"]').setInputFiles(ICON);
   await p.waitForTimeout(400);
   ok((await look()).image.startsWith('url("data:image'), 'shown before saving');
+  ok(await dialog.getByRole('img', { name: 'Neues Hintergrundbild' }).isVisible() && await dialog.locator('.image-field').getByText('128.png').isVisible(), 'with its name');
   await press('Abbrechen');
   const kept = await p.evaluate(async () => (await chrome.storage.local.get('backgroundImage')).backgroundImage);
   ok((await look()).image.startsWith('radial-gradient') && kept === undefined, 'gone after cancelling');
@@ -109,6 +110,11 @@ await step('picture', async () => {
   await p.waitForSelector('.widget');
   await p.waitForTimeout(300);
   ok((await look()).image.startsWith('url("data:image'), 'stays after saving');
+  await open('Aussehen');
+  ok(await dialog.getByRole('img', { name: 'Aktuelles Hintergrundbild' }).isVisible() && await dialog.getByRole('button', { name: 'Anderes Bild auswählen' }).isVisible(), 'the settings show it');
+  const [chooser] = await Promise.all([p.waitForEvent('filechooser'), dialog.getByRole('button', { name: 'Anderes Bild auswählen' }).click()]);
+  ok(!chooser.isMultiple(), 'the button asks for a file');
+  await press('Abbrechen');
 });
 
 await step('version', async () => {

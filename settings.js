@@ -255,7 +255,8 @@ function profileList({ onLeave, onChange, isChanged }) {
 /** tab: 'look' (default), 'profiles' or 'backup'. The board shows changes at once, saving keeps them. */
 export async function openBoardSettings(tab) {
   const { settings } = store.getState();
-  const hasImage = Boolean(await store.getBackgroundImage());
+  let newImage = null; // data URL
+  const oldImage = await store.getBackgroundImage();
 
   const columns = select(
     [['auto', t('columnsAuto')], ...Array.from({ length: store.MAX_COLUMNS }, (_, i) => [i + 1, i + 1])], settings.columns);
@@ -273,11 +274,22 @@ export async function openBoardSettings(tab) {
   cover.addEventListener('input', showPercent);
   const coverField = field(t('opacity'), h('span', { class: 'range' }, cover, percent));
   const background = select([['default', t('bgDefault')], ['color', t('bgColor')], ['image', t('bgImage')]], settings.background);
-  const image = h('input', { type: 'file', accept: 'image/*' });
+  // The button of the browser would say that no file is chosen, although there is a picture already.
+  const image = h('input', { type: 'file', accept: 'image/*', 'aria-label': t('bgChoose'), hidden: true });
+  const thumbnail = h('span', { class: 'thumbnail', role: 'img' });
+  const imageButton = h('button', { type: 'button', class: 'button', onclick: () => image.click() });
+  const imageName = h('span', { class: 'hint', role: 'status' });
+  const showImage = (data = newImage ?? oldImage) => {
+    thumbnail.hidden = !data;
+    thumbnail.style.backgroundImage = data ? `url("${data}")` : '';
+    thumbnail.setAttribute('aria-label', t(newImage ? 'bgNew' : 'bgCurrent'));
+    imageButton.textContent = t(data ? 'bgOther' : 'bgPick');
+    imageName.textContent = image.files[0]?.name ?? '';
+  };
   const gradient = checkbox(t('gradient'), settings.gradient);
   const color = pageColorPicker(settings.backgroundColor, gradient.input);
   const colorField = h('div', { class: 'stack' }, color.el, gradient.el);
-  const imageField = field(t('bgChoose'), image);
+  const imageField = h('div', { class: 'image-field' }, thumbnail, h('div', {}, imageButton, imageName), image);
   const showFields = () => {
     widthField.hidden = columns.value !== 'auto';
     coverField.hidden = surface.value !== 'mica';
@@ -359,7 +371,6 @@ export async function openBoardSettings(tab) {
   ], tab);
 
   const validWidth = () => width.valueAsNumber >= min && width.valueAsNumber <= max;
-  let newImage = null; // data URL
   const values = () => ({
     columns: columns.value === 'auto' ? 'auto' : Number(columns.value),
     columnWidth: validWidth() ? width.valueAsNumber : settings.columnWidth,
@@ -374,6 +385,7 @@ export async function openBoardSettings(tab) {
     gradient: gradient.input.checked,
     backupReminder: Number(reminder.value),
   });
+  showImage();
   const before = JSON.stringify([values(), ownLook.input.checked]);
   profiles.paint();
   let open = true;
@@ -383,7 +395,8 @@ export async function openBoardSettings(tab) {
     const file = image.files[0];
     newImage = null;
     reading = file ? readImage(file).then((data) => { if (image.files[0] === file) newImage = data; }) : null;
-    reading?.then(tryOut, () => {}); // saving reports a file that can't be read
+    showImage();
+    reading?.then(() => { showImage(); tryOut(); }, () => {}); // saving reports a file that can't be read
   });
   tabs.el.addEventListener('input', tryOut);
   tabs.el.addEventListener('change', tryOut);
@@ -402,7 +415,7 @@ export async function openBoardSettings(tab) {
       if (background.value === 'image') {
         try {
           await reading;
-          if (!newImage && !hasImage) throw new FormError(t('bgMissing'));
+          if (!newImage && !oldImage) throw new FormError(t('bgMissing'));
         } catch (error) {
           tabs.show('look');
           throw error;

@@ -2342,5 +2342,17 @@
   },
   "tintAccent": {
     "message": "Wie die Akzentfarbe"
+  },
+  "bgPick": {
+    "message": "Bild auswählen"
+  },
+  "bgOther": {
+    "message": "Anderes Bild auswählen"
+  },
+  "bgCurrent": {
+    "message": "Aktuelles Hintergrundbild"
+  },
+  "bgNew": {
+    "message": "Neues Hintergrundbild"
   }
 }

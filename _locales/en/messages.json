@@ -2342,5 +2342,17 @@
   },
   "tintAccent": {
     "message": "Like the accent color"
+  },
+  "bgPick": {
+    "message": "Choose image"
+  },
+  "bgOther": {
+    "message": "Choose another image"
+  },
+  "bgCurrent": {
+    "message": "Current background image"
+  },
+  "bgNew": {
+    "message": "New background image"
   }
 }
