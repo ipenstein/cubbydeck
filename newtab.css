@@ -281,7 +281,7 @@ li.drop-into > .entry, .crumb.drop-into, .empty.drop-into { border-radius: var(-
 .note-view li { margin: 2px 0; }
 .note-view .task { margin-left: -22px; list-style: none; }
 .note-view .task label { display: flex; align-items: baseline; gap: 8px; cursor: pointer; }
-.note-view .task input { flex: none; width: 14px; height: 14px; margin: 0; translate: 0 2px; accent-color: var(--accent); }
+.note-view .task input { flex: none; width: 14px; height: 14px; border-radius: 3px; margin: 0; translate: 0 2px; accent-color: var(--accent); }
 .note-view .task > :is(ul, ol) { padding-left: 44px; }
 .note-view .done > label > span { color: var(--muted); text-decoration: line-through; }
 .note-view a { color: var(--accent); }
