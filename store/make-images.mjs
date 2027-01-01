@@ -136,6 +136,7 @@ if (what === 'art') {
       if (more.photo) await chrome.storage.local.set({ backgroundImage: more.photo });
       if (more.feeds) await vault.writeCache('feeds', more.feeds);
       if (more.calendars) await vault.writeCache('calendars', more.calendars);
+      await vault.writeCache('timers', { list: more.timers ?? [] });
       if (more.pomodoro) await chrome.storage.local.set({ pomodoro: { ...more.pomodoro, endsAt: Date.now() + more.pomodoro.left } });
       else await chrome.storage.local.remove('pomodoro');
     }, [{ columns: 'auto', background: 'color', gradient: true, ...settings }, columns, { ...extra, photo: extra.wallpaper && photo(extra.wallpaper), names: [L('Privat', 'Personal'), L('Arbeit', 'Work')] }]);
@@ -175,6 +176,11 @@ if (what === 'art') {
   const folder = (i, view = 'list') => ['bookmarks', { folderId: ids[i], view }];
   const shopping = L('## Heute\n- [x] Pflanzen gießen\n- [ ] Tickets buchen\n- [ ] Bei **Jonas** melden\n\n> Schlüssel liegt bei den Nachbarn.', '## Today\n- [x] Water the plants\n- [ ] Book the tickets\n- [ ] Call **Jonas** back\n\n> The neighbours have the key.');
   const hour = 3600000;
+  const costs = L('| Was | Wer | Preis |\n|---|---|--:|\n| Hütte | Jonas | 180 € |\n| Zug | Mira | 96 € |\n| Essen | alle | 75 € |\n\n- [x] Hütte reservieren\n- [ ] Karten herunterladen\n- [ ] **Stirnlampe** einpacken',
+    '| What | Who | Price |\n|---|---|--:|\n| Hut | Jonas | £160 |\n| Train | Mira | £84 |\n| Food | all | £65 |\n\n- [x] Book the hut\n- [ ] Download the maps\n- [ ] Pack the **head torch**');
+  const note = (title, color, text = '-') => ({ id: title, title, text, color, code: false });
+  const stack = { notes: [note(L('Einkauf', 'Shopping'), 'green'), note(L('Ideen für den Garten', 'Ideas for the garden'), 'blue'), note(L('Buchtipps', 'Books to read'), 'pink'), note(L('Wanderwochenende', 'Hiking weekend'), 'amber', costs)] };
+  const today = { notes: [{ ...note('', 'amber', shopping) }] };
   const news = (name, list) => ({ at: NOW, title: name, items: list.map(([title, h], i) => ({ title, link: `${site(name.toLowerCase().replace(/\W/g, ''))}${i}`, date: NOW - h * hour })) });
   const feeds = {
     [`${site('pixelpost')}feed`]: news('Pixelpost', [[L('Container Queries im Alltag: fünf kleine Beispiele', 'Container queries in practice: five small examples'), 0.6], [L('Warum Formulare ohne JavaScript oft besser sind', 'Why forms are often better without JavaScript'), 7], [L('Ein Jahr mit OKLCH-Farben', 'A year with OKLCH colours'), 30], [L('Bilder verkleinern, ohne dass man es sieht', 'Smaller images without anyone noticing'), 52]]),
@@ -235,17 +241,17 @@ if (what === 'art') {
     await p.mouse.move(640, 790);
     await p.evaluate(() => document.activeElement.blur());
   }, { folderPaths, wallpaper: 'reflection', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'forest', muted: false } });
-  await show(3, { surface: 'mica', backgroundColor: '#5b4a8a' }, [
-    [['feeds', { count: 10 }, feedData]],
-    [['parking', {}, parked]],
-    [clock, ['calendar', { days: 2 }, calendarData]]], 'dark', async () => {
+  await show(3, { surface: 'mica', accent: 'violet', backgroundColor: '#cdbfe6' }, [
+    [clock, ['calendar', { days: 1 }, calendarData]],
+    [['notes', {}, stack], ['snippets', {}, snippets]],
+    [['parking', {}, { sessions: parked.sessions.slice(0, 1) }], ['feeds', { count: 4 }, feedData]]], 'light', async () => {
     await p.bringToFront();
     await p.waitForTimeout(500);
-  }, { folderPaths, feeds, calendars, tabs: true });
+  }, { folderPaths, feeds, calendars, tabs: true, timers: [{ id: 't1', start: NOW - 2 * 60000, end: NOW + 8.4 * 60000, name: L('Nudeln', 'Pasta'), over: false }, { id: 't2', start: NOW - hour, end: NOW + 79 * 60000, name: L('Anruf', 'Phone call'), clock: true, over: false }] });
   await show(4, { surface: 'mica', background: 'image' }, [
     [['medication', {}, meds], ['search', {}]],
     [['pomodoro', {}], folder(0), folder(1)],
-    [clock, ['notes', { markdown: true }, shopping], folder(2)]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
+    [clock, ['notes', {}, today], folder(2)]], 'light', undefined, { folderPaths, wallpaper: 'hills', pomodoro: { phase: 'focus', round: 2, left: 17.4 * 60000, sound: 'sea', muted: true } });
   await show(5, { surface: 'paper', background: 'image' }, [
     [clock, ['snippets', {}, snippets], folder(0)],
     [bar, ['notes', { markdown: true }, shopping]],
