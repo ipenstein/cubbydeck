@@ -2,7 +2,7 @@
 
 *Deutsche Fassung weiter unten.*
 
-Last updated: 31 December 2026
+Last updated: 1 January 2027
 Contact: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck is a browser extension that replaces the new tab page with a board of widgets. It has no user accounts, no advertising and no analytics. The developer runs no server and receives none of your data.
@@ -48,7 +48,7 @@ Removing a widget deletes its contents. Events are deleted with the last calenda
 
 # CubbyDeck: Datenschutzerklärung
 
-Stand: 31. Dezember 2026
+Stand: 1. Januar 2027
 Kontakt: Marc Wittenbrink, cubby@wittenbrink.com
 
 CubbyDeck ist eine Browser-Erweiterung, die die Seite „Neuer Tab“ durch ein Board mit Widgets ersetzt. Es gibt keine Benutzerkonten, keine Werbung und keine Statistik. Der Entwickler betreibt keinen Server und erhält keine deiner Daten.
@@ -63,7 +63,7 @@ Alles liegt in deinem Browserprofil und bleibt dort:
 - **Ort für das Wetter**, falls du einen auswählst
 - **Medikamentendaten**, falls du dieses Widget nutzt: Medikamente, Einnahmezeiten, Vorrat und abgehakte Einnahmen der letzten 90 Tage. Das sind Gesundheitsdaten. Das Widget bittet um deine Zustimmung, bevor du etwas eintragen kannst.
 
-Inhalte der Widgets, Termine, Medikamentendaten und der Ort sind mit AES-GCM (256 Bit) verschlüsselt. Der Schlüssel liegt im selben Browserprofil. Wer vollen Zugriff auf dein Benutzerkonto hat, könnte die Daten also trotzdem lesen. Layout, Einstellungen, Profilnamen und Hintergrundbilder sind nicht verschlüsselt.
+Inhalte der Widgets, Timer, Termine, Medikamentendaten und der Ort sind mit AES-GCM (256 Bit) verschlüsselt. Der Schlüssel liegt im selben Browserprofil. Wer vollen Zugriff auf dein Benutzerkonto hat, könnte die Daten also trotzdem lesen. Layout, Einstellungen, Profilnamen und Hintergrundbilder sind nicht verschlüsselt.
 
 Lesezeichen bleiben in Chrome. CubbyDeck zeigt sie an und ändert sie nur, wenn du das tust. Hast du die Chrome-Synchronisierung eingeschaltet, überträgt Google die Lesezeichen nach seiner eigenen Datenschutzerklärung.
 
