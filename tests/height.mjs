@@ -145,7 +145,9 @@ await step('notes fill', async () => {
   await pull('Notizen', 200);
   const t = await p.locator('.notes').boundingBox(),
     b = await body('Notizen').boundingBox();
-  ok(t.height >= b.height - 21, 'text area fills note', [t.height, b.height]);
+  const title = await p.locator('.type-notes input.sheet-title').boundingBox();
+  ok(t.height >= b.height - title.height - 21, 'text area fills note', [t.height, title.height, b.height]);
+  ok(await p.locator('.type-notes .widget-body').evaluate((el) => el.scrollHeight <= el.clientHeight), 'and the title above it causes no scrollbar');
 });
 await step('collapse', async () => {
   const h = await H('Stream');

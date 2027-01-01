@@ -2458,6 +2458,9 @@
   "noteAdd": {
     "message": "New note"
   },
+  "noteTitle": {
+    "message": "Enter a title"
+  },
   "noteNew": {
     "message": "Empty note"
   },

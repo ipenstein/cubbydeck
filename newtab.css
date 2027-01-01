@@ -310,8 +310,11 @@ li.drop-into > .entry, .crumb.drop-into, .empty.drop-into { border-radius: var(-
 .sheet-head { cursor: grab; }
 .drop-into { outline: 2px solid var(--accent) !important; outline-offset: -2px; }
 .spot { position: absolute; height: 3px; margin-top: -1px; border-radius: 2px; background: var(--accent); pointer-events: none; }
-.widget:not(.bare) > .widget-body > input.sheet-title { display: none; }
-.bare > .widget-body > input.sheet-title { display: block; width: 100%; padding: 0 8px; }
+.widget:not(.bare) > .widget-body > input.sheet-title:not(.asked) { display: none; } /* the header shows it */
+:is(.bare .titled, .type-notes.collapsed .actions) { display: none; } /* what they do would not be seen in a collapsed widget */
+.widget-body > input.sheet-title { display: block; width: 100%; padding: 0 8px; }
+.widget-body > input.sheet-title::placeholder { color: var(--muted); opacity: .5; } /* as faint as the cheat sheet */
+.sized:not(.window-height) .widget-body > input.sheet-title:not([hidden]) ~ :is(.note-edit, .note-view) { min-height: calc(100% - 32px); }
 button.sheet-title { display: block; width: 100%; padding: 8px 12px 17px 31px; overflow: hidden; border: 0; background: none; color: inherit; font-weight: 600; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 button.sheet-title:focus-visible { outline-offset: -3px; border-radius: var(--radius-m); }
 .sheet:has(> button:hover) { border-color: var(--control-line); }

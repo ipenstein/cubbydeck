@@ -66,6 +66,7 @@ export async function start(prefs = {}) {
     'datareporting.policy.dataSubmissionEnabled': false,
     'app.update.enabled': false,
     'media.cubeb.backend': 'null',
+    'media.volume_scale': '0.0', // plays the sounds without being heard
     ...prefs,
   };
   mkdirSync(profile);

@@ -23,6 +23,64 @@ await step('cheat sheet', async () => {
   ok(await stored() === 'Einkauf', 'a single note is stored as before', JSON.stringify(await stored()));
 });
 
+const setHeader = async (on) => {
+  await p.evaluate(async ([id, on]) => (await import(chrome.runtime.getURL('/lib/store.js'))).update((d) => { d.widgets[id].header = on; }), [id, on]);
+  await wait();
+};
+await step('title of a single note', async () => {
+  await setHeader(false);
+  const icon = button('Titel eingeben');
+  const top = () => text.evaluate((el) => el.getBoundingClientRect().top);
+  const shot = () => view.evaluate((el) => el.getBoundingClientRect().top);
+  ok(await title.isHidden(), 'none for a note with text');
+  await widget.hover();
+  await button('Einklappen').click();
+  await wait();
+  const names = await widget.locator('header button:visible').evaluateAll((all) => all.map((x) => x.getAttribute('aria-label')).join());
+  ok(await icon.isHidden() && !/Neue Notiz|Markdown|Farbe/.test(names) && names.includes('Ausklappen'), 'no buttons for the content while it is collapsed', names);
+  await button('Ausklappen').click();
+  await wait();
+  await widget.hover();
+  const before = await shot();
+  await icon.click();
+  ok(await title.isVisible() && await title.evaluate((el) => el === document.activeElement) && await icon.isHidden(), 'the icon offers the field');
+  await away();
+  ok(await title.isHidden() && await shot() === before && await stored() === 'Einkauf', 'unused, it goes away again');
+  await view.click();
+  ok(await title.isHidden() && await top() === before, 'editing does not move the text');
+  await p.keyboard.press('Control+A');
+  await p.keyboard.press('Delete');
+  await wait(450);
+  await away();
+  ok(await title.isVisible() && await title.getAttribute('placeholder') === 'Titel', 'an empty note offers it, too');
+  const empty = await top();
+  await text.click();
+  await p.keyboard.type('Einkauf');
+  await wait(450);
+  ok(await title.isVisible() && await top() === empty, 'it stays while writing');
+  await title.click();
+  ok(await title.evaluate((el) => el === document.activeElement), 'and can be clicked from the text');
+  await p.keyboard.type('Samstag');
+  await p.keyboard.press('Enter');
+  ok(await text.evaluate((el) => el === document.activeElement), 'Enter goes on to the text');
+  await away();
+  ok(await title.inputValue() === 'Samstag' && await title.isVisible() && (await stored()).notes?.[0].title === 'Samstag', 'title is kept', JSON.stringify(await stored()));
+  await widget.hover();
+  ok(await icon.isHidden(), 'no icon with a title');
+  await button('Einklappen').click();
+  await wait();
+  ok(await icon.isHidden(), 'nor while the note is collapsed');
+  await button('Ausklappen').click();
+  await wait();
+  await setHeader(true);
+  ok(await title.isHidden() && await widget.locator('h2').textContent() === 'Samstag', 'a header shows the title instead');
+  await icon.click();
+  ok(await title.inputValue() === 'Samstag', 'and the icon changes it');
+  await title.fill('');
+  await away();
+  ok(await title.isHidden() && await stored() === 'Einkauf', 'emptied, it is gone', JSON.stringify(await stored()));
+});
+
 await step('stack', async () => {
   await button('Neue Notiz').click();
   await p.keyboard.type('# Reise nach **Wien**');

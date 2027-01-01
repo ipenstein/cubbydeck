@@ -31,6 +31,7 @@ export default {
     let shown = ''; // which notes are on the page, in which order
     let editing = false;
     let moving = false; // the text field changes its place, which takes its focus
+    let untitled = null; // id of a single note that offers a field for its title
     let timer = null;
     let storing = 0; // changes that are shown, but not stored yet
     const current = () => list.at(-1);
@@ -102,6 +103,14 @@ export default {
       const note = current();
       change((all) => notes.change(all, note, { code: !note.code }));
     });
+    const addTitle = iconButton('title', t('noteTitle'), () => {
+      flush();
+      untitled = current().id;
+      title.hidden = false;
+      title.classList.add('asked');
+      title.focus();
+      paint();
+    });
     const color = colorPicker(t('noteColor'), 'none', { value: 'none', label: t('noteNoColor'), color: NO_COLOR }, 'palette');
     color.el.addEventListener('change', () => {
       const value = color.value === 'none' ? '' : color.value;
@@ -129,6 +138,11 @@ export default {
       if (event.key !== 'Enter' || event.isComposing) return;
       event.preventDefault();
       edit();
+    });
+    title.addEventListener('blur', (event) => {
+      if (moving || event.relatedTarget === text || !document.hasFocus()) return;
+      editing = false;
+      paint();
     });
 
     /* ---------- Display ---------- */
@@ -164,7 +178,7 @@ export default {
       const { selectionStart, selectionEnd } = text;
       moving = true;
       if (list.length === 1) {
-        setActions(add, markdown, color.el);
+        setActions(add, addTitle, markdown, color.el);
         body.replaceChildren(title, field, view);
       } else {
         const sheets = list.slice(0, -1).map(closedSheet);
@@ -198,7 +212,13 @@ export default {
         build();
       }
       if (document.activeElement !== title) title.value = note.title;
-      title.hidden = !stacked && !note.title; // a header shows it as well, see newtab.css
+      // An empty note offers a title. Without one the field goes away with the focus, so the text doesn't jump before.
+      if (!note.title && text.value.trim() === '') untitled = note.id;
+      else if (untitled !== note.id || (!editing && document.activeElement !== title)) untitled = null;
+      title.hidden = !stacked && !note.title && !untitled;
+      title.classList.toggle('asked', untitled !== null); // a header shows the title as well, see newtab.css
+      addTitle.hidden = untitled !== null;
+      addTitle.classList.toggle('titled', note.title !== '');
       setTitle(!stacked && note.title ? note.title : t('widgetNotes'));
       markdown.setAttribute('aria-pressed', String(!note.code));
       color.set(note.color || 'none');
@@ -252,10 +272,11 @@ export default {
 
     text.addEventListener('focus', () => { editing = true; });
     text.addEventListener('input', () => { showCheats(); changed(); });
-    text.addEventListener('blur', () => {
+    text.addEventListener('blur', (event) => {
       if (moving) return;
       flush();
       if (!document.hasFocus()) return; // only the window was left, writing goes on afterwards
+      if (event.relatedTarget === title) return; // stays as it is, the field would be gone before it gets the focus
       editing = false;
       paint();
     });
