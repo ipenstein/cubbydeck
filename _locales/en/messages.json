@@ -2503,6 +2503,12 @@
   "cheatQuoteSample": {
     "message": "Text"
   },
+  "cheatTable": {
+    "message": "Table, below it |---|---|"
+  },
+  "cheatTableSample": {
+    "message": "A | B |"
+  },
   "noteMoved": {
     "message": "“$P1$” moved",
     "placeholders": {

@@ -327,7 +327,7 @@ input.sheet-title::placeholder { color: inherit; opacity: .45; }
 .sized .note-view { overflow-y: visible; }
 .note-view > :first-child { margin-top: 0; }
 .note-view > :last-child { margin-bottom: 0; }
-.note-view p, .note-view ul, .note-view ol, .note-view blockquote, .note-view .code { margin: 0 0 10px; }
+.note-view p, .note-view ul, .note-view ol, .note-view blockquote, .note-view :is(.code, .table) { margin: 0 0 10px; }
 .note-view :is(h3, h4, h5) { margin: 16px 0 6px; font-size: 1rem; font-weight: 600; }
 .note-view h3 { font-size: 1.25rem; }
 .note-view h4 { font-size: 1.125rem; }
@@ -343,6 +343,13 @@ input.sheet-title::placeholder { color: inherit; opacity: .45; }
 .note-view hr { margin: 14px 0; border: 0; border-top: 1px solid var(--line); }
 .note-view blockquote { padding-left: 12px; border-left: 2px solid var(--line); color: var(--muted); }
 .note-view code { padding: 1px 5px; border-radius: 4px; background: var(--raised); font: var(--text-s)/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+/* Wide tables scroll, their words stay whole */
+.note-view .table { overflow-x: auto; overflow-wrap: normal; scrollbar-width: thin; }
+.note-view table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.note-view :is(th, td) { padding: 5px 16px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.note-view :is(th, td):last-child { padding-right: 0; }
+.note-view th { font-weight: 600; }
+.note-view th:not([align]) { text-align: left; }
 .note-view .code { position: relative; }
 .note-view pre { margin: 0; padding: 10px 40px 10px 12px; overflow-x: auto; border-radius: var(--radius-s); background: var(--raised); }
 .note-view pre code { padding: 0; background: none; overflow-wrap: normal; }
