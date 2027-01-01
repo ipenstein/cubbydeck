@@ -1,5 +1,5 @@
 import { h, t, icon } from './lib/dom.js';
-import { faviconUrl, nameOf } from './lib/bookmarks.js';
+import { favicon, nameOf } from './lib/bookmarks.js';
 import { readKept, upcoming } from './lib/calendars.js';
 import { nameOf as nameOfNote, parse as notesOf } from './lib/notes.js';
 import { best, excerpt, marked, wordsOf } from './lib/find.js';
@@ -131,7 +131,7 @@ export function quickSearch(showWidget) {
 
   const describe = {
     bookmark: ({ title, text: address, folder, node }) => option(
-      h('img', { class: 'favicon', src: faviconUrl(node.url), alt: '' }),
+      favicon(node.url, node.title),
       text(title), [...text(address), folder && ` · ${folder}`], t('open'), async (newTab) => {
         if (!isPage(node)) toast(t('bookmarklet'));
         else if (newTab) await openTabs([node]);

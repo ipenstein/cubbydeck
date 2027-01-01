@@ -2,7 +2,7 @@ import { h, t, icon, iconButton } from '../lib/dom.js';
 import { progressRing } from '../lib/progress-ring.js';
 import * as timers from '../lib/timers.js';
 import { guard, popupMenu } from '../lib/ui.js';
-import { describe, getWeather } from '../lib/weather.js';
+import { askConsent, describe, getWeather, hasConsent } from '../lib/weather.js';
 
 const CHECK_EVERY = 5 * 60000; // ms, getWeather() decides whether to ask the service
 
@@ -16,6 +16,13 @@ function showWeather(body, place, lang) {
 
   const refresh = async () => {
     if (document.hidden) return;
+    if (!await hasConsent()) {
+      if (!alive || el.querySelector('button')) return;
+      el.replaceChildren(h('p', {}, t('weatherConsent')), h('button', {
+        type: 'button', class: 'button small', onclick: () => guard(() => askConsent().then((given) => given && refresh())),
+      }, t('weatherConsentGive')));
+      return;
+    }
     const now = await getWeather(place);
     if (!alive) return;
     if (!now) {

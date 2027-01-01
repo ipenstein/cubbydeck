@@ -267,7 +267,8 @@ export async function openBoardSettings(tab) {
   const textSize = select([['small', t('textSmall')], ['medium', t('textMedium')], ['large', t('textLarge')]], settings.textSize);
   const accent = accentPicker();
   const surface = select([['mica', t('surfaceMica')], ['paper', t('surfacePaper')]], settings.surface);
-  const tint = colorPicker(t('tint'), settings.tint, { value: 'accent', label: t('tintAccent'), color: 'var(--accent-fill)' });
+  const tint = colorPicker(t('tint'), settings.tint,
+    { value: 'accent', label: t('tintAccent'), color: 'var(--accent-fill)' }, null, t('tintNone')); // gray has no hue to take on
   const cover = h('input', { type: 'range', min: store.COVER.min, max: store.COVER.max, step: 5, value: settings.cover });
   const percent = h('output', {});
   const showPercent = () => { percent.textContent = `${cover.value} %`; };

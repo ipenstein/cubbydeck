@@ -1,6 +1,6 @@
 # CubbyDeck
 
-A new tab page for Chromium browsers (version 123 and later): a board of widgets with bookmarks, search, clock and weather, notes, snippets, calendar, RSS feeds, medication, habits, a pomodoro timer, tab parking and small developer tools. Available in English and German.
+A new tab page for Chromium browsers (version 123 and later) and Firefox (140 and later): a board of widgets with bookmarks, search, clock and weather, notes, snippets, calendar, RSS feeds, medication, habits, a pomodoro timer, tab parking and small developer tools. Available in English and German.
 
 No account, no ads, no tracking, no server. Everything you enter stays in your browser profile, see the [privacy policy](https://ipenstein.github.io/cubbytab-privacy/).
 
@@ -18,9 +18,13 @@ After changing the code, click the reload button of the extension on `chrome://e
 
 **Export your board before you move the folder.** Chrome derives the ID of an unpacked extension from its path, so in a new place it starts with empty storage.
 
+### Firefox
+
+`node store/build-firefox.mjs` writes the version for Firefox to `dist/firefox/`. To try it, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the `manifest.json` there. Firefox removes it again when it is closed.
+
 ## How it works
 
-- There is no build step and no dependency, only the tests need Playwright.
+- There is no build step for Chrome and no dependency, only the tests need Playwright. The version for Firefox has the same code, `store/build-firefox.mjs` only changes the manifest and a few texts. What differs at runtime asks `lib/browser.js`.
 - Bookmarks stay in the browser. A bookmark widget shows a folder, sorts it by drag and drop and manages its subfolders.
 - The number of columns follows the width of the window or is fixed. Each profile remembers an arrangement per number of columns. Widgets can span several columns (`lib/layout.js`).
 - Everything is stored in `chrome.storage.local` (structure: `lib/store.js`). The contents of widgets, timers, the place for the weather, weather data, cached feeds and calendar events are encrypted with AES-GCM (`lib/vault.js`). The key can't be extracted and is kept in IndexedDB of the same browser profile, so this doesn't protect against someone with full access to your user account. Layout, settings, names of profiles and background images are not encrypted. Exported boards are readable unless you protect them with a password (`lib/locked-file.js`).
@@ -46,6 +50,8 @@ Run all of them, or only those with a matching name:
 npm test
 npm test -- toast
 ```
+
+`npm run test:firefox` builds the version for Firefox and checks what differs there. `FIREFOX=/path/to/firefox` chooses the browser.
 
 Weather service and search engine are simulated. `node weather.mjs real` asks the real weather service.
 

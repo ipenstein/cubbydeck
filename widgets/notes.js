@@ -1,13 +1,12 @@
 import { h, t, icon, iconButton } from '../lib/dom.js';
 import { swatchOf } from '../lib/accent.js';
-import { colorPicker } from '../lib/color-picker.js';
+import { colorPicker, NO_COLOR } from '../lib/color-picker.js';
 import { dragNote, registerStack } from '../lib/note-drag.js';
 import { continueList, renderMarkdown, setTask, toggleMark } from '../lib/markdown.js';
 import * as notes from '../lib/notes.js';
 import { guard, toast } from '../lib/ui.js';
 
 const MOVE_TIME = 200; // ms
-const NO_COLOR = 'linear-gradient(135deg, transparent 46%, var(--danger) 46% 54%, transparent 54%), var(--raised)';
 const CHEATS = [['# ', 'cheatHeading'], ['- ', 'cheatList'], ['- [ ] ', 'cheatTask'], ['**', 'cheatBold'], ['*', 'cheatItalic'], ['`', 'cheatCode'], ['> ', 'cheatQuote'], ['| ', 'cheatTable']];
 
 /** What can be written, shown in an empty note. */
@@ -38,6 +37,14 @@ export default {
 
     const cheats = cheatSheet(`cheats-${id}`);
     const text = h('textarea', { class: 'notes', 'aria-label': t('widgetNotes'), rows: 4 });
+    if (!CSS.supports('field-sizing: content')) { // Firefox up to 151
+      const fit = () => {
+        text.style.height = 'auto';
+        text.style.height = `${text.scrollHeight}px`;
+      };
+      text.addEventListener('input', fit);
+      text.addEventListener('focus', fit);
+    }
     const field = h('div', { class: 'note-edit' }, cheats, text);
     // Formatted note, shown while it isn't being edited.
     const view = h('div', { class: 'note-view', tabindex: 0, role: 'group', 'aria-label': t('noteView') });

@@ -129,7 +129,8 @@ await step('manage', async () => {
   const row = d.locator('.calendar-rows > div');
   await row.nth(0).getByRole('textbox').fill('Privat');
   const button = row.nth(0).locator('.color-button');
-  const before = await button.evaluate((el) => getComputedStyle(el).backgroundImage);
+  const shown = () => button.evaluate((el) => getComputedStyle(el, '::before').backgroundColor);
+  const before = await shown();
   await button.click();
   const palette = d.locator('.color-palette:popover-open');
   await palette.locator('input:focus').waitFor(); // it is placed and gets the focus a moment after it opens
@@ -142,7 +143,7 @@ await step('manage', async () => {
   ok(await palette.count() === 0 && await d.count() === 1, 'Enter takes it, the form stays');
   await button.click();
   await palette.getByRole('radio', { name: 'Rot' }).click();
-  ok(await palette.count() === 0 && await button.evaluate((el) => getComputedStyle(el).backgroundImage) !== before, 'a click takes it');
+  ok(await palette.count() === 0 && await shown() !== before, 'a click takes it');
   await row.nth(1).getByLabel('Im Widget zeigen').uncheck();
   await press('Speichern', d);
   ok(!(await titles()).includes('Feiertag'), 'hides a calendar');

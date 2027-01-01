@@ -715,6 +715,15 @@
       }
     }
   },
+  "weatherConsent": {
+    "message": "For the weather, CubbyDeck sends the place to Open-Meteo. Firefox needs your consent for that."
+  },
+  "weatherConsentGive": {
+    "message": "Agree"
+  },
+  "weatherNoConsent": {
+    "message": "Without your consent, CubbyDeck can’t look up places or load the weather."
+  },
   "weatherRainChance": {
     "message": "Rain $P1$%",
     "placeholders": {
@@ -2355,6 +2364,9 @@
   },
   "tintAccent": {
     "message": "Like the accent color"
+  },
+  "tintNone": {
+    "message": "No tint"
   },
   "bgPick": {
     "message": "Choose image"

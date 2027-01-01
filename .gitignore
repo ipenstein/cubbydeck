@@ -14,5 +14,8 @@ node_modules/
 # Screenshots and reports of a design skill
 .taste-skill/
 
+# Written by store/build-firefox.mjs
+dist/
+
 .DS_Store
 Thumbs.db

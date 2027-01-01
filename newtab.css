@@ -231,6 +231,8 @@ body { --blurred: var(--blurred-light, none); }
 .entry { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 6px 8px; border: 0; border-radius: var(--radius-s); background: none; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .entry:hover { background: var(--raised); }
 .favicon { width: 18px; height: 18px; flex: none; }
+.favicon.letter { display: grid; place-items: center; border-radius: 22%; background: var(--letter); color: #fff; font-weight: 700; font-size: 11px; line-height: 1; user-select: none; }
+:is(.view-tiles, .view-icons) .favicon.letter { font-size: 16px; }
 .entry .icon-folder { color: var(--muted); }
 .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .edit { position: absolute; top: 3px; right: 3px; background: var(--raised); opacity: 0; }
@@ -603,6 +605,14 @@ legend { margin-bottom: 6px; padding: 0; }
 
 ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
 /* The card is taller than the widget. Both keep their proportions, while the frame around them changes its size. */
+/* The other widgets only move, so one picture of each is enough. The new page appears on top of the old one. */
+::view-transition-old(*) { display: none; }
+::view-transition-new(*) { animation-name: none; mix-blend-mode: normal; }
+::view-transition-old(root), ::view-transition-old(stage) { display: block; }
+::view-transition-old(root) { animation-name: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation-name: appear; } /* the one of the browser adds the light of both pictures */
+@keyframes appear { from { opacity: 0; } }
+::view-transition-new(stage) { animation-name: revert-layer; mix-blend-mode: revert-layer; }
 ::view-transition-group(stage) { z-index: 1; overflow: clip; border-radius: var(--radius-l); }
 
 /* Tab parking */
@@ -796,8 +806,9 @@ textarea.tool-text { display: block; max-height: 50vh; resize: vertical; }
 .calendar-rows select { width: 100%; height: 32px; padding: 0 6px; border: 1px solid var(--control-line); border-radius: var(--radius-s); background: var(--field, none); font-size: var(--text-s); }
 .calendar-rows select:disabled { opacity: .5; }
 .color-picker { display: flex; }
-.color-button { width: 36px; height: 36px; padding: 0; border: 1px solid var(--control-line); border-radius: var(--radius-s); background: radial-gradient(circle closest-side, var(--color) 60%, transparent calc(60% + 1px)); cursor: pointer; }
-.color-button:hover { background-color: var(--raised); }
+.color-button { width: 36px; height: 36px; padding: 0; border: 1px solid var(--control-line); border-radius: var(--radius-s); background: none; cursor: pointer; }
+.color-button::before { content: ""; display: block; width: 22px; height: 22px; margin: auto; border-radius: 50%; background: var(--color); }
+.color-button:hover { background: var(--raised); }
 .color-palette { position: fixed; inset: auto; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--panel); box-shadow: var(--shadow-menu); }
 .color-palette:popover-open { display: grid; grid-template-columns: repeat(7, 28px); gap: 10px; }
 .color-palette > label { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; cursor: pointer; }
