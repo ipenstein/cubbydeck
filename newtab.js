@@ -3,6 +3,7 @@ import { folderPicker } from './lib/bookmarks.js';
 import { placePicker } from './lib/place-picker.js';
 import { formDialog, FormError, guard, moveInMenu, toast } from './lib/ui.js';
 import { draggable } from './lib/drag.js';
+import { canJoin, join, markJoin } from './lib/note-drag.js';
 import { initTooltips } from './lib/tooltip.js';
 import { exportFile, lastExport, openBoardSettings } from './settings.js';
 import { quickSearch } from './quick-search.js';
@@ -88,6 +89,7 @@ function mount(widget) {
     replaceFolders: store.replaceFolders,
     setActions: (...els) => actions.replaceChildren(...els),
     openSettings: () => openWidgetSettings(id),
+    board: { showSpot, add: addAt },
     minimize: () => guard(() => minimize(id)),
     focusMode: (options) => enterFocus({ source: () => el, minimize: () => toPill(id, 'focus'), ...options }),
   };
@@ -323,7 +325,7 @@ function showProfiles() {
 const switchProfile = (id) => guard(() => store.switchTo(id));
 
 /** Brings a widget into view, also from another profile. line: the one to show in a note. */
-async function showWidget(id, profileId, line) {
+async function showWidget(id, profileId, line, part) {
   leaveFocus();
   if (!mounted.has(id)) await store.switchTo(profileId);
   if (!mounted.has(id)) return;
@@ -332,6 +334,7 @@ async function showWidget(id, profileId, line) {
   // The content is read and the widget expands first.
   await new Promise((resolve) => { setTimeout(resolve, FOLD_TIME + 60); });
   if (!el.isConnected) return;
+  el.dispatchEvent(new CustomEvent('reveal', { detail: part }));
   const lines = [...el.querySelectorAll('.note-view [data-line]')].filter((x) => Number(x.dataset.line) <= line);
   (lines.at(-1) ?? el).scrollIntoView({ block: el.offsetHeight < window.innerHeight && !lines.length ? 'nearest' : 'center' });
   el.classList.remove('found');
@@ -385,7 +388,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 async function applyBackground() {
-  const { accent, background, backgroundColor, gradient, surface } = store.getState().settings;
+  const { accent, background, backgroundColor, gradient, surface, tint } = store.getState().settings;
   const turn = applyBackground.turn = (applyBackground.turn ?? 0) + 1;
   const image = background === 'image' ? await store.getBackgroundImage() : null;
   if (turn !== applyBackground.turn) return; // another background has been chosen meanwhile
@@ -406,13 +409,13 @@ async function applyBackground() {
   style.setProperty('--tone', tone);
   document.body.classList.toggle('toned', Boolean(tone) && surface === 'paper');
 
-  const colors = accentStyle(accent, background === 'color' ? colorTone(backgroundColor) : tone, surface);
+  const colors = accentStyle(accent, background === 'color' ? colorTone(backgroundColor) : tone, surface, tint);
   for (const [name, value] of Object.entries(colors)) document.documentElement.style.setProperty(name, value);
   if (!store.isTrial() && store.isLatest()) localStorage.setItem('accent', JSON.stringify(colors)); // for theme.js
 
-  // What shines through mica
+  // What shines through mica and, on paper, through a stack of notes
   style.setProperty('--shade', background === 'color' ? shadeFor(backgroundColor, gradient) : 0);
-  const copies = image && surface === 'mica' ? await blurredCopies(image) : null;
+  const copies = image ? await blurredCopies(image) : null;
   if (turn !== applyBackground.turn) return;
   for (const scheme of ['light', 'dark']) style.setProperty(`--blurred-${scheme}`, copies ? `url("${copies[scheme]}")` : 'none');
 }
@@ -442,11 +445,44 @@ function showPreview(items) {
   position();
 }
 
+/**
+ * Notes widget whose notes a dragged one would join. x, y: on the board. It is looked for where it would
+ * be without the dragged one, as widgets move out of its way. Near its upper and lower edge, that takes a place beside it.
+ */
+function joinTarget(others, item, count, x, y) {
+  const { tops } = pack(others, count, heightOf, GAP);
+  const step = columnStep(count);
+  for (const { id, col, span } of others) {
+    if (!canJoin(item.id, id) || x < col * step || x > (col + span) * step - GAP) continue;
+    const top = tops.get(id);
+    const height = heightOf(id);
+    const edge = clamp(height * 0.2, 12, 40);
+    if (y >= top + edge && y <= top + height - edge) return id;
+  }
+  return null;
+}
+
+/** Marks where a new widget would land, null for nowhere. */
+function showSpot(point) {
+  board.querySelector('.spot')?.remove();
+  if (!point) return;
+  const count = visibleCount();
+  const box = board.getBoundingClientRect();
+  const step = columnStep(count);
+  const col = clamp(Math.floor((point.x - box.left) / step), 0, count - 1);
+  const items = place(store.getLayout(count), { id: 'spot', col, span: 1 }, count, point.y - box.top);
+  const spot = h('div', { class: 'spot' });
+  Object.assign(spot.style, { left: `${col * step}px`, width: `${step - GAP}px`, top: `${pack(items, count, heightOf, GAP).tops.get('spot') - GAP / 2}px` });
+  board.append(spot);
+}
+
 function startDrag(event, el) {
   const count = Number(board.dataset.columns);
   const colOffset = Math.floor((event.clientX - el.getBoundingClientRect().left) / columnStep(count));
   const items = startPreview();
   const item = items.find((o) => o.id === el.dataset.id);
+  const others = items.filter((o) => o !== item);
+  let into = null;
   board.classList.add('moving');
   return {
     parent: board,
@@ -454,11 +490,18 @@ function startDrag(event, el) {
       if (!preview) return;
       const box = board.getBoundingClientRect();
       const col = clamp(Math.floor((x - box.left) / columnStep(count)) - colOffset, 0, count - item.span);
-      showPreview(place(items, { ...item, col }, count, y - box.top));
+      into = joinTarget(others, item, count, x - box.left, y - box.top);
+      markJoin(into && mounted.get(into).el);
+      el.classList.toggle('joining', into !== null);
+      showPreview(into ? others : place(items, { ...item, col }, count, y - box.top));
     },
-    end(dropped) {
+    async end(dropped) {
       board.classList.remove('moving');
-      if (preview) endPreview(dropped);
+      markJoin(null);
+      // It doesn't come back into view before it is removed.
+      if (dropped && into) await guard(() => join(item.id, into));
+      el.classList.remove('joining');
+      if (preview) endPreview(dropped && !into);
     },
   };
 }
@@ -586,7 +629,9 @@ async function widgetForm(widget) {
   const controls = [];
   for (const f of def.fields) {
     const value = widget.config[f.key];
-    if (f.type === 'folder') {
+    if (f.hidden) {
+      readers[f.key] = () => value;
+    } else if (f.type === 'folder') {
       const picker = await folderPicker({ selected: value });
       controls.push(picker.el);
       readers[f.key] = () => picker.resolve();
@@ -677,6 +722,18 @@ async function addWidget(type, point = null) {
     });
     if (!confirmed) return;
   }
+  await insertWidget(widget, point);
+}
+
+/** Adds a widget with content at a window position. Resolves to its id. */
+async function addAt(type, content, point) {
+  const widget = store.createWidget(type);
+  await store.setData(widget.id, content);
+  await insertWidget(widget, point);
+  return widget.id;
+}
+
+async function insertWidget(widget, point) {
   const count = visibleCount();
   const items = store.getLayout(count);
   const item = { id: widget.id, col: 0, span: 1 };

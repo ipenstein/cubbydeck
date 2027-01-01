@@ -237,7 +237,7 @@ export default {
     const packButton = (item) => item.pack > 0 && h('button', {
       type: 'button', class: 'button small', dataset: { key: `pack-${item.id}` }, 'data-tip': t('addPack'),
       'aria-label': `${t('addPack')}: ${item.name}`, onclick: () => addPack(item),
-    }, `+ ${number(item.pack)}`);
+    }, t('addPackCount', number(item.pack)));
 
     const editButton = (item) => iconButton('edit', t('editNamed', item.name), () => guard(() => editMed(item)), { class: 'icon-button edit' });
 
@@ -304,9 +304,12 @@ export default {
         parts.push(h('div', { class: 'notice' }, h('span', {}, `${dayText(past.day)}: ${plural('openIntakes', past.count)}`),
           h('button', { type: 'button', class: 'button small', dataset: { key: 'past' }, onclick: () => show(past.day) }, t('catchUp'))));
       }
+      // What runs out in the next days comes first, everything else can wait below the intakes.
+      const later = [];
       for (const item of data.meds.filter((m) => med.isLow(data, m, current))) {
         const isEmpty = med.stockRange(data, item, current)?.days === 0 || item.stock <= 0;
-        parts.push(h('div', { class: `notice low${isEmpty ? ' bad' : ''}` }, icon('warning'),
+        const urgent = med.isUrgent(data, item, current);
+        (urgent ? parts : later).push(h('div', { class: `notice low${isEmpty ? ' bad' : ''}${urgent ? '' : ' later'}` }, icon('warning'),
           h('span', {}, h('strong', {}, item.name), h('br'), stockText(item)), packButton(item)));
       }
 
@@ -341,7 +344,7 @@ export default {
         }))));
       }
 
-      parts.push(h('details', { class: 'all-meds', open: listOpen, ontoggle: (e) => { listOpen = e.target.open; } },
+      parts.push(...later, h('details', { class: 'all-meds', open: listOpen, ontoggle: (e) => { listOpen = e.target.open; } },
         h('summary', { dataset: { key: 'list' } }, t('allMeds', data.meds.length)),
         h('ul', {}, data.meds.map((item) => {
           const next = item.rhythm !== 'needed' && item.rhythm !== 'daily' && med.nextDay(data, item, current);

@@ -56,10 +56,10 @@
     "message": "Widget background"
   },
   "surfaceMica": {
-    "message": "Mica, translucent"
+    "message": "Mica"
   },
   "surfacePaper": {
-    "message": "Paper, warm"
+    "message": "Paper"
   },
   "background": {
     "message": "Page background"
@@ -196,19 +196,19 @@
     "message": "Clock"
   },
   "widgetClockShort": {
-    "message": "Time and date, with the weather if you like."
+    "message": "Time, date and timers, with the weather if you like."
   },
   "widgetClockLong": {
-    "message": "Shows the time and date. Enter a place to add the current weather."
+    "message": "Shows the time and date. Enter a place to add the current weather. The timer button sets timers by minutes or time of day."
   },
   "widgetNotes": {
     "message": "Notes"
   },
   "widgetNotesShort": {
-    "message": "Write down thoughts and lists, with Markdown too."
+    "message": "Keep thoughts and lists, on several sheets if you like."
   },
   "widgetNotesLong": {
-    "message": "Click into the note and start writing, it is saved by itself. Markdown turns it into headings, lists and tasks to check off."
+    "message": "Click the note and start writing, it is saved automatically. The plus adds more notes, which form a stack. Each can have a title and a color. Drag notes to another notes widget or to a free spot."
   },
   "folder": {
     "message": "Folder"
@@ -308,9 +308,6 @@
   },
   "markdown": {
     "message": "Format Markdown"
-  },
-  "notesPlaceholderMarkdown": {
-    "message": "Write a note, Markdown works too…"
   },
   "noteView": {
     "message": "Note, press Enter to edit"
@@ -613,6 +610,14 @@
   },
   "addPack": {
     "message": "Add a new pack to the stock"
+  },
+  "addPackCount": {
+    "message": "Pack + $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "packAdded": {
     "message": "$P1$ added to “$P2$”",
@@ -953,7 +958,7 @@
     }
   },
   "parkingNoTabs": {
-    "message": "No tabs to park"
+    "message": "No open tabs to park."
   },
   "parkingNothing": {
     "message": "There are no tabs to park in this window."
@@ -1104,6 +1109,14 @@
   },
   "base64Binary": {
     "message": "The content isn't text but binary data."
+  },
+  "example": {
+    "message": "e.g. $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "regexPattern": {
     "message": "Regular expression"
@@ -1601,7 +1614,7 @@
     }
   },
   "lookScopeShared": {
-    "message": "Applies to all profiles without their own appearance, the columns to all."
+    "message": "Applies to profiles without their own appearance. The columns apply to all."
   },
   "iconLayers": {
     "message": "Layers"
@@ -2121,7 +2134,7 @@
     "message": "Quick search"
   },
   "quickPlaceholder": {
-    "message": "Search bookmarks, notes and snippets"
+    "message": "Search bookmarks, notes, events and more"
   },
   "quickBookmarks": {
     "message": "Bookmarks"
@@ -2156,7 +2169,7 @@
     "message": "Find things quickly"
   },
   "welcome_search_text": {
-    "message": "Press **Alt+K** to search bookmarks, notes and snippets at once. This also works while you are on another page."
+    "message": "Press **Alt+K** to search bookmarks, notes, snippets and events at once. This also works while you are on another page."
   },
   "quickKeyClose": {
     "message": "close"
@@ -2336,5 +2349,183 @@
   },
   "popupTitle": {
     "message": "Add this page"
+  },
+  "tint": {
+    "message": "Tint of the widgets"
+  },
+  "tintAccent": {
+    "message": "Like the accent color"
+  },
+  "bgPick": {
+    "message": "Choose image"
+  },
+  "bgOther": {
+    "message": "Choose another image"
+  },
+  "bgCurrent": {
+    "message": "Current background image"
+  },
+  "bgNew": {
+    "message": "New background image"
+  },
+  "calendarRemind": {
+    "message": "Reminder before events of $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remindNever": {
+    "message": "No reminder"
+  },
+  "remindMinutes": {
+    "message": "$P1$ minutes before",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remindHour": {
+    "message": "1 hour before"
+  },
+  "quickEvents": {
+    "message": "Events"
+  },
+  "timerNew": {
+    "message": "Set a timer"
+  },
+  "timerPlaceholder": {
+    "message": "e.g. 4 tea or 4:30 pm"
+  },
+  "timerMinutes": {
+    "message": "$P1$ min",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timerHint": {
+    "message": "Minutes or a time of day, with a note if you like. Only rings while Chrome is running."
+  },
+  "timerInvalid": {
+    "message": "Enter minutes such as 10 or a time such as 4:30 pm."
+  },
+  "timerMore": {
+    "message": "$P1$ minutes more",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timerEnd": {
+    "message": "End"
+  },
+  "timerOver": {
+    "message": "Time is up"
+  },
+  "timerOverAt": {
+    "message": "Ended at $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timerAt": {
+    "message": "$P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteAdd": {
+    "message": "New note"
+  },
+  "noteNew": {
+    "message": "Empty note"
+  },
+  "noteDelete": {
+    "message": "Delete note"
+  },
+  "noteColor": {
+    "message": "Color of the note"
+  },
+  "noteNoColor": {
+    "message": "No color"
+  },
+  "cheatIntro": {
+    "message": "Start writing or use Markdown:"
+  },
+  "cheatHeading": {
+    "message": "Heading, ## for smaller ones"
+  },
+  "cheatHeadingSample": {
+    "message": "Title"
+  },
+  "cheatList": {
+    "message": "List, 1. with numbers"
+  },
+  "cheatListSample": {
+    "message": "Item"
+  },
+  "cheatTask": {
+    "message": "Task to check off"
+  },
+  "cheatTaskSample": {
+    "message": "Text"
+  },
+  "cheatBold": {
+    "message": "Bold, also with Ctrl+B"
+  },
+  "cheatBoldSample": {
+    "message": "bold"
+  },
+  "cheatItalic": {
+    "message": "Italic, also with Ctrl+I"
+  },
+  "cheatItalicSample": {
+    "message": "italic"
+  },
+  "cheatCode": {
+    "message": "Code, ``` for several lines"
+  },
+  "cheatCodeSample": {
+    "message": "code"
+  },
+  "cheatQuote": {
+    "message": "Quote"
+  },
+  "cheatQuoteSample": {
+    "message": "Text"
+  },
+  "cheatTable": {
+    "message": "Table, below it |---|---|"
+  },
+  "cheatTableSample": {
+    "message": "A | B |"
+  },
+  "noteMoved": {
+    "message": "“$P1$” moved",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteJoined": {
+    "message": "Note added to the stack"
+  },
+  "notesJoined": {
+    "message": "$P1$ notes added to the stack",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

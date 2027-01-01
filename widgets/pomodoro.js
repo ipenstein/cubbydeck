@@ -1,33 +1,13 @@
 import { h, t, icon, iconButton } from '../lib/dom.js';
 import { guard, popupMenu } from '../lib/ui.js';
 import * as pomodoro from '../lib/pomodoro.js';
+import { progressRing } from '../lib/progress-ring.js';
 
 const SOUND_ICONS = { rain: 'rain', sea: 'waves', stream: 'stream', forest: 'tree', wind: 'wind', fire: 'fire', cafe: 'cup', noise: 'levels' };
 const clock = (ms) => {
   const seconds = Math.ceil(ms / 1000);
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 };
-
-/** Circle that fills up: { el, set(share) }. width: of the line, as a part of the size. */
-function progressRing(width) {
-  const svg = (name, attributes) => {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', name);
-    for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
-    return el;
-  };
-  const size = 200;
-  const circle = { cx: size / 2, cy: size / 2, r: (size * (1 - width)) / 2, pathLength: 1, 'stroke-width': size * width };
-  const el = svg('svg', { viewBox: `0 0 ${size} ${size}`, class: 'progress-ring', 'aria-hidden': 'true' });
-  const done = svg('circle', { ...circle, class: 'done' });
-  el.append(svg('circle', circle), done);
-  return {
-    el,
-    set(share) {
-      done.style.strokeDashoffset = 1 - share;
-      done.style.visibility = share > 0 ? '' : 'hidden'; // the round end would leave a dot
-    },
-  };
-}
 
 const progress = (state) => Math.min(1, 1 - pomodoro.timeLeft(state) / pomodoro.duration(state));
 const actionOf = ({ endsAt, remaining }) => t(endsAt !== null ? 'pomodoroPause' : remaining === null ? 'pomodoroStart' : 'pomodoroResume');
@@ -191,7 +171,7 @@ export default {
     const toggle = h('button', { type: 'button', class: 'pill-toggle', onclick: () => act(startOrPause) }, circle.el, symbol);
     const label = t(minimized === 'focus' ? 'focusEnter' : 'pomodoroOpen');
     const time = h('button', {
-      type: 'button', class: 'pill-time focus-target', 'aria-label': label, 'data-tip': label, onclick: () => (minimized === 'focus' ? focus.enter() : open()),
+      type: 'button', class: 'pill-time focus-target', onclick: () => (minimized === 'focus' ? focus.enter() : open()),
     });
     el.append(toggle, time);
 
@@ -226,6 +206,10 @@ export default {
         symbol.replaceChildren(icon(state.endsAt === null ? 'play' : 'pause'));
         toggle.setAttribute('aria-label', actionOf(state));
         toggle.dataset.tip = actionOf(state);
+        // Too much for the pill itself
+        const about = `${t(`pomodoro_${state.phase}`)}, ${t('pomodoroRoundOf', state.round, state.plan.rounds)}`;
+        time.dataset.tip = about;
+        time.setAttribute('aria-label', `${label}. ${about}`);
         sounds.paint();
         view.paintTime();
         if (state.phase !== phase && state.finished) el.classList.add('changed'); // a new phase draws attention once

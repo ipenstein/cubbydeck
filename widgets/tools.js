@@ -9,7 +9,7 @@ const copy = (text) => guard(async () => {
   await navigator.clipboard.writeText(text);
   toast(t('copied'));
 });
-const area = (label, rows = 4) => h('textarea', { class: 'tool-text', rows, spellcheck: 'false', 'aria-label': label, placeholder: label });
+const area = (label, rows = 4, hint = label) => h('textarea', { class: 'tool-text', rows, spellcheck: 'false', 'aria-label': label, placeholder: hint });
 const button = (label, onclick, props = {}) => h('button', { type: 'button', class: 'button small', onclick, ...props }, label);
 const status = () => h('p', { class: 'tool-status', role: 'status' });
 
@@ -20,7 +20,7 @@ const results = (rows) => h('dl', { class: 'tool-results' }, rows.map(([label, v
 /* Each tool returns its elements and may return a cleanup function. Nothing typed in here is stored. */
 
 function json() {
-  const text = area('JSON', 7);
+  const text = area('JSON', 7, t('example', '{"name": "Mia"}'));
   const info = status();
   const check = () => {
     const error = text.value.trim() ? tools.jsonError(text.value) : null;
@@ -212,7 +212,7 @@ function size() {
 }
 
 function regex() {
-  const pattern = h('input', { type: 'text', class: 'tool-text', spellcheck: 'false', 'aria-label': t('regexPattern'), placeholder: t('regexPattern') });
+  const pattern = h('input', { type: 'text', class: 'tool-text', spellcheck: 'false', 'aria-label': t('regexPattern'), placeholder: t('example', '\\d{4}') });
   const flags = h('input', { type: 'text', class: 'tool-text regex-flags', spellcheck: 'false', 'aria-label': t('regexFlags'), value: 'g' });
   const text = area(t('regexText'));
   const info = status();

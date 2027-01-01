@@ -47,6 +47,7 @@ await step('timer', async () => {
   await pill.getByRole('button', { name: 'Starten' }).click();
   await wait(1300);
   ok(/^24:5\d$/.test(await time.textContent()) && (await stored()).endsAt !== null, 'starts and counts', await time.textContent());
+  ok(await time.getAttribute('data-tip') === 'Fokus, Runde 1 von 4' && (await time.getAttribute('aria-label')).startsWith('Widget öffnen'), 'tells the round', await time.getAttribute('data-tip'));
   ok(await pill.locator('circle.done').evaluate((el) => Number(el.style.strokeDashoffset)) < 1, 'the ring fills up');
   await pill.getByRole('button', { name: 'Anhalten' }).click();
   await wait(300);

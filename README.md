@@ -23,11 +23,11 @@ After changing the code, click the reload button of the extension on `chrome://e
 - There is no build step and no dependency, only the tests need Playwright.
 - Bookmarks stay in the browser. A bookmark widget shows a folder, sorts it by drag and drop and manages its subfolders.
 - The number of columns follows the width of the window or is fixed. Each profile remembers an arrangement per number of columns. Widgets can span several columns (`lib/layout.js`).
-- Everything is stored in `chrome.storage.local` (structure: `lib/store.js`). The contents of widgets, the place for the weather, weather data, cached feeds and calendar events are encrypted with AES-GCM (`lib/vault.js`). The key can't be extracted and is kept in IndexedDB of the same browser profile, so this doesn't protect against someone with full access to your user account. Layout, settings, names of profiles and background images are not encrypted. Exported boards are readable unless you protect them with a password (`lib/locked-file.js`).
+- Everything is stored in `chrome.storage.local` (structure: `lib/store.js`). The contents of widgets, timers, the place for the weather, weather data, cached feeds and calendar events are encrypted with AES-GCM (`lib/vault.js`). The key can't be extracted and is kept in IndexedDB of the same browser profile, so this doesn't protect against someone with full access to your user account. Layout, settings, names of profiles and background images are not encrypted. Exported boards are readable unless you protect them with a password (`lib/locked-file.js`).
 - Profiles share one pool of widgets, their arrangements tell which belong to them (`lib/board.js`). `getState()` and `update()` in `lib/store.js` only show the current profile. Copying a profile copies its widgets with their contents, except those marked as `shareable` (medication, habits, snippets, parked tabs, feeds, calendars), which both profiles then use.
 - To add a type of widget, create a module in `widgets/` and list it in `widgets/index.js`, which describes the interface.
-- Alt+K searches bookmarks, notes and snippets of all profiles (`quick-search.js`, `lib/find.js`). It is a shortcut of the browser, so it also works on other pages.
-- Calendars are read from iCal links (`lib/calendars.js`). `lib/ical.js` works out repeated events and time zones. It is read-only and has no logins.
+- Alt+K searches bookmarks, notes, snippets and upcoming events of all profiles (`quick-search.js`, `lib/find.js`). It is a shortcut of the browser, so it also works on other pages.
+- Calendars are read from iCal links (`lib/calendars.js`). `lib/ical.js` works out repeated events and time zones. It is read-only and has no logins. `lib/reminders.js` notifies before events, if that is turned on for a calendar.
 - The pomodoro timer runs in `background.js`. `audio.html` plays the sounds, recordings in the public domain (`sounds/README.md`) and computed noise. The focus mode (`focus-mode.js`) shows only the timer and blurs the background.
 - Texts are in `_locales/en` and `_locales/de`.
 - The weather comes from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use only). It receives the search text and coordinates rounded to about 1 km, and only if you choose a place.
@@ -58,8 +58,8 @@ Weather service and search engine are simulated. `node weather.mjs real` asks th
 | `unlimitedStorage` | Keeps Chrome from deleting the key and the data when disk space is low |
 | `favicon` | Icons of bookmarks from the browser cache |
 | `search` | Web search with the default search engine |
-| `alarms` | The pomodoro timer keeps running without an open tab |
-| `notifications` | Tells when a focus time or break is over |
+| `alarms` | The pomodoro timer, the timers of the clock and reminders of events work without an open tab |
+| `notifications` | Tells when a focus time, a break or a timer is over, reminds of events |
 | `offscreen` | Invisible page that plays the sounds |
 | `tabs`, `tabGroups` (asked for when needed) | Titles, addresses and groups of open tabs for tab parking |
 | Access to single websites (asked for when needed) | Load the feeds and calendars you add |

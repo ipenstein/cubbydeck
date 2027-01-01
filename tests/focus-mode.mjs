@@ -31,8 +31,8 @@ await step('enter', async () => {
 
 await step('use', async () => {
   await p.keyboard.press('Enter');
-  await wait(1200);
-  ok(/^24:5\d$/.test(await card.locator('.pomodoro-time').textContent()) && (await stored()).endsAt !== null, 'runs');
+  await card.getByText(/^24:5\d$/).waitFor().catch(() => {});
+  ok(/^24:5\d$/.test(await card.locator('.pomodoro-time').textContent()) && (await stored()).endsAt !== null, 'runs', await card.locator('.pomodoro-time').textContent());
   ok(await card.locator('circle.done').evaluate((el) => Number(el.style.strokeDashoffset)) < 1, 'the ring fills up');
   await card.getByRole('button', { name: 'Regen' }).click();
   await wait(300);

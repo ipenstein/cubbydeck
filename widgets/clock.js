@@ -1,4 +1,7 @@
-import { h, t, icon } from '../lib/dom.js';
+import { h, t, icon, iconButton } from '../lib/dom.js';
+import { progressRing } from '../lib/progress-ring.js';
+import * as timers from '../lib/timers.js';
+import { guard, popupMenu } from '../lib/ui.js';
 import { describe, getWeather } from '../lib/weather.js';
 
 const CHECK_EVERY = 5 * 60000; // ms, getWeather() decides whether to ask the service
@@ -37,6 +40,100 @@ function showWeather(body, place, lang) {
   };
 }
 
+const PRESETS = [5, 10, 15, 30]; // minutes
+
+function rest(ms) {
+  const seconds = Math.max(0, Math.ceil(ms / 1000));
+  const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+  return (parts[0] ? parts : parts.slice(1)).map((n) => String(n).padStart(2, '0')).join(':');
+}
+
+/** Adds the timers to the widget: running ones as pills, and a form behind a button. Returns a function that stops it. */
+function showTimers(body, setActions, lang) {
+  const pills = h('div', { class: 'timers', hidden: true });
+  const input = h('input', { type: 'text', 'aria-label': t('timerNew'), placeholder: t('timerPlaceholder'), autocomplete: 'off', maxlength: 80 });
+  const error = h('p', { class: 'form-error', role: 'alert' });
+  const form = h('form', { class: 'timer-form', hidden: true, novalidate: true }, input,
+    h('div', { class: 'timer-presets' }, PRESETS.map((n) => h('button', { type: 'button', class: 'button small', onclick: () => begin(`${n} ${input.value}`) }, t('timerMinutes', n)))),
+    error, h('p', { class: 'hint' }, t('timerHint')));
+  const toggle = iconButton('timer', t('timerNew'), () => show(form.hidden), { 'aria-expanded': 'false' });
+  const time = new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit' });
+  let views = []; // { timer, paint(), remove() }
+  let shown = '';
+
+  function show(on) {
+    form.hidden = !on;
+    toggle.setAttribute('aria-expanded', String(on));
+    error.textContent = '';
+    input.value = '';
+    if (on) input.focus();
+  }
+  function begin(text) {
+    const timer = timers.parse(text);
+    if (!timer) {
+      error.textContent = t('timerInvalid');
+      input.focus();
+      return;
+    }
+    show(false);
+    guard(() => timers.add(timer));
+  }
+  form.addEventListener('submit', (event) => { event.preventDefault(); begin(input.value); });
+  form.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    show(false);
+    toggle.focus();
+  });
+
+  /** A click offers to end the timer or to make it longer. */
+  function pillOf(timer) {
+    const { id, name, clock, start, end, over } = timer;
+    const circle = !clock && !over && progressRing(0.11);
+    const value = h('b', {});
+    const el = h('button', { type: 'button', class: `timer${over ? ' over' : ''}`, dataset: { id }, 'aria-haspopup': 'menu', 'data-tip': '' },
+      circle ? circle.el : icon('bell'), value, name && h('span', { class: 'label' }, name));
+    const menu = popupMenu(name || t('timerNew'), [
+      ['plus', t('timerMore', timers.MORE), () => timers.extend(id)], ['close', t('timerEnd'), () => timers.remove(id)],
+    ]);
+    menu.attach(el);
+    const paint = () => {
+      value.textContent = over ? t('timerOver') : clock ? t('timerAt', time.format(end)) : rest(end - Date.now());
+      circle?.set?.(Math.min(1, (Date.now() - start) / (end - start)));
+    };
+    paint();
+    return { timer, el, paint, remove: () => menu.remove() };
+  }
+
+  function paint(list) {
+    const state = JSON.stringify(list);
+    if (state === shown) return;
+    shown = state;
+    const focused = pills.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+    views.forEach((view) => view.remove());
+    views = list.map(pillOf);
+    pills.replaceChildren(...views.map((view) => view.el));
+    pills.hidden = !list.length;
+    if (focused) (views.find((view) => view.timer.id === focused)?.el ?? toggle).focus();
+  }
+
+  setActions(toggle);
+  body.append(form, pills);
+  guard(async () => paint(await timers.read()));
+  const stop = timers.onChange(paint);
+  // The background ends timers as well, but alarms may come late. With an open tab it is exact.
+  const ticking = setInterval(() => {
+    if (!views.length) return;
+    views.forEach((view) => view.paint());
+    if (views.some(({ timer }) => !timer.over && timer.end <= Date.now())) guard(() => timers.finish());
+  }, 250);
+  return () => {
+    clearInterval(ticking);
+    stop();
+    views.forEach((view) => view.remove());
+  };
+}
+
 export default {
   type: 'clock',
   label: 'widgetClock',
@@ -47,7 +144,7 @@ export default {
     { key: 'seconds', type: 'checkbox', label: 'showSeconds', default: false },
     { key: 'place', type: 'place', label: 'weatherPlace', default: null },
   ],
-  render({ body, config }) {
+  render({ body, config, setActions }) {
     const lang = chrome.i18n.getUILanguage();
     const time = new Intl.DateTimeFormat(lang, {
       hour: '2-digit', minute: '2-digit', second: config.seconds ? '2-digit' : undefined,
@@ -67,6 +164,7 @@ export default {
     };
     tick();
     const stopWeather = config.place ? showWeather(body, config.place, lang) : () => {};
-    return () => { clearTimeout(timer); stopWeather(); };
+    const stopTimers = showTimers(body, setActions, lang);
+    return () => { clearTimeout(timer); stopWeather(); stopTimers(); };
   },
 };

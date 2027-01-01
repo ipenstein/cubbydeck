@@ -23,11 +23,11 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 • Kleine Entwicklerwerkzeuge: Formatiere JSON, prüfe den Kontrast zweier Farben oder erzeuge ein sicheres Passwort, ohne dafür eine andere Seite zu öffnen.
 
-• Markdown-Notizen: Halte Gedanken, Code-Snippets oder To-dos blitzschnell fest – inklusive Markdown-Unterstützung.
+• Markdown-Notizen: Halte Gedanken, Tabellen oder To-dos blitzschnell fest und stapele mehrere farbige Notizen in einem Widget.
 
 • Textbausteine: Bewahre häufig gebrauchte Texte auf und kopiere sie mit einem Klick.
 
-• Schnellsuche: Drücke Alt+K und finde Lesezeichen, Notizen und Textbausteine an einer Stelle, auch von anderen Seiten aus.
+• Schnellsuche: Drücke Alt+K und finde Lesezeichen, Notizen, Textbausteine und Termine an einer Stelle, auch von anderen Seiten aus.
 
 • Profile: Lege getrennte Boards an, zum Beispiel für Arbeit und Privates, und wechsle oben rechts mit einem Klick zwischen ihnen.
 
@@ -35,11 +35,11 @@ Verwandle jeden neuen Tab in dein persönliches Dashboard. CubbyDeck verbindet r
 
 • Gewohnheiten: Hake ab, was du regelmäßig tun möchtest, und sieh auf einen Blick, wie deine Woche läuft.
 
-• Kalender: Sieh deine nächsten Termine aus Google Kalender oder anderen Kalendern mit iCal-Link, als Liste und in einer kleinen Monatsansicht.
+• Kalender: Sieh deine nächsten Termine aus Google Kalender oder anderen Kalendern mit iCal-Link, als Liste und in einer kleinen Monatsansicht. Auf Wunsch meldet sich CubbyDeck kurz vorher.
 
 • Pomodoro mit Fokusmodus: Blende alles außer dem Timer aus und arbeite zu Regen, Meeresrauschen oder Kaminfeuer. Für nebenbei schrumpft der Timer zu einer kleinen Anzeige am oberen Rand.
 
-• Feeds & Wetter: Lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Wetter (Open-Meteo) und Suche im Blick.
+• Feeds & Wetter: Lies RSS/Atom-Feeds chronologisch und behalte Uhrzeit, Timer, Wetter (Open-Meteo) und Suche im Blick.
 
 🔒 Fokus auf Geschwindigkeit & Privatsphäre:
 
@@ -65,11 +65,11 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 • Small Developer Tools: Format JSON, check the contrast of two colors, or generate a strong password without opening another site.
 
-• Markdown Notes: Capture quick thoughts, snippets, or to-dos with Markdown support.
+• Markdown Notes: Capture quick thoughts, tables, or to-dos, and stack several colored notes in one widget.
 
 • Snippets: Keep texts you often need and copy them with one click.
 
-• Quick Search: Press Alt+K to find bookmarks, notes, and snippets in one place, even from other pages.
+• Quick Search: Press Alt+K to find bookmarks, notes, snippets, and events in one place, even from other pages.
 
 • Profiles: Set up separate boards, for example for work and private life, and switch between them with one click at the top right.
 
@@ -77,11 +77,11 @@ Turn every new tab into your personal workspace. CubbyDeck pairs calm, high-cont
 
 • Habits: Tick off what you want to do regularly and see at a glance how your week is going.
 
-• Calendar: See your upcoming events from Google Calendar or other calendars with an iCal link, as a list and in a small month view.
+• Calendar: See your upcoming events from Google Calendar or other calendars with an iCal link, as a list and in a small month view. If you like, CubbyDeck reminds you shortly before.
 
 • Pomodoro with Focus Mode: Hide everything but the timer and work to the sound of rain, waves, or a fire. When you only need a glance, the timer shrinks to a small display at the top.
 
-• Feeds & Weather: Follow RSS/Atom feeds chronologically and keep the time, current weather (Open-Meteo), and search at hand.
+• Feeds & Weather: Follow RSS/Atom feeds chronologically and keep the time, timers, current weather (Open-Meteo), and search at hand.
 
 🔒 Fast & Privacy-First:
 
@@ -106,9 +106,9 @@ CubbyDeck replaces the new tab page with a personal start page on which users ar
 | `favicon` | Shows the icons of bookmarks from the browser's own cache instead of requesting them from the web. |
 | `search` | The search widget runs searches with the default search engine the user has set in Chrome. |
 | `activeTab` | When the user clicks the extension icon, title and address of the current page fill in the form for a new bookmark. |
-| `alarms` | Ends the phases of the pomodoro timer when no board is open. |
-| `notifications` | Tells the user that a focus time or break has ended. |
-| `offscreen` | Plays the ambient sound and the bell of the pomodoro timer when no board is open. |
+| `alarms` | Ends the phases of the pomodoro timer and the timers of the clock when no board is open, and wakes the extension up for reminders of calendar events the user has turned on. |
+| `notifications` | Tells the user that a focus time, a break or a timer has ended, and reminds of calendar events if the user has turned that on. |
+| `offscreen` | Plays the ambient sound of the pomodoro timer and the bell of timers when no board is open. |
 | `tabs`, `tabGroups` (optional) | Only for the tab parking widget, requested there by a click. Reads titles, addresses and groups of open tabs to store them as a list and to restore them. |
 | Host permissions (optional) | Only for the feeds and calendar widgets. Requested for the single website whose RSS or Atom feed or iCal calendar the user adds, never for all websites. Used only to download the feed or calendar, or to find the feed on that site. |
 

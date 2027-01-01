@@ -9,6 +9,7 @@
   --muted: light-dark(#56635f, #a3b0ac);
   --accent: light-dark(#12737a, #63c3c6);
   --accent-fill: #12737a;
+  --tint: var(--accent-fill); /* what mica takes on */
   --on-accent: #ffffff;
   --danger: light-dark(#a92f27, #ff9d93);
   --good: light-dark(#23672b, #8fd694);
@@ -71,6 +72,9 @@ p, .tooltip, .notice, .med { text-wrap: pretty; }
 .field input[type="color"] { width: 64px; height: 36px; padding: 2px; }
 /* Like the other controls, as those of the browser stand out in gray on tinted widgets */
 input[type="checkbox"] { appearance: none; display: grid; place-items: center; border: 1px solid var(--control-line); border-radius: 5px; background: var(--field, var(--panel)); cursor: pointer; }
+input[type="color"] { appearance: none; border: 1px solid var(--control-line); border-radius: var(--radius-s); background: none; cursor: pointer; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 1px; }
+input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 3px; }
 input[type="checkbox"]:hover { border-color: var(--text); }
 input[type="checkbox"]:checked { border-color: transparent; background: var(--accent-fill); }
 input[type="checkbox"]:checked::before { content: ""; width: 84%; height: 84%; background: var(--on-accent); clip-path: polygon(9% 52%, 21% 40%, 39% 58%, 79% 17%, 91% 29%, 39% 81%); }

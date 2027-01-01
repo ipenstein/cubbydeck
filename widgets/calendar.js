@@ -1,17 +1,19 @@
-import { h, t, icon, iconButton, field, checkbox } from '../lib/dom.js';
+import { h, t, icon, iconButton, field, checkbox, select } from '../lib/dom.js';
 import { ACCENTS, swatchOf as colorOf } from '../lib/accent.js';
+import { colorPicker } from '../lib/color-picker.js';
 import { addDays, toDate, toDay, weekOf } from '../lib/days.js';
 import { askAccess, FeedError, hasAccess } from '../lib/remote.js';
 import { formDialog, FormError, guard, toast } from '../lib/ui.js';
 import * as calendars from '../lib/calendars.js';
+import { MINUTES } from '../lib/reminders.js';
 
-/* Content: { calendars: [{ url, name, color, hidden }] }, color is a key of ACCENTS. */
+/* Content: { calendars: [{ url, name, color, hidden, remind }] }, color is a key of ACCENTS, remind the minutes before
+   an event, 0 for no reminder. */
 
 const lang = chrome.i18n.getUILanguage();
 const CHECK_EVERY = 5 * 60000; // ms
 const MAX_DOTS = 3;
 const COLORS = ['blue', 'green', 'orange', 'purple', 'red', 'cyan', 'amber', 'pink', 'teal', 'iris', 'bronze', 'violet', 'apricot', 'gray'];
-const colorName = (name) => t(`accent${name[0].toUpperCase()}${name.slice(1)}`);
 
 const today = () => toDay(new Date());
 const format = (date, options) => new Intl.DateTimeFormat(lang, options).format(date);
@@ -21,54 +23,16 @@ const longDay = (day) => format(toDate(day), { weekday: 'long', day: 'numeric', 
 const upper = (text) => text[0].toLocaleUpperCase(lang) + text.slice(1);
 const relative = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
 
-function normalize(raw) {
+/** The calendars in the content of a widget. */
+export function normalize(raw) {
   const seen = new Set();
   return (Array.isArray(raw?.calendars) ? raw.calendars : [])
     .filter((c) => typeof c?.url === 'string' && /^https?:/.test(c.url) && URL.canParse(c.url) && !seen.has(c.url) && seen.add(c.url))
-    .map((c) => ({ url: c.url, name: String(c.name ?? ''), color: Object.hasOwn(ACCENTS, c.color ?? '') ? c.color : COLORS[0], hidden: c.hidden === true }));
+    .map((c) => ({ url: c.url, name: String(c.name ?? ''), color: Object.hasOwn(ACCENTS, c.color ?? '') ? c.color : COLORS[0], hidden: c.hidden === true, remind: MINUTES.includes(c.remind) ? c.remind : 0 }));
 }
 
 /** Name to begin with. Google calls the main calendar like the address of its owner. */
 const firstName = (name, url) => (name.includes('@') ? t('calendarMine') : name.slice(0, 60) || new URL(url).hostname);
-
-/** Button in the current color that opens all others: { el, value }. */
-function colorPicker(name, color) {
-  const group = `color-${crypto.randomUUID()}`;
-  const button = h('button', { type: 'button', class: 'color-button' });
-  const show = (value) => {
-    button.style.setProperty('--color', colorOf(value));
-    button.setAttribute('aria-label', `${t('calendarColor', name)}: ${colorName(value)}`);
-    button.dataset.tip = colorName(value);
-  };
-  const inputs = Object.keys(ACCENTS).map((value) => {
-    const input = h('input', { type: 'radio', name: group, value, 'aria-label': colorName(value), 'data-tip': colorName(value) });
-    input.style.setProperty('--color', colorOf(value));
-    input.checked = value === color;
-    input.addEventListener('change', () => show(value));
-    return input;
-  });
-  const palette = h('div', { class: 'color-palette', popover: 'auto', role: 'radiogroup', 'aria-label': t('calendarColor', name) }, inputs);
-  // Arrow keys only try colors out, a click or Enter takes one.
-  palette.addEventListener('click', (event) => { if (event.target.matches('input') && event.detail) palette.hidePopover(); });
-  palette.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter') return;
-    event.preventDefault();
-    palette.hidePopover();
-  });
-  palette.addEventListener('toggle', (event) => {
-    if (event.newState !== 'open') return;
-    const box = button.getBoundingClientRect();
-    const below = box.bottom + 6 + palette.offsetHeight <= window.innerHeight - 8;
-    palette.style.top = `${below ? box.bottom + 6 : Math.max(8, box.top - 6 - palette.offsetHeight)}px`;
-    palette.style.left = `${Math.max(8, Math.min(box.left, document.documentElement.clientWidth - palette.offsetWidth - 8))}px`;
-    palette.classList.add('placed');
-    inputs.find((x) => x.checked).focus({ focusVisible: false });
-  });
-  palette.addEventListener('beforetoggle', () => palette.classList.remove('placed'));
-  button.popoverTargetElement = palette;
-  show(color);
-  return { el: h('span', { class: 'color-picker' }, button, palette), get value() { return inputs.find((x) => x.checked).value; } };
-}
 
 /** Text with its web addresses as links. */
 const withLinks = (text) => text.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)])/).map((part, i) => (i % 2
@@ -89,7 +53,8 @@ function fullTime({ whole, start, end, first, last }) {
   return `${at(first, start)} – ${at(last, end)}`;
 }
 
-function showEvent(event, day) {
+/** Dialog with the details of an event. day: the one its page shows. */
+export function showEvent(event, day) {
   const page = calendars.pageOf(event.calendar.url, day) ?? event.link;
   const button = (address, name, label) => address && h('a', { class: 'button', href: address, target: '_blank', rel: 'noopener noreferrer' }, icon(name), label);
   const name = h('span', { class: 'calendar-name' }, event.calendar.name);
@@ -170,7 +135,7 @@ export default {
               const next = [...all];
               for (const { url } of found) {
                 const color = COLORS.find((c) => !next.some((x) => x.color === c)) ?? COLORS[next.length % COLORS.length];
-                next.push({ url, name: firstName(loaded[url].name, url), color, hidden: false });
+                next.push({ url, name: firstName(loaded[url].name, url), color, hidden: false, remind: 0 });
               }
               return next;
             });
@@ -187,11 +152,17 @@ export default {
 
     function manage() {
       const colors = {}; // url -> picker
-      const rows = h('div', { class: 'calendar-rows' }, list.map(({ url, name, color, hidden }) => {
-        colors[url] = colorPicker(name, color);
+      const rows = h('div', { class: 'calendar-rows' }, list.map(({ url, name, color, hidden, remind }) => {
+        colors[url] = colorPicker(t('calendarColor', name), color);
+        const reminder = select(MINUTES.map((n) => [n, n === 0 ? t('remindNever') : n === 60 ? t('remindHour') : t('remindMinutes', n)]), remind);
+        reminder.setAttribute('aria-label', t('calendarRemind', name));
         const row = h('div', { dataset: { url } },
           colors[url].el, h('input', { type: 'text', value: name, 'aria-label': t('calendarNameOf', name) }),
-          iconButton('close', t('feedRemove', name), () => row.remove()), checkbox(t('calendarVisible'), !hidden).el);
+          iconButton('close', t('feedRemove', name), () => row.remove()), checkbox(t('calendarVisible'), !hidden).el, reminder);
+        const visible = row.querySelector('[type="checkbox"]');
+        const update = () => { reminder.disabled = !visible.checked; };
+        visible.addEventListener('change', update);
+        update();
         return row;
       }));
       formDialog({
@@ -201,6 +172,7 @@ export default {
         onSubmit: async () => {
           const values = Object.fromEntries([...rows.children].map((row) => [row.dataset.url, {
             name: row.querySelector('[type="text"]').value.trim(), color: colors[row.dataset.url].value, hidden: !row.querySelector('[type="checkbox"]').checked,
+            remind: Number(row.querySelector('select').value),
           }]));
           const shown = urls();
           // A calendar added in another tab meanwhile isn't in the form and stays.

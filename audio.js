@@ -58,10 +58,10 @@ function play(name, volume) {
 }
 
 /** Soft bell: rising when a break begins, falling when it is over. */
-function ring(rising) {
+function ring(rising, delay = 0) {
   const notes = rising ? [523.25, 659.25, 783.99] : [783.99, 659.25, 523.25];
   notes.forEach((frequency, i) => {
-    const start = context.currentTime + 0.05 + i * 0.28;
+    const start = context.currentTime + 0.05 + delay + i * 0.28;
     for (const [partial, level] of [[1, 0.2], [2, 0.06], [3.01, 0.025]]) {
       const gain = new GainNode(context, { gain: 0 });
       const tone = new OscillatorNode(context, { frequency: frequency * partial });
@@ -75,9 +75,15 @@ function ring(rising) {
   });
 }
 
+/** Three times, as nobody looks at a timer. */
+function ringLong() {
+  for (let i = 0; i < 3; i += 1) ring(true, i * 2.2);
+}
+
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message.target !== 'audio') return;
-  if (message.ring) ring(message.ring === 'focus');
+  if (message.ring === 'timer') ringLong();
+  else if (message.ring) ring(message.ring === 'focus');
   if ('sound' in message) play(message.sound, message.volume); // without it, only the answer is wanted
   respond({ state: context.state, playing: current?.source ? current.name : null });
 });
