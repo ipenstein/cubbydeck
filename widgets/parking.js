@@ -1,5 +1,5 @@
 import { h, t, icon, iconButton, field, checkbox } from '../lib/dom.js';
-import { faviconUrl } from '../lib/bookmarks.js';
+import { favicon } from '../lib/bookmarks.js';
 import { formDialog, FormError, guard, toast } from '../lib/ui.js';
 import * as parking from '../lib/parking.js';
 
@@ -173,7 +173,7 @@ export default {
           event.preventDefault();
           guard(() => openOne(session, index));
         },
-      }, h('img', { class: 'favicon', src: faviconUrl(tab.url), alt: '', loading: 'lazy' }), h('span', { class: 'label' }, tab.title));
+      }, favicon(tab.url, tab.title), h('span', { class: 'label' }, tab.title));
       return h('li', {}, link, iconButton('close', t('parkingRemoveTab'),
         () => guard(() => remove(session, index, t('parkingRemoved', tab.title), t('undo'))), { class: 'icon-button edit' }));
     }

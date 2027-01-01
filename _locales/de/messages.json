@@ -715,6 +715,15 @@
       }
     }
   },
+  "weatherConsent": {
+    "message": "Für das Wetter sendet CubbyDeck den Ort an Open-Meteo. Firefox braucht dafür deine Zustimmung."
+  },
+  "weatherConsentGive": {
+    "message": "Zustimmen"
+  },
+  "weatherNoConsent": {
+    "message": "Ohne deine Zustimmung kann CubbyDeck keine Orte suchen und kein Wetter laden."
+  },
   "weatherRainChance": {
     "message": "Regen $P1$ %",
     "placeholders": {

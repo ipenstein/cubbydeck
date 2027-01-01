@@ -37,6 +37,14 @@ export default {
 
     const cheats = cheatSheet(`cheats-${id}`);
     const text = h('textarea', { class: 'notes', 'aria-label': t('widgetNotes'), rows: 4 });
+    if (!CSS.supports('field-sizing: content')) { // Firefox up to 151
+      const fit = () => {
+        text.style.height = 'auto';
+        text.style.height = `${text.scrollHeight}px`;
+      };
+      text.addEventListener('input', fit);
+      text.addEventListener('focus', fit);
+    }
     const field = h('div', { class: 'note-edit' }, cheats, text);
     // Formatted note, shown while it isn't being edited.
     const view = h('div', { class: 'note-view', tabindex: 0, role: 'group', 'aria-label': t('noteView') });

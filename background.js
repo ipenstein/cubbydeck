@@ -1,3 +1,4 @@
+import { showNotification } from './lib/browser.js';
 import { storeAllLate } from './lib/vault.js';
 import { startReminders } from './lib/reminders.js';
 import { startTimers } from './lib/timers.js';
@@ -37,8 +38,19 @@ async function setAlarms(state) {
 }
 
 let opening = null;
+let awake = null;
+
+/** Firefox: plays right here. Without any activity this page would be unloaded, and the sound would stop. */
+async function playHere(message) {
+  const { handle } = await import('./audio.js');
+  handle(message);
+  if (!('sound' in message)) return; // only a bell, the sound stays as it is
+  clearInterval(awake);
+  awake = message.sound ? setInterval(() => chrome.runtime.getPlatformInfo(), 10000) : null;
+}
 
 async function sendToAudio(message) {
+  if (!chrome.offscreen) return playHere(message);
   const contexts = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
   if (!contexts.length) {
     if (!message.sound && !message.ring) return;
@@ -56,8 +68,8 @@ async function notify(state) {
   // Windows replaces a notification with the same id silently as long as the old one is in its notification
   // center. So each gets its own id, and the previous one is removed.
   for (const id of Object.keys(await chrome.notifications.getAll())) if (id.startsWith('pomodoro-')) await chrome.notifications.clear(id);
-  await chrome.notifications.create(`pomodoro-${state.finished.at}`, {
-    type: 'basic', iconUrl: 'icons/128.png', silent: true, title: t(over), message: t(next, state.plan[state.phase]),
+  await showNotification(`pomodoro-${state.finished.at}`, {
+    silent: true, title: t(over), message: t(next, state.plan[state.phase]),
   });
 }
 

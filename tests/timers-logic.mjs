@@ -1,6 +1,6 @@
 import { ok } from './helpers.mjs';
 
-globalThis.chrome = { storage: {} }; // only the parser is tested here
+globalThis.chrome = { storage: {}, runtime: { getURL: () => '' } }; // only the parser is tested here
 const { parse } = await import('../lib/timers.js');
 
 const now = new Date(2026, 4, 13, 14, 20, 30).getTime();

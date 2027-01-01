@@ -1,25 +1,59 @@
 import { h, t, iconButton } from './lib/dom.js';
 import { softCopy } from './lib/blur.js';
+import { isFirefox } from './lib/browser.js';
 import { guard } from './lib/ui.js';
 import * as store from './lib/store.js';
 
 /*
  * Shows one thing in the middle of the window while the board fades out and the background gets blurred. What it comes
  * from grows into it and shrinks back at the end, both with a view transition: the browser fades between two pictures of
- * the page, so nothing has to be drawn again and again.
+ * the page, so nothing has to be drawn again and again. Firefox is slow at that and gets a plainer animation.
  */
 let current = null; // { close }
 
 const page = document.documentElement;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** What morph() does without a view transition: the old fades out, the new fades in, and the other widgets move. */
+async function fadeOver(before, change, glide) {
+  const shown = () => (page.classList.contains('focusing') ? ['.focus-stage'] : ['#toolbar', '#board']).map((s) => document.querySelector(s));
+  const fade = (elements, opacity, duration) => elements.filter(Boolean).map((el) => el.animate({ opacity }, { duration, easing: 'ease-out', fill: 'both' }));
+  const finish = (animations) => Promise.allSettled(animations.map((a) => a.finished));
+  const places = () => new Map([...document.querySelectorAll('#board > .widget')].map((el) => [el.dataset.id, [el, el.offsetLeft, el.offsetTop]]));
+
+  const out = fade(glide ? [before] : shown(), [1, 0], 110);
+  await finish(out);
+  const old = glide ? places() : null;
+  const running = [];
+  try {
+    const after = await change();
+    if (glide) {
+      for (const [id, [el, left, top]] of places()) {
+        const [, x, y] = old.get(id) ?? [];
+        if (x === undefined || (x === left && y === top)) continue;
+        // Not with a transform, the background of the widgets would move along.
+        running.push(el.animate({ left: [`${x}px`, `${left}px`], top: [`${y}px`, `${top}px`] }, { duration: 300, easing: 'cubic-bezier(.3, 0, .1, 1)' }));
+      }
+    }
+    running.push(...fade(glide ? [after] : shown(), [0, 1], 240));
+  } finally {
+    out.forEach((a) => a.cancel());
+  }
+  await finish(running);
+  running.forEach((a) => a.cancel());
+}
+
 /**
  * Changes the page. An element turns into the one that change() returns afterwards. glide: the widgets on the board move
  * to their new places, otherwise the board only fades.
  */
 export async function morph(before, change, { glide = false } = {}) {
-  if (still() || document.hidden || !document.startViewTransition) {
+  if (still() || document.hidden) {
     await change();
+    return;
+  }
+  if (isFirefox || !document.startViewTransition) {
+    await fadeOver(before, change, glide);
     return;
   }
   const mark = (el, name) => { if (el) el.style.viewTransitionName = name; };
