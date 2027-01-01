@@ -192,6 +192,25 @@ await step('tint of its own', async () => {
   await p.waitForTimeout(250);
   ok(await tint() !== '#6e56cf' && await palette.count() === 0, 'and back by clicking the text');
   await button.click();
+  const none = palette.getByRole('radio', { name: 'Keine Tönung' });
+  ok(await palette.getByRole('radio').nth(1).getAttribute('aria-label') === 'Keine Tönung' && await palette.getByRole('radio', { name: 'Grau' }).count() === 0
+    && await palette.getByText('Keine Tönung').count() === 0, 'no tint is the first color, in place of gray');
+  await none.hover();
+  ok(await p.locator('.tooltip', { hasText: 'Keine Tönung' }).waitFor({ timeout: 3000 }).then(() => true, () => false), 'its name is a tooltip');
+  await none.click();
+  await p.waitForTimeout(250);
+  const shades = await p.evaluate(() => ['light', 'dark'].map((scheme) => {
+    const probe = document.body.appendChild(Object.assign(document.createElement('i'), { style: `color-scheme: ${scheme}; color: var(--panel)` }));
+    const c = new OffscreenCanvas(1, 1).getContext('2d');
+    c.fillStyle = getComputedStyle(probe).color;
+    c.fillRect(0, 0, 1, 1);
+    probe.remove();
+    const rgb = [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    return Math.max(...rgb) - Math.min(...rgb);
+  }));
+  ok(shades.every((x) => x <= 1) && (await vars()).includes('#e0a676'), 'no tint: neutral widgets, buttons keep the accent', shades.join());
+  ok(await button.getAttribute('aria-label') === 'Tönung der Widgets: Keine Tönung', 'named on the button');
+  await button.click();
   await palette.getByRole('radio', { name: 'Blau' }).click();
   await dialog.getByLabel('Hintergrund der Widgets').selectOption('paper');
   ok(!await button.isVisible(), 'not for paper');

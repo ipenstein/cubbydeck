@@ -1,13 +1,12 @@
 import { h, t, icon, iconButton } from '../lib/dom.js';
 import { swatchOf } from '../lib/accent.js';
-import { colorPicker } from '../lib/color-picker.js';
+import { colorPicker, NO_COLOR } from '../lib/color-picker.js';
 import { dragNote, registerStack } from '../lib/note-drag.js';
 import { continueList, renderMarkdown, setTask, toggleMark } from '../lib/markdown.js';
 import * as notes from '../lib/notes.js';
 import { guard, toast } from '../lib/ui.js';
 
 const MOVE_TIME = 200; // ms
-const NO_COLOR = 'linear-gradient(135deg, transparent 46%, var(--danger) 46% 54%, transparent 54%), var(--raised)';
 const CHEATS = [['# ', 'cheatHeading'], ['- ', 'cheatList'], ['- [ ] ', 'cheatTask'], ['**', 'cheatBold'], ['*', 'cheatItalic'], ['`', 'cheatCode'], ['> ', 'cheatQuote'], ['| ', 'cheatTable']];
 
 /** What can be written, shown in an empty note. */

@@ -2356,6 +2356,9 @@
   "tintAccent": {
     "message": "Wie die Akzentfarbe"
   },
+  "tintNone": {
+    "message": "Keine Tönung"
+  },
   "bgPick": {
     "message": "Bild auswählen"
   },

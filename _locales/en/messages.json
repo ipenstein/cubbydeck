@@ -2356,6 +2356,9 @@
   "tintAccent": {
     "message": "Like the accent color"
   },
+  "tintNone": {
+    "message": "No tint"
+  },
   "bgPick": {
     "message": "Choose image"
   },
