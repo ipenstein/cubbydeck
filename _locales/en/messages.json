@@ -559,6 +559,25 @@
   "undoLast": {
     "message": "Undo last intake"
   },
+  "medLast": {
+    "message": "last $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "medHistory": {
+    "message": "Show history"
+  },
+  "medHistoryNote": {
+    "message": "Goes back $P1$ days",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "openIntakes_one": {
     "message": "$P1$ intake open",
     "placeholders": {

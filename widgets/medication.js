@@ -1,6 +1,6 @@
 import { h, t, icon, iconButton, field, checkbox, select } from '../lib/dom.js';
 import { formDialog, FormError, guard, toast } from '../lib/ui.js';
-import { addDays, toDate, toDay } from '../lib/days.js';
+import { addDays, daysBetween, toDate, toDay } from '../lib/days.js';
 import * as med from '../lib/medication.js';
 
 const lang = chrome.i18n.getUILanguage();
@@ -8,6 +8,11 @@ const today = () => toDay(new Date());
 const dayText = (day) => new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'numeric' }).format(toDate(day));
 const fullDay = (day) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(toDate(day));
 const weekdayName = (n) => new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(new Date(2024, 0, 7 + n)); // a Sunday
+const clockText = (date) => new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit' }).format(date);
+const nearDay = (day) => { // "today", "yesterday" or the date
+  const ago = daysBetween(day, today());
+  return ago < 2 ? new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(-ago, 'day') : dayText(day);
+};
 const number = (n) => med.formatAmount(n, lang);
 const quantity = (n, unit) => `${number(n)} ${t(`unit_${unit}_${n > 0 && n <= 1 ? 'one' : 'many'}`)}`;
 const plural = (key, n) => t(`${key}_${n === 1 ? 'one' : 'many'}`, n);
@@ -257,6 +262,22 @@ export default {
       return t(`rhythm_${item.rhythm}`);
     }
 
+    /** All intakes of a medication that is only taken when needed, by month. */
+    function showHistory(item) {
+      const months = Map.groupBy(med.neededHistory(data, item, today()), ({ day }) => day.slice(0, 7));
+      return formDialog({
+        title: item.name,
+        className: 'med-history',
+        content: [...months.values()].map((list) => h('section', {},
+          h('h3', {}, new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(toDate(list[0].day)), h('span', {}, `${list.length} ×`)),
+          h('ul', {}, list.map(({ day, at, dose }) => h('li', {}, h('span', {}, dayText(day)), h('span', {}, at ? clockText(at) : ''),
+            h('span', {}, quantity(dose, item.unit))))))),
+        note: t('medHistoryNote', med.KEEP_DAYS),
+        submit: t('close'),
+        cancel: false,
+      });
+    }
+
     function intakeRow(day, intake) {
       const { med: item, key, dose, entry } = intake;
       const taken = entry?.dose > 0;
@@ -333,8 +354,11 @@ export default {
       if (needed.length) {
         parts.push(h('section', { class: 'intakes' }, h('h3', {}, t('rhythm_needed')), h('ul', {}, needed.map((item) => {
           const keys = med.neededToday(data, item, day);
+          const [last] = med.neededHistory(data, item, day);
           return h('li', {}, h('div', { class: 'needed' },
-            h('span', { class: 'label' }, item.name),
+            h('span', { class: 'needed-name' }, h('span', { class: 'label', 'data-tip': true }, item.name),
+              last && h('button', { type: 'button', class: 'last-taken', dataset: { key: `history-${item.id}` }, 'data-tip': t('medHistory'), onclick: () => guard(() => showHistory(item)) },
+                t('medLast', [nearDay(last.day), last.at && clockText(last.at)].filter(Boolean).join(', ')))),
             keys.length > 0 && h('button', { type: 'button', class: 'button small', dataset: { key: `undo-${item.id}` }, 'data-tip': t('undoLast'),
               'aria-label': `${t('undoLast')}: ${item.name}`,
               onclick: () => guard(() => change((d) => med.clear(d, day, keys.at(-1)))) }, `${keys.length} ×`),

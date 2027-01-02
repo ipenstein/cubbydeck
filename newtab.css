@@ -431,7 +431,14 @@ legend { margin-bottom: 6px; padding: 0; }
 .dose { margin-left: auto; color: var(--muted); white-space: nowrap; }
 .done .label, .done .dose { color: var(--muted); }
 .type-medication li:hover .check, .type-medication li:hover .needed, .type-medication li:hover .med, .type-medication li:focus-within .needed { padding-right: 38px; }
-.needed .label, .med > span { flex: 1; }
+.needed-name, .med > span { flex: 1; min-width: 0; }
+.needed-name > * { display: block; }
+.last-taken { max-width: 100%; padding: 0; overflow: hidden; border: 0; background: none; color: var(--muted); font-size: var(--text-s); text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.last-taken:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.med-history h3 { display: flex; justify-content: space-between; margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--text-s); font-weight: 400; }
+.med-history section + section { margin-top: 20px; }
+.med-history ul { margin: 0; padding: 4px 0 0; list-style: none; font-variant-numeric: tabular-nums; }
+.med-history li { display: grid; grid-template-columns: 7em 1fr auto; gap: 12px; padding: 5px 0; }
 .med > span { min-width: 0; color: var(--muted); font-size: var(--text-s); overflow-wrap: anywhere; }
 .med strong { color: var(--text); font-size: 1rem; font-weight: 600; }
 .all-meds { margin-top: 12px; }

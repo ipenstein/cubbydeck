@@ -78,6 +78,16 @@ m.record(d, T, 'x', 'x|a', 1);
 eq([d.meds[0].stock, m.isLow(d, d.meds[0], T)], [5, false], 'untracked');
 eq([9, 4, 3, 2, 0].map((stock) => { const x = mk({ doses: { a: 1 }, stock }); return m.isUrgent(x, x.meds[0], T); }), [false, false, true, true, true], 'urgent in the last three days');
 eq([1, 0].map((stock) => { const x = mk({ rhythm: 'needed', doses: {}, stock }); return m.isUrgent(x, x.meds[0], T); }), [false, true], 'as needed: only when empty');
+d = mk({ rhythm: 'needed', doses: {} });
+{
+  const at = (day, hour) => new Date(`${day}T${hour}:30:00`).getTime();
+  m.record(d, '2026-12-24', 'x', `x|needed-${at(T, '07')}`, 1); // added later
+  m.record(d, T, 'x', `x|needed-${at(T, '06')}`, 1);
+  m.record(d, T, 'x', `x|needed-${at(T, '08')}`, 2);
+  const short = (until) => m.neededHistory(d, d.meds[0], until).map((x) => [x.day, x.at?.getHours() ?? null, x.dose]);
+  eq(short(T), [[T, 8, 2], [T, 6, 1], ['2026-12-24', null, 1]], 'history of what is taken when needed');
+  eq(short('2026-12-25'), [['2026-12-24', null, 1]], 'history up to a day');
+}
 d = mk({ doses: { a: 1 } });
 eq(m.openPastDay(d, T), { day: '2026-12-25', count: 1 }, 'past open');
 m.record(d, '2026-12-25', 'x', 'x|a', 0);

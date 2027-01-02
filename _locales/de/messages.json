@@ -559,6 +559,25 @@
   "undoLast": {
     "message": "Letzte Einnahme zurücknehmen"
   },
+  "medLast": {
+    "message": "zuletzt $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "medHistory": {
+    "message": "Verlauf anzeigen"
+  },
+  "medHistoryNote": {
+    "message": "Reicht $P1$ Tage zurück",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "openIntakes_one": {
     "message": "$P1$ Einnahme offen",
     "placeholders": {

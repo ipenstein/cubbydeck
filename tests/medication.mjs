@@ -122,9 +122,17 @@ await step('take', async () => {
   await n.getByRole('button', { name: /Einnahme eintragen/ }).click();
   await p.waitForTimeout(200);
   ok((await stock('Schmerzmittel')) === 18 && (await n.getByText('2 ×').isVisible()), 'as needed twice');
+  const last = n.getByRole('button', { name: /^zuletzt/ });
+  ok((await last.textContent()) === 'zuletzt heute, 08:06', 'shows the last intake', await last.textContent());
+  await last.click();
+  const rows = await d.locator('li').allInnerTexts();
+  ok(rows.length === 2 && /26\.12\.\s+08:06\s+1 Tablette/.test(rows[0]) && (await d.locator('h3').innerText()).replace(/\s+/g, ' ') === 'Dezember 2026 2 ×', 'history', JSON.stringify(rows));
+  await d.getByRole('button', { name: 'Schließen' }).last().click();
+  await p.waitForTimeout(300);
   await n.getByText('2 ×').click();
   await p.waitForTimeout(200);
   ok((await stock('Schmerzmittel')) === 19, 'undo last');
+  ok((await last.textContent()) === 'zuletzt heute, 08:05', 'the one before is the last now', await last.textContent());
 });
 await step('rapid clicks', async () => {
   await w.locator('.intakes [type=checkbox]').evaluateAll((x) => x.forEach((c) => c.click()));
