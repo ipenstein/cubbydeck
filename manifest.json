@@ -3,7 +3,7 @@
   "name": "__MSG_appName__",
   "short_name": "CubbyDeck",
   "description": "__MSG_appDescription__",
-  "version": "1.28.0",
+  "version": "1.29.0",
   "default_locale": "en",
   "minimum_chrome_version": "123",
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
