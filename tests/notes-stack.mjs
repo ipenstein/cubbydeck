@@ -268,6 +268,39 @@ await step('from 1.26', async () => {
   ok(await view.locator('strong').textContent() === 'gut', 'or on');
 });
 
+await step('own color scheme', async () => {
+  await p.emulateMedia({ colorScheme: 'light' });
+  const schemes = () => widget.evaluate((el) => Object.fromEntries([['widget', el], ['header', el.querySelector('header')], ...[...el.querySelectorAll('.sheet')].map((x, i) => [`sheet${i}`, x]), ['palette', el.querySelector('.color-palette')]]
+    .map(([name, x]) => [name, getComputedStyle(x).colorScheme])));
+  const kept = await stored();
+  await p.evaluate(async (id) => (await import(chrome.runtime.getURL('/lib/store.js'))).setData(id, { notes: ['Eins', 'Zwei'].map((text) => ({ id: text, text })) }), id);
+  await p.reload();
+  await view.waitFor();
+  await button('Widget einstellen').click();
+  await p.getByLabel('Farbschema der Notizen').selectOption({ label: 'Dunkel' });
+  await p.locator('dialog[open]').getByRole('button', { name: 'Speichern' }).click();
+  await wait(500);
+  let now = await schemes();
+  ok(now.sheet0 === 'dark' && now.sheet1 === 'dark' && [now.widget, now.header, now.palette].every((x) => x === 'light dark'), 'only the sheets of a stack', JSON.stringify(now));
+  await p.evaluate(async (id) => (await import(chrome.runtime.getURL('/lib/store.js'))).setData(id, 'Allein'), id);
+  await p.reload();
+  await view.waitFor();
+  now = await schemes();
+  ok(now.widget === 'dark' && now.header === 'light dark' && now.palette === 'light dark', 'a single note with its widget, but not the header', JSON.stringify(now));
+  await button('Einklappen').click();
+  await wait(500);
+  ok((await schemes()).widget === 'light dark', 'not while it is collapsed');
+  await button('Ausklappen').click();
+  await wait(500);
+  await p.evaluate(async ([id, kept]) => {
+    const s = await import(chrome.runtime.getURL('/lib/store.js'));
+    await s.setData(id, kept);
+    await s.update((d) => { d.widgets[id].config.scheme = 'board'; });
+  }, [id, kept]);
+  await p.reload();
+  await view.waitFor();
+});
+
 await step('without a header', async () => {
   await p.evaluate(async (id) => (await import(chrome.runtime.getURL('/lib/store.js'))).update((d) => { d.widgets[id].header = false; }), id);
   await wait();

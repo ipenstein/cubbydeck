@@ -55,7 +55,10 @@ await step('to another widget', async () => {
 
 await step('to the board', async () => {
   const handle = widget(a).locator('.sheet.open .sheet-head > .icon');
+  await p.evaluate(async (id) => (await import(chrome.runtime.getURL('/lib/store.js'))).update((d) => { d.widgets[id].config.scheme = 'dark'; }), a);
+  await wait();
   await drag(await middle(handle), [1300, 300], async () => {
+    ok(await p.locator('.ghost .sheet').evaluate((el) => getComputedStyle(el).colorScheme) === 'dark', 'looks the same while it is dragged');
     ok(await p.locator('.spot').count() === 1, 'shows the spot');
     ok(await p.evaluate(() => getSelection().toString()) === '', 'selects no text', await p.evaluate(() => getSelection().toString()));
   });
@@ -64,6 +67,7 @@ await step('to the board', async () => {
   ok(now[a] === 'A1,A2' && now[added] === 'A3', 'the open note becomes a widget', JSON.stringify(now));
   ok(await p.locator('.spot').count() === 0 && (await widget(added).boundingBox()).x > 1000 && await overlaps(p) === 0, 'at the pointer');
   ok(await widget(added).getByRole('textbox', { name: 'Titel' }).inputValue() === 'A3', 'and shows its title');
+  ok(await widget(added).evaluate((el) => getComputedStyle(el).colorScheme) === 'dark', 'and keeps the color scheme');
   await undo();
   const back = await layout();
   ok(Object.keys(back).length === 2 && back[a] === 'A1,A2,A3', 'undo', JSON.stringify(back));

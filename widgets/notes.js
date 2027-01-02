@@ -22,11 +22,16 @@ export default {
   icon: 'note',
   header: false,
   scrollable: true,
-  // Until 1.26 this was a setting, now each note has its own. Still needed for notes from back then.
-  fields: [{ key: 'markdown', type: 'checkbox', default: true, hidden: true }],
+  fields: [
+    { key: 'scheme', type: 'select', label: 'noteScheme', default: 'board', options: [['board', 'noteSchemeBoard'], ['light', 'themeLight'], ['dark', 'themeDark']] },
+    // Until 1.26 this was a setting, now each note has its own. Still needed for notes from back then.
+    { key: 'markdown', type: 'checkbox', default: true, hidden: true },
+  ],
   async render({ id, body, board, config, data, setActions, setTitle }) {
     const widget = body.parentElement;
     const code = !config.markdown;
+    const scheme = { light: 'notes-light', dark: 'notes-dark' }[config.scheme]; // also around a sheet while it is dragged
+    if (scheme) widget.classList.add(scheme);
     let list = [];
     let shown = ''; // which notes are on the page, in which order
     let editing = false;
@@ -186,7 +191,7 @@ export default {
           h('div', { class: 'sheet-head' }, icon('grip'), title, markdown, color.el, remove), field, view);
         dragNote(main.firstChild, main, { id, note: current(), place: board, flush });
         setActions(add);
-        body.replaceChildren(h('div', { class: 'note-stack' }, ...sheets, main));
+        body.replaceChildren(h('div', { class: scheme ? `note-stack ${scheme}` : 'note-stack' }, ...sheets, main));
         if (tops.size && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           for (const el of [...sheets, main]) {
             const from = tops.get(el.dataset.note);

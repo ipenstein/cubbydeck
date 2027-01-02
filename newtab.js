@@ -726,8 +726,9 @@ async function addWidget(type, point = null) {
 }
 
 /** Adds a widget with content at a window position. Resolves to its id. */
-async function addAt(type, content, point) {
+async function addAt(type, content, point, config) {
   const widget = store.createWidget(type);
+  Object.assign(widget.config, config);
   await store.setData(widget.id, content);
   await insertWidget(widget, point);
   return widget.id;

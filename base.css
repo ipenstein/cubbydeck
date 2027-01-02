@@ -1,5 +1,6 @@
 :root {
-  color-scheme: light dark;
+  --scheme: light dark;
+  color-scheme: var(--scheme);
   --page: light-dark(#e9edeb, #15191a);
   --panel: light-dark(#ffffff, #202627);
   --raised: light-dark(#f1f4f2, #2b3334);
@@ -36,8 +37,8 @@
 /* Text sizes are in rem. The large figures of clock and timer stay as they are. */
 :root[data-text="small"] { font-size: 14px; }
 :root[data-text="large"] { font-size: 18px; }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { --scheme: light; }
+:root[data-theme="dark"] { --scheme: dark; }
 
 
 *, *::before, *::after { box-sizing: border-box; }

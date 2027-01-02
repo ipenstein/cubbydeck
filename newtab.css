@@ -222,6 +222,23 @@ body { --blurred: var(--blurred-light, none); }
 .widget.stacked:not(.collapsed, .bare) > header { background: color-mix(in srgb, var(--panel) 78%, transparent); }
 .widget.stacked:not(.bare) > .widget-body { --body-top: 12px; }
 
+/* Notes in a color scheme of their own: a single note with its widget, in a stack only the sheets. Header and palette
+   stay in the one of the board, as does a collapsed widget. */
+.notes-light { --own: light; --own-blurred: var(--blurred-light, none); }
+.notes-dark { --own: dark; --own-blurred: var(--blurred-dark, none); }
+:is(.notes-light, .notes-dark):not(.stacked, .note-stack, .collapsed:not(.folding)) {
+  --blurred: var(--own-blurred);
+  color-scheme: var(--own);
+  color: var(--text);
+  & > header { color-scheme: var(--scheme); color: var(--text); }
+  &:not(.bare) > header { background: var(--panel); }
+  &:not(.bare) { --body-top: 8px; }
+}
+:is(.notes-light, .notes-dark) .sheet { color-scheme: var(--own); color: var(--text); }
+.sheet .color-palette { color-scheme: var(--scheme); color: var(--text); }
+/* The color of the page changes with the scheme, so it would be the wrong one behind glass. */
+[data-surface="mica"]:not([data-background="image"], [data-background="color"]) :is(.notes-light, .notes-dark):not(.stacked, .note-stack, .collapsed:not(.folding)) { background-color: var(--page); }
+
 /* Shadow */
 .widget { box-shadow: var(--shadow-widget); }
 

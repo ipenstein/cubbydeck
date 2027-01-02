@@ -2492,6 +2492,12 @@
   "noteNoColor": {
     "message": "Ohne Farbe"
   },
+  "noteScheme": {
+    "message": "Farbschema der Notizen"
+  },
+  "noteSchemeBoard": {
+    "message": "Wie das Board"
+  },
   "cheatIntro": {
     "message": "Schreib los oder nutze Markdown:"
   },

@@ -129,6 +129,45 @@ await step('readable on any background', async () => {
   }
 });
 
+await step('notes in the other color scheme', async () => {
+  const wanted = async (scheme) => p.evaluate(async (scheme) => {
+    const s = await import(chrome.runtime.getURL('/lib/store.js'));
+    await s.update((d) => { Object.values(d.widgets).find((w) => w.type === 'notes').config.scheme = scheme; });
+  }, scheme);
+  for (const [colorScheme, own] of [['light', 'dark'], ['dark', 'light']]) {
+    await p.emulateMedia({ colorScheme });
+    await wanted(own);
+    const check = async (name) => {
+      const { text, muted } = await contrasts();
+      ok(text >= 7 && muted >= 4.5, `${own} note, ${name}`, `text ${text.toFixed(1)}, secondary ${muted.toFixed(1)}`);
+    };
+    for (const surface of ['mica', 'paper']) {
+      await board({ surface, cover: 0, background: 'default' });
+      await p.waitForTimeout(150);
+      await check(`${surface}, default`);
+      for (const backgroundColor of ['#000000', '#ffffff', '#3d5f33', '#ffcc00', '#2030ff']) {
+        await board({ background: 'color', backgroundColor, gradient: true });
+        await p.waitForTimeout(120);
+        await check(`${surface}, ${backgroundColor}`);
+      }
+    }
+    for (const color of ['#000000', '#ffffff', '#f0d060']) {
+      const image = await p.evaluate((c) => {
+        const canvas = Object.assign(document.createElement('canvas'), { width: 800, height: 500 });
+        const context = canvas.getContext('2d');
+        context.fillStyle = c;
+        context.fillRect(0, 0, 800, 500);
+        return canvas.toDataURL('image/png');
+      }, color);
+      await p.evaluate((data) => chrome.storage.local.set({ backgroundImage: data }), image);
+      await board({ surface: 'mica', background: 'image' });
+      await p.waitForTimeout(350);
+      await check(`mica, picture ${color}`);
+    }
+  }
+  await wanted('board');
+});
+
 await step('paper', async () => {
   await p.emulateMedia({ colorScheme: 'light' });
   await board({ surface: 'paper', background: 'default' });
