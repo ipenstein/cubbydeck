@@ -134,6 +134,26 @@ await step('take', async () => {
   ok((await stock('Schmerzmittel')) === 19, 'undo last');
   ok((await last.textContent()) === 'zuletzt heute, 08:05', 'the one before is the last now', await last.textContent());
 });
+await step('nothing moves under the pointer', async () => {
+  if (!(await w.locator('details[open]').count())) await w.locator('summary').click();
+  const places = () => w.locator('li').locator('button:not(.edit), .dose, .label, strong').evaluateAll((all) => all.map((el) => { const { x, y, width } = el.getBoundingClientRect(); return [x + scrollX, y + scrollY, width].map(Math.round).join(); }).join(' '));
+  await p.mouse.move(2, 2);
+  const before = await places();
+  const moved = [];
+  for (const row of await w.locator('li').all()) {
+    await row.hover();
+    if (await places() !== before) moved.push(await row.textContent());
+    if (await row.locator('.edit').evaluate(async (el) => { await Promise.all(el.getAnimations().map((a) => a.finished)); return getComputedStyle(el).opacity; }) !== '1') moved.push('no pencil');
+  }
+  ok(!moved.length, 'rows stay as they are', moved.join('|'));
+  const box = w.getByRole('checkbox', { name: /Präparat B/ }).first();
+  const was = await box.isChecked();
+  await w.locator('.intake', { hasText: 'Präparat B' }).first().locator('.dose').click();
+  await p.waitForTimeout(200);
+  ok(await box.isChecked() !== was, 'the dose can be clicked, too');
+  await w.locator('.intake', { hasText: 'Präparat B' }).first().locator('.dose').click();
+  await p.waitForTimeout(200);
+});
 await step('rapid clicks', async () => {
   await w.locator('.intakes [type=checkbox]').evaluateAll((x) => x.forEach((c) => c.click()));
   await p.waitForTimeout(500);

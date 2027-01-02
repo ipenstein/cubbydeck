@@ -244,7 +244,9 @@ export default {
       'aria-label': `${t('addPack')}: ${item.name}`, onclick: () => addPack(item),
     }, t('addPackCount', number(item.pack)));
 
+    // Right behind the name, so nothing has to make room for it.
     const editButton = (item) => iconButton('edit', t('editNamed', item.name), () => guard(() => editMed(item)), { class: 'icon-button edit' });
+    const nameWithEdit = (item, name) => h('span', { class: 'med-name' }, name, editButton(item));
 
     function stockText(item) {
       const parts = [quantity(item.stock, item.unit)];
@@ -283,12 +285,13 @@ export default {
       const taken = entry?.dose > 0;
       const { input, el } = checkbox(item.name, taken);
       input.dataset.key = key;
+      input.id = `intake-${id}-${key}`;
       input.addEventListener('change', () => (input.checked
         ? take(day, [intake]) : guard(() => change((d) => med.clear(d, day, key)))));
       el.querySelector('span').className = 'label';
       el.dataset.tip = '';
-      el.append(h('span', { class: 'dose' }, entry && !taken ? t('skipped') : quantity(dose, item.unit)));
-      return h('li', { class: entry ? 'done' : null }, el, editButton(item));
+      return h('li', { class: entry ? 'intake done' : 'intake' }, el, editButton(item),
+        h('label', { class: 'dose', for: input.id }, entry && !taken ? t('skipped') : quantity(dose, item.unit)));
     }
 
     function paint() {
@@ -356,7 +359,7 @@ export default {
           const keys = med.neededToday(data, item, day);
           const [last] = med.neededHistory(data, item, day);
           return h('li', {}, h('div', { class: 'needed' },
-            h('span', { class: 'needed-name' }, h('span', { class: 'label', 'data-tip': true }, item.name),
+            h('span', { class: 'needed-name' }, nameWithEdit(item, h('span', { class: 'label', 'data-tip': true }, item.name)),
               last && h('button', { type: 'button', class: 'last-taken', dataset: { key: `history-${item.id}` }, 'data-tip': t('medHistory'), onclick: () => guard(() => showHistory(item)) },
                 t('medLast', [nearDay(last.day), last.at && clockText(last.at)].filter(Boolean).join(', ')))),
             keys.length > 0 && h('button', { type: 'button', class: 'button small', dataset: { key: `undo-${item.id}` }, 'data-tip': t('undoLast'),
@@ -364,7 +367,7 @@ export default {
               onclick: () => guard(() => change((d) => med.clear(d, day, keys.at(-1)))) }, `${keys.length} ×`),
             h('button', { type: 'button', class: 'button small', dataset: { key: `take-${item.id}` }, 'aria-label': `${t('take')}: ${item.name}`,
               onclick: () => take(day, [{ med: item, key: med.intakeKey(item.id, `needed-${Date.now()}`), dose: item.neededDose }]) },
-            t('takeDose', quantity(item.neededDose, item.unit)))), editButton(item));
+            t('takeDose', quantity(item.neededDose, item.unit)))));
         }))));
       }
 
@@ -373,10 +376,10 @@ export default {
         h('ul', {}, data.meds.map((item) => {
           const next = item.rhythm !== 'needed' && item.rhythm !== 'daily' && med.nextDay(data, item, current);
           return h('li', {}, h('div', { class: 'med' },
-            h('span', {}, h('strong', {}, item.name), h('br'),
+            h('span', {}, nameWithEdit(item, h('strong', {}, item.name)),
               [rhythmText(item), next && t('nextOn', next === current ? t('today') : dayText(next))].filter(Boolean).join(' · '),
               item.track && h('br'), item.track && stockText(item)),
-            item.track && packButton(item)), editButton(item));
+            item.track && packButton(item)));
         }))));
 
       body.replaceChildren(...parts);
